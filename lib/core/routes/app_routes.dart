@@ -17,4 +17,6 @@ abstract final class AppRoutes {
   /// The QR screen's "How to install" button opens it again.
   static const onboarding = '/onboarding';
   static const supportedSites = '/supported-sites';
+  /// DEV (debug builds): Ably vs RTDB round trips.
+  static const latencyTest = '/latency-test';
 }

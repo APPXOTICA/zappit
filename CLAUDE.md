@@ -80,7 +80,7 @@ Cloud Functions (`../zappit_firebase/functions/`): `npm run serve`(에뮬레이�
   - Pro 시트(자막, 챕터, 에피소드, 재생목록, Categories, YouTube 메뉴 시트)는 `showProSheet`(`pro_sheet.dart`)로 연다. Pro가 끝나면 스스로 닫고 상단 알림("Your Pro preview has ended" 등). 맛보기 종료면 종료 팝업이 대신 알린다(알림 생략). 브라우저에 이미 켠 Pro 상태(배속, 구간 반복, 자막)는 되돌리지 않는다.
   - 앱 presence 데이터에 `pro`(구독 또는 맛보기)를 싣는다(`BrowserPresence.setPro`, `main.dart`에서 연결). 확장은 `zappitRemotePro`로 content script에 전하고, 무료면 YouTube·Netflix 홈과 YouTube 종료 화면의 카드 자동 포커스를 하지 않는다(`AdapterContext.homeRemote`). `pro`가 없는 옛 앱은 Pro로 본다.
   - Netflix 프로필 선택 화면은 state `profilePicker`: 앱 D-pad 버튼이 "Select", Categories 숨김.
-- Pro preview(리버스 트라이얼): 앱과 확장이 처음 연결되면(`ConnectionPhase.connected`) 7일 동안 결제 없이 모든 Pro 기능을 연다. 시작은 Cloud Function `pro_preview_start`(App Check 필수)가 한다: `users/{uid}.proPreviewStartedAt`(서버 시각, 클라이언트는 쓸 수 없음)을 기록한다. 맛보기는 폰당 한 번: iOS DeviceCheck bit0 / Android Play Integrity device recall bitFirst(재설치·초기화로 안 지워짐), 그리고 폰 표식(iOS Keychain 임의 값, Android ANDROID_ID) 해시 `proPreviewClaims/{hash}`. 둘 중 하나라도 걸리면 처음 시작 시각을 물려받거나 이미 끝난 맛보기가 된다. OS가 표식을 주지 않는 폰(드문 비정상 Android 등)은 앱이 만든 임의 값(SharedPreferences, 재설치하면 바뀜)으로 연결은 되지만 `markerFallback`으로 알려 맛보기는 처음부터 끝난 상태다(종료 팝업도 띄우지 않음). 앱은 `PhoneIdentity`(`features/pairing/phone_identity.dart`, 네이티브 채널 `tv.zappit/device`)로 표식·토큰을 보낸다. 끝나는 시각은 RTDB `.info/serverTimeOffset`으로 보정한 서버 시각 기준. 처음 시작할 때만 "You're connected!" 다이얼로그. 구독 중이면 시작하지 않는다. 맛보기 중에도 구매는 막지 않고 Pro 화면에 종료 시각을 보여준다. 넛지(이 폰·계정당 한 번, 연결 중·미구독일 때): 마지막 24시간에 상단 알림 "Pro preview ends tomorrow"(탭하면 Pro 화면), 끝나면(연결 여부와 무관) 팝업 "Your Pro preview has ended"(버튼으로만 닫힘, Learn More → Pro 화면, Close). 앱이 꺼져 있었으면 다음에 앱을 열 때(로딩·QR 화면이 지난 뒤). RevenueCat을 한 번 새로 읽어 구독자에게는 띄우지 않는다. 열려 있던 Pro 시트는 닫히고 별도 알림은 없다.
+- Pro preview(리버스 트라이얼): 앱과 확장이 처음 연결되면(`ConnectionPhase.connected`) 7일 동안 결제 없이 모든 Pro 기능을 연다. 시작은 Cloud Function `pro_preview_start`(App Check 필수)가 한다: `users/{uid}.proPreviewStartedAt`(서버 시각, 클라이언트는 쓸 수 없음)을 기록한다. 맛보기는 폰당 한 번: iOS DeviceCheck bit0 / Android Play Integrity device recall bitFirst(재설치·초기화로 안 지워짐), 그리고 폰 표식(iOS Keychain 임의 값, Android ANDROID_ID) 해시 `proPreviewClaims/{hash}`. 둘 중 하나라도 걸리면 처음 시작 시각을 물려받거나 이미 끝난 맛보기가 된다. OS가 표식을 주지 않는 폰(드문 비정상 Android 등)은 앱이 만든 임의 값(SharedPreferences, 재설치하면 바뀜)으로 연결은 되지만 `markerFallback`으로 알려 맛보기는 처음부터 끝난 상태다(종료 팝업도 띄우지 않음). 앱은 `PhoneIdentity`(`features/pairing/phone_identity.dart`, 네이티브 채널 `tv.zappit/device`)로 표식·토큰을 보낸다. 끝나는 시각은 RTDB `.info/serverTimeOffset`으로 보정한 서버 시각 기준. 처음 시작할 때만 "You're connected!" 다이얼로그. 구독 중이면 시작하지 않는다. 맛보기 중에도 구매는 막지 않고 Pro 화면에 종료 시각을 보여준다. 넛지(이 폰에서 한 번. 계정별이 아님: Reset 후 QR로 다시 연결하면 새 계정이 끝난 맛보기를 물려받아 매번 떴다. 연결 중·미구독일 때): 마지막 24시간에 상단 알림 "Pro preview ends tomorrow"(탭하면 Pro 화면), 끝나면(연결 여부와 무관) 팝업 "Your Pro preview has ended"(버튼으로만 닫힘, Learn More → Pro 화면, Close). 앱이 꺼져 있었으면 다음에 앱을 열 때(로딩·QR 화면이 지난 뒤). RevenueCat을 한 번 새로 읽어 구독자에게는 띄우지 않는다. 열려 있던 Pro 시트는 닫히고 별도 알림은 없다.
 - 결제는 `features/purchase/purchase_service.dart`. RevenueCat App User ID는 Firebase UID다(시작 시 configure, uid가 바뀌면 `syncUser`). QR 연결로 다른 계정에 합류하면 `syncPurchases`(스토어 로그인 창 없음)로 영수증을 그 계정으로 옮긴다. `restorePurchases`는 사용자가 누르는 Restore 버튼에만. Pro 화면은 디자인 시안대로 직접 만든 화면이고 현재 offering의 연간 패키지(`yearly`)를 판다. Pro 사용자의 구독 관리는 RevenueCat Customer Center.
 - 다크 테마만 지원한다. 다국어는 영어 포함 22개 언어(웹과 같은 목록: ar cs de es fr hi hu id it ja ko pl pt(브라질) ro ru th tr uk vi zh_Hans zh_Hant).
 - 상태 관리는 Riverpod 3 + `riverpod_generator`. 전역 접근이 필요한 것(`S` 로컬라이제이션, `Logger`)만 GetIt(`core/services/service_locator.dart`의 `getIt`)에 등록한다. 컨텍스트 없이 문자열이 필요하면 `getIt<S>()`. Riverpod 3에는 StreamProvider의 `.stream`이 없으므로, 모든 이벤트가 필요하면 `ChannelEventBus`처럼 스트림을 객체로 감싸 제공한다.
@@ -103,8 +103,9 @@ Cloud Functions (`../zappit_firebase/functions/`): `npm run serve`(에뮬레이�
 ## 앱 ↔ 확장 실시간 통신 (Ably)
 
 - 앱과 확장은 QR 연결로 같은 (익명) Firebase 계정이 되고, 같은 Ably 채널 `zappit:<Firebase UID>`를 쓴다.
-- 인증은 Ably 토큰: 앱(`RealtimeService`)과 확장(`ably-link.ts`)이 `authCallback`에서 Cloud Function `ably_token`을 부른다. 토큰은 본인 채널 `zappit:{uid}`에만 publish·subscribe·presence 권한, 1시간. 클라이언트에 Ably 키를 두지 않는다(키는 Secret Manager `ABLY_API_KEY`). 앱은 로그인 시 연결, 계정 전환 시 `authorize()`, 로그아웃 시 close. 이름 규칙은 앱 `core/realtime/channel_provider.dart`의 `RealtimeChannelNames`와 확장 `src/lib/ably-channel.ts`의 `getAblyChannelName`에 각각 있다. 바꾸려면 두 곳을 같이 바꾼다.
-- 앱 clientId는 `zappit-flutter`, presence data `{device: 'flutter', type: 'remote', pro, sites}`. `sites`는 이 앱 버전이 전용 리모컨을 아는 사이트(`Site.supported`). 확장은 연결된 앱(여럿이면 모두)이 모르는 사이트를 일반 사이트로 다룬다(`forApp`: target·capability·어댑터 모두 generic, 카드 포커스 같은 사이트 동작 없음). 그래서 확장이 먼저 새 사이트를 지원해도 앱이 업데이트될 때까지는 일반 리모컨만 보인다. `sites`가 없는 앱은 처음 5개를 아는 것으로 본다. 확장은 목록을 `zappitAppSites`(chrome.storage)로 content script에 전하고, 바뀌면 열린 탭의 어댑터를 바꾼다. 확장 clientId는 `extension-{instanceId}`, presence data에 `instanceId`·브라우저·OS·기기 이름·대상 탭 제목.
+- 인증은 Ably 토큰: 앱(`RealtimeService`)과 확장(`ably-link.ts`)이 `authCallback`에서 Cloud Function `ably_token`을 부른다. 토큰은 본인 채널 `zappit:{uid}`에만 publish·subscribe·presence 권한, 24시간. 클라이언트에 Ably 키를 두지 않는다(키는 Secret Manager `ABLY_API_KEY`). 앱은 로그인 시 연결, 계정 전환 시 `authorize()`, 로그아웃 시 close. 이름 규칙은 앱 `core/realtime/channel_provider.dart`의 `RealtimeChannelNames`와 확장 `src/lib/ably-channel.ts`의 `getAblyChannelName`에 각각 있다. 바꾸려면 두 곳을 같이 바꾼다.
+- Ably clientId는 앱과 확장 모두 계정 uid다(토큰이 넣어 줌). Ably가 MAU(월 활성 clientId)로 과금하므로 한 사람은 기기 수와 무관하게 MAU 1개다. 기기 구분은 clientId가 아니라 presence data(`device`, `instanceId`)와 메시지의 `targetInstanceId`·`instanceId`로 한다. SDK는 기기용 패키지(앱 `ably_pubsub_device_flutter` 2.x, 확장 `@ably/pubsub-device` 3.x, `createClient()`)만 MAU 계정에서 받아 준다. `ably_token`은 MAU 패키지로 바꾸기 전까지 옛 clientId(`zappit-flutter`, `extension-…`) 요청도 받는다. 분석: `docs/Ably MAU 요금제 분석.md`.
+- 앱 presence data `{device: 'flutter', type: 'remote', pro, sites}`. `sites`는 이 앱 버전이 전용 리모컨을 아는 사이트(`Site.supported`). 확장은 연결된 앱(여럿이면 모두)이 모르는 사이트를 일반 사이트로 다룬다(`forApp`: target·capability·어댑터 모두 generic, 카드 포커스 같은 사이트 동작 없음). 그래서 확장이 먼저 새 사이트를 지원해도 앱이 업데이트될 때까지는 일반 리모컨만 보인다. `sites`가 없는 앱은 처음 5개를 아는 것으로 본다. 확장은 목록을 `zappitAppSites`(chrome.storage)로 content script에 전하고, 바뀌면 열린 탭의 어댑터를 바꾼다. 확장 presence data에 `instanceId`·브라우저·OS·기기 이름·대상 탭 제목.
 - 선택된 브라우저(`session/{uid}/selectedInstanceId`)만 'target'·'state'·'ack'를 보내고 RTDB에 쓴다. 온라인 브라우저가 하나뿐이고 선택이 비었으면 앱과 확장이 같은 RTDB transaction 규칙으로 그 브라우저를 선택한다.
 - 앱은 포그라운드 동안 RTDB `session/{uid}/appOnline/{push key}`에 `{at, phoneId}`를 쓴다(연결마다 한 항목, `onDisconnect`로 지움). 확장은 이 노드를 항상 듣고, 앱이 있을 때만 Ably를 연다. 팝업 폰 목록의 "Connected"(초록 점)는 그 폰의 `phoneId`가 여기 있고 상단이 "Remote connected"(앱 presence 있음 + 이 브라우저가 선택됨)일 때다. 폰이 연결을 끊을 때는 자기 `phoneId` 항목만 지운다(`BrowserPresence.clearAppOnline`).
 - 확장 background ↔ popup 간 상태는 `chrome.storage` 키 `zappitAblyStatus`(`PopupStatus`)로 동기화한다.
@@ -169,8 +170,8 @@ https://app.notion.com/p/Dev-Strategies-3eb30e346279803992f7fe674ffc93d3?source=
 
 ## Sound
 
-- Flutter <-> Extension 상호 연결 및 콘트롤 가능한 상태가 됐을 때 : connected.mp3
-- Flutter 앱 종료/백그라운드 진입 등 콘트롤 불가능 상태가 됐을 때 : disconnected.mp3
+- Flutter <-> Extension 상호 연결 및 콘트롤 가능한 상태가 됐을 때 : connected.mp3. 이미 연결된 상태에서 다른 폰이 앱을 열어도(RTDB appOnline에 새 `phoneId`) 다시 connected.mp3(확장 `controller.ts` `greetNewPhones`, 첫 연결음 뒤 3초 안의 같은 폰 항목은 무시).
+- Flutter 앱 종료/백그라운드 진입 등 콘트롤 불가능 상태가 됐을 때 : disconnected.mp3. 여러 폰 중 하나만 나가고 다른 폰이 남아 있으면 소리 없음(마지막 폰이 나갈 때만).
 - Spatial Navigation으로 카드 이동시 : move.mp3
 
 
@@ -189,6 +190,8 @@ https://app.notion.com/p/Dev-Strategies-3eb30e346279803992f7fe674ffc93d3?source=
 ## More tab
 
 - Support의 Guide(`tutorialUrl`, `/guide?embed=1`, 메뉴 이름은 웹 가이드 제목과 같게)·FAQ(`faqUrl`, `/faq?embed=1`)는 오른쪽에서 밀려 들어오는 웹뷰(`AppRoutes.webPage`, 뒤로 버튼). 앱 알림이 FAQ 항목을 열 때는 `faqEntryUrl('<id>')`(앵커 id는 웹 FAQ에 고정: toolbar-icon(온보딩 2단계 도움말 줄), site-access, safari-access, chrome-access, camera, sound-blocked 등)
+
+- Developer > Latency test(디버그 빌드만, `latency_test_page.dart`): Ably와 RTDB로 동시에 왕복 20회를 재서 비교한다. Ably는 `echo` 명령(확장 background가 바로 ack), RTDB는 `session/{uid}/latency/ping` → 선택된 브라우저가 `pong`(확장 `latency-echo.ts`). 1회차는 워밍업이라 요약에서 뺀다. Ably를 RTDB로 바꿀지 판단용(`docs/Ably MAU 요금제 분석.md`).
 
 - Contact us : 이메일 클라이언트를 띄운다. sssurf와 동일. 이메일 주소는 Remote Config에서 받아온다. Key = support_email_address
 

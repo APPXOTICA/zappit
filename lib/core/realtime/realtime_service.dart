@@ -1,12 +1,11 @@
 import 'dart:async';
 
-import 'package:ably_flutter/ably_flutter.dart' as ably;
+import 'package:ably_pubsub_device_flutter/ably_pubsub_device_flutter.dart' as ably;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/constants/config.dart' as config;
-import 'package:zappit/protocol/protocol.dart';
 
 part 'realtime_service.g.dart';
 
@@ -32,7 +31,7 @@ class RealtimeService {
 
   RealtimeService._internal();
 
-  ably.Realtime? _realtime;
+  ably.PubSubClient? _realtime;
 
   final _connected = StreamController<bool>.broadcast();
   StreamSubscription<ably.ConnectionStateChange>? _connectionSub;
@@ -54,24 +53,34 @@ class RealtimeService {
 
   Future<void> init() async {
     if (_realtime != null) return;
-    _createClient();
+    _createClient(FirebaseAuth.instance.currentUser?.uid);
     _authSub = FirebaseAuth.instance.authStateChanges().listen(_onUser);
     _lifecycle = AppLifecycleListener(onResume: _reconnectNow);
   }
 
-  void _createClient() {
+  /// The uid [_realtime] was made for (its clientId).
+  String? _clientUid;
+
+  /// clientId is the account's uid, the same on every phone and browser (one
+  /// person is one Ably MAU) and the same as in the token. It must be set
+  /// here: without it the native SDK enters presence with no clientId and the
+  /// browsers never see the app (2026-12-02). So the client is made for one
+  /// uid and replaced whenever the uid changes, the first sign-in included.
+  void _createClient(String? uid) {
+    _clientUid = uid;
     final options = ably.ClientOptions(
-      clientId: Protocol.appClientId,
+      clientId: uid,
       authCallback: _requestToken,
       // Nothing to connect to before sign-in.
       autoConnect: false,
       // Leave presence quickly when the app goes away; extension waits for it.
       transportParams: {'remainPresentFor': '1000'},
-      // Our own commands are not sent back to us: each delivery is billed.
+      // Our own commands are not sent back to this connection (per connection:
+      // the browsers on the same clientId still get them).
       echoMessages: false,
     );
 
-    final realtime = ably.Realtime(options: options);
+    final realtime = ably.createClient(options: options);
     _realtime = realtime;
     _connectionSub = realtime.connection.on().listen((change) {
       if (_realtime != realtime) return; // replaced
@@ -85,10 +94,10 @@ class RealtimeService {
 
   /// The new client is in place before the first await, so a sign-in that
   /// arrives while the old one is closing already connects the new one.
-  Future<void> _replaceClient() async {
+  Future<void> _replaceClient(String? uid) async {
     final old = _realtime;
     final oldSub = _connectionSub;
-    _createClient();
+    _createClient(uid);
     _setConnected(false);
     await oldSub?.cancel();
     try {
@@ -144,7 +153,7 @@ class RealtimeService {
     try {
       final result = await FirebaseFunctions.instanceFor(region: config.region)
           .httpsCallable('ably_token')
-          .call<Map<Object?, Object?>>({'clientId': Protocol.appClientId});
+          .call<Map<Object?, Object?>>({'clientId': FirebaseAuth.instance.currentUser?.uid});
       return ably.TokenRequest.fromMap(Map<String, dynamic>.from(result.data));
     } catch (e) {
       debugPrint('Ably token request failed: $e');
@@ -155,10 +164,9 @@ class RealtimeService {
   Future<void> _onUser(User? user) async {
     final uid = user?.uid;
     if (_realtime == null || uid == _uid) return;
-    final previous = _uid;
     _uid = uid;
     try {
-      if (previous != null) await _replaceClient();
+      if (_clientUid != uid) await _replaceClient(uid);
       if (uid != null && _uid == uid) {
         await realtime.connect();
         _syncStateSoon();
@@ -168,7 +176,7 @@ class RealtimeService {
     }
   }
 
-  ably.Realtime get realtime {
+  ably.PubSubClient get realtime {
     final realtime = _realtime;
     if (realtime == null) throw StateError('RealtimeService not initialized');
     return realtime;

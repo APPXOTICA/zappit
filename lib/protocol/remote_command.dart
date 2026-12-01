@@ -112,6 +112,8 @@ final class RemoteCommand {
   const RemoteCommand.reloadTab() : this._('reload_tab');
 
   const RemoteCommand.ping() : this._('ping');
+  /// DEV latency test: the extension's background acks at once.
+  RemoteCommand.echo(int seq) : this._('echo', {'seq': seq});
 
   /// Every function name the extension understands.
   static const functionNames = <String>{
@@ -125,7 +127,7 @@ final class RemoteCommand {
     'open_url', 'go_home', 'go_page', 'go_genre', 'go_channel', 'go_back', 'nav', 'nav_select', 'close_details',
     'get_playlist', 'play_playlist_item', 'set_shuffle', 'set_playlist_loop',
     'end_screen_play_now', 'end_screen_cancel', 'end_screen_dismiss',
-    'watch_tabs', 'unwatch_tabs', 'activate_tab', 'switch_tab', 'reload_tab', 'ping',
+    'watch_tabs', 'unwatch_tabs', 'activate_tab', 'switch_tab', 'reload_tab', 'ping', 'echo',
   };
 
   /// Builds a command from a model function call. Returns null for unknown names.

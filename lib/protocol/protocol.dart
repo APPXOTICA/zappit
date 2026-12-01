@@ -11,8 +11,8 @@ abstract final class Protocol {
   static const state = 'state';
 
   // Presence
-  static const appClientId = 'zappit-flutter';
-  static const extensionClientIdPrefix = 'extension-';
+  // Ably clientId is the account's uid on every device (MAU pricing): tell
+  // devices apart by these presence `device` values and `instanceId`.
   static const deviceApp = 'flutter';
   static const deviceBrowser = 'browser';
 }

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
 import 'package:go_router/go_router.dart';
@@ -94,6 +96,14 @@ class MorePage extends ConsumerWidget {
                   const _PhoneNameRow(),
                   ZpListRow(title: S.of(context).disconnectPhone, danger: true, onTap: () => _disconnect(context, ref)),
                 ]),
+                // DEV: not in release builds, so no translations.
+                if (kDebugMode) ...[
+                  const SizedBox(height: AppTokens.space6),
+                  const ZpSectionTitle('Developer'),
+                  ZpGroup(children: [
+                    ZpListRow(title: 'Latency test', showChevron: true, onTap: () => context.push(AppRoutes.latencyTest)),
+                  ]),
+                ],
                 const SizedBox(height: AppTokens.space6),
                 const _VersionFooter(),
               ],

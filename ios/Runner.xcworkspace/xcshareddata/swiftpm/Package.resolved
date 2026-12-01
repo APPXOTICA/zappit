@@ -1,6 +1,14 @@
 {
-  "originHash" : "82d3cdd90f77d48cf0679a419f90de4b29bb7360cc1bcf65c08da4af62774fa0",
   "pins" : [
+    {
+      "identity" : "ably-pubsub-cocoa",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ably/ably-pubsub-cocoa",
+      "state" : {
+        "revision" : "c897becb1b0c644a9c67db89e7b247a083b6c540",
+        "version" : "2.0.0"
+      }
+    },
     {
       "identity" : "abseil-cpp-binary",
       "kind" : "remoteSourceControl",
@@ -17,6 +25,15 @@
       "state" : {
         "revision" : "97f7d74dd0e8f3d0fe5fc75cc8957aa73bdc948a",
         "version" : "11.3.2"
+      }
+    },
+    {
+      "identity" : "delta-codec-cocoa",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ably/delta-codec-cocoa",
+      "state" : {
+        "revision" : "d53eec08f9443c6160d941327a6f9d8bbb93cea2",
+        "version" : "1.3.5"
       }
     },
     {
@@ -101,6 +118,15 @@
       }
     },
     {
+      "identity" : "msgpack-objective-c",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rvi/msgpack-objective-C",
+      "state" : {
+        "revision" : "3e36b48e04ecd756cb927bd5f5b9bf6d45e475f9",
+        "version" : "0.4.0"
+      }
+    },
+    {
       "identity" : "nanopb",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/firebase/nanopb.git",
@@ -155,5 +181,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }

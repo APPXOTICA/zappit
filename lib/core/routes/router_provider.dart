@@ -15,6 +15,7 @@ import 'package:zappit/features/remote/presentation/pages/remote_page.dart';
 import 'package:zappit/features/settings/presentation/pages/more_page.dart';
 import 'package:zappit/features/settings/presentation/pages/remote_settings_page.dart';
 import 'package:zappit/features/shell/presentation/app_shell.dart';
+import 'package:zappit/features/settings/presentation/pages/latency_test_page.dart';
 import 'package:zappit/features/sites/presentation/supported_sites_page.dart';
 import 'package:zappit/features/tabs/presentation/pages/tabs_page.dart';
 import 'package:zappit/shared/widgets/web_view_page.dart';
@@ -70,6 +71,11 @@ GoRouter router(Ref ref) {
         path: AppRoutes.supportedSites,
         parentNavigatorKey: rootNavigatorKey,
         pageBuilder: (context, state) => _push(state, const SupportedSitesPage()),
+      ),
+      GoRoute(
+        path: AppRoutes.latencyTest,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) => _push(state, const LatencyTestPage()),
       ),
       GoRoute(
         path: AppRoutes.webView,

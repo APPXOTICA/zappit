@@ -161,14 +161,15 @@ class ProPreview extends _$ProPreview {
     );
   }
 
-  /// The last day, once per account on this phone, while connected and not
-  /// subscribed: a top notice.
+  /// The last day, once on this phone (not per account: a Reset and a new QR
+  /// pairing make a new account with the same preview), while connected and
+  /// not subscribed: a top notice.
   void _nudge() {
     final uid = ref.read(currentUidProvider);
     final endsAt = state.endsAt;
     if (uid == null || endsAt == null || !state.active || !_connected || ref.read(proControllerProvider)) return;
     if (endsAt.difference(serverNow(ref)) > proPreviewEndingSoon) return;
-    if (!ref.read(preferencesProvider).markOnce('proPreviewEndingSoon:$uid')) return;
+    if (!ref.read(preferencesProvider).markOnce('proPreviewEndingSoon')) return;
     unawaited(Analytics.event('pro_preview_nudge', {'kind': 'ending_soon'}));
     AppNotice.top(
       title: getIt<S>().proPreviewEndsTomorrow,
@@ -182,13 +183,15 @@ class ProPreview extends _$ProPreview {
   bool _endedShowing = false;
   VoidCallback? _waitForApp;
 
-  /// After the end, once per account on this phone and not subscribed, a
+  /// After the end, once on this phone (not per account: every Reset and QR
+  /// pairing makes a new account that inherits the ended preview) and not
+  /// subscribed, a
   /// popup (only its buttons close it): when it ends with the app open, or
   /// the next time the app opens. Learn More opens the Pro screen. Not on a
   /// phone without an OS marker: it never gets a preview, so it never "ends".
   Future<void> _endedPopup() async {
     final uid = ref.read(currentUidProvider);
-    if (uid == null || _endedShowing || ref.read(preferencesProvider).isMarked('proPreviewEnded:$uid')) return;
+    if (uid == null || _endedShowing || ref.read(preferencesProvider).isMarked('proPreviewEnded')) return;
     if ((await PhoneIdentity.load())?.fallback ?? false) return;
     final router = ref.read(routerProvider);
     // Not over the loading or sign-in screen: wait until the app is in.
@@ -217,7 +220,7 @@ class ProPreview extends _$ProPreview {
       if (ref.read(proControllerProvider) || ref.read(currentUidProvider) != uid || state.active) return;
       final context = rootNavigatorKey.currentContext;
       if (context == null || !context.mounted) return;
-      if (!ref.read(preferencesProvider).markOnce('proPreviewEnded:$uid')) return;
+      if (!ref.read(preferencesProvider).markOnce('proPreviewEnded')) return;
       unawaited(Analytics.event('pro_preview_nudge', {'kind': 'ended'}));
       final s = S.of(context);
       final result = await showOkCancelAlertDialog(
