@@ -138,6 +138,8 @@
   "hideChat": "チャットを非表示",
   "showChat": "チャットを表示",
   "frameByFrame": "コマ送り",
+  "previousFrame": "前のフレーム",
+  "nextFrame": "次のフレーム",
   "theaterMode": "シアターモード",
   "exitFullScreen": "全画面表示を終了",
   "fullScreen": "全画面表示",

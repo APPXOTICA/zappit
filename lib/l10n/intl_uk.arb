@@ -138,6 +138,8 @@
   "hideChat": "Сховати чат",
   "showChat": "Показати чат",
   "frameByFrame": "Покадрово",
+  "previousFrame": "Попередній кадр",
+  "nextFrame": "Наступний кадр",
   "theaterMode": "Режим кінотеатру",
   "exitFullScreen": "Вийти з повноекранного режиму",
   "fullScreen": "На весь екран",

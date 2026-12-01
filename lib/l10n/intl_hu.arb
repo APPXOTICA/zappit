@@ -138,6 +138,8 @@
   "hideChat": "Csevegés elrejtése",
   "showChat": "Csevegés mutatása",
   "frameByFrame": "Képkockánként",
+  "previousFrame": "Előző képkocka",
+  "nextFrame": "Következő képkocka",
   "theaterMode": "Moziüzemmód",
   "exitFullScreen": "Kilépés a teljes képernyőből",
   "fullScreen": "Teljes képernyő",

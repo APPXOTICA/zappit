@@ -138,6 +138,8 @@
   "hideChat": "Chat ausblenden",
   "showChat": "Chat einblenden",
   "frameByFrame": "Bild für Bild",
+  "previousFrame": "Vorheriges Einzelbild",
+  "nextFrame": "Nächstes Einzelbild",
   "theaterMode": "Kinomodus",
   "exitFullScreen": "Vollbild beenden",
   "fullScreen": "Vollbild",

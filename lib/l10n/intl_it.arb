@@ -138,6 +138,8 @@
   "hideChat": "Nascondi chat",
   "showChat": "Mostra chat",
   "frameByFrame": "Fotogramma per fotogramma",
+  "previousFrame": "Fotogramma precedente",
+  "nextFrame": "Fotogramma successivo",
   "theaterMode": "Modalità cinema",
   "exitFullScreen": "Esci da schermo intero",
   "fullScreen": "Schermo intero",

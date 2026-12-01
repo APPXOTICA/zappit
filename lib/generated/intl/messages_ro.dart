@@ -348,6 +348,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mute": MessageLookupByLibrary.simpleMessage("Dezactivează sunetul"),
     "nextChapter": MessageLookupByLibrary.simpleMessage("Capitolul următor"),
     "nextEpisode": MessageLookupByLibrary.simpleMessage("Episodul următor"),
+    "nextFrame": MessageLookupByLibrary.simpleMessage("Cadrul următor"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Fila următoare"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Videoclipul următor"),
     "noBrowser": MessageLookupByLibrary.simpleMessage("Niciun browser"),
@@ -554,6 +555,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousChapter": MessageLookupByLibrary.simpleMessage(
       "Capitolul anterior",
     ),
+    "previousFrame": MessageLookupByLibrary.simpleMessage("Cadrul anterior"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Fila anterioară"),
     "previousVideo": MessageLookupByLibrary.simpleMessage(
       "Videoclipul anterior",

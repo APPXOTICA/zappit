@@ -134,6 +134,17 @@ class PlaybackController extends _$PlaybackController {
     return target;
   }
 
+  /// Whole frames (1/30 s, as the frame dial and buttons count) the video can
+  /// still move [forward] (later) or back (earlier) from the interpolated
+  /// position before it hits the end (or the start).
+  int framesLeft({required bool forward}) {
+    final d = state.duration;
+    if (d <= 0) return 0;
+    final position = _timeline.positionAt(_now);
+    final seconds = forward ? d - position : position;
+    return (seconds * 30 + 1e-6).floor().clamp(0, 1 << 30);
+  }
+
   // Speed
   void holdRate(double rate) {
     _rateHold = Held(rate, _now);

@@ -21,7 +21,7 @@ void main() {
 
   group('command', () {
     test('every fixture fn is a known function and payload round-trips', () {
-      for (final name in ['command_seek_forward', 'command_set_ab', 'command_set_sleep_timer_eov']) {
+      for (final name in ['command_seek_forward', 'command_set_ab', 'command_set_sleep_timer_eov', 'command_frame_step_no_ack']) {
         final json = fixture(name)! as Map<String, dynamic>;
         expect(RemoteCommand.functionNames, contains(json['fn']), reason: name);
         expect(json['schema_version'], Protocol.schemaVersion);
@@ -32,6 +32,7 @@ void main() {
           targetInstanceId: json['targetInstanceId'] as String,
           source: CommandSource.values.byName(json['source'] as String),
           timestamp: json['timestamp'] as int,
+          ack: json['noAck'] != true,
         );
         expect(payload, json, reason: name);
       }

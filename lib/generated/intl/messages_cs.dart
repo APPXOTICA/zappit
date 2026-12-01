@@ -340,6 +340,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mute": MessageLookupByLibrary.simpleMessage("Ztlumit"),
     "nextChapter": MessageLookupByLibrary.simpleMessage("Další kapitola"),
     "nextEpisode": MessageLookupByLibrary.simpleMessage("Další díl"),
+    "nextFrame": MessageLookupByLibrary.simpleMessage("Další snímek"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Další karta"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Další video"),
     "noBrowser": MessageLookupByLibrary.simpleMessage("Žádný prohlížeč"),
@@ -540,6 +541,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousChapter": MessageLookupByLibrary.simpleMessage(
       "Předchozí kapitola",
     ),
+    "previousFrame": MessageLookupByLibrary.simpleMessage("Předchozí snímek"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Předchozí karta"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Předchozí video"),
     "pricePerMonth": m22,

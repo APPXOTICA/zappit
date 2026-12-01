@@ -138,6 +138,8 @@
   "hideChat": "Ẩn trò chuyện",
   "showChat": "Hiện trò chuyện",
   "frameByFrame": "Từng khung hình",
+  "previousFrame": "Khung hình trước",
+  "nextFrame": "Khung hình tiếp theo",
   "theaterMode": "Chế độ rạp chiếu phim",
   "exitFullScreen": "Thoát toàn màn hình",
   "fullScreen": "Toàn màn hình",

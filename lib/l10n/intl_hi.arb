@@ -138,6 +138,8 @@
   "hideChat": "चैट छिपाएँ",
   "showChat": "चैट दिखाएँ",
   "frameByFrame": "एक-एक फ़्रेम",
+  "previousFrame": "पिछला फ़्रेम",
+  "nextFrame": "अगला फ़्रेम",
   "theaterMode": "थिएटर मोड",
   "exitFullScreen": "फ़ुल स्क्रीन से बाहर निकलें",
   "fullScreen": "फ़ुल स्क्रीन",

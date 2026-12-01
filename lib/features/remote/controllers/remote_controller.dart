@@ -120,6 +120,15 @@ class RemoteController {
     _frameFlush ??= Timer(const Duration(milliseconds: 100), flushFrames);
   }
 
+  /// Frames the paused video can still move later (`forward`) or earlier.
+  int framesLeft({required bool forward}) => _playback.framesLeft(forward: forward);
+
+  /// Frame buttons (free): one frame, sent at once without an ack.
+  void stepFrameNow(int frames) {
+    _playback.seekBy(frames / 30);
+    _bus.fireNoAck(RemoteCommand.frameStep(frames));
+  }
+
   void flushFrames() {
     _frameFlush?.cancel();
     _frameFlush = null;

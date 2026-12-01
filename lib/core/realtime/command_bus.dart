@@ -114,6 +114,26 @@ class CommandBus {
     unawaited(send(command, source: source));
   }
 
+  /// Sends [command] at once and neither asks for nor waits for an `ack`
+  /// (`noAck`): half the messages, but no "Browser not responding" and no
+  /// failure notice. For presses where each tap must go out on its own.
+  void fireNoAck(RemoteCommand command) {
+    final target = _ref.read(connectionStatusProvider).selected;
+    final publisher = _ref.read(commandPublisherProvider);
+    if (target == null || !publisher.isReady) return;
+    unawaited(
+      publisher
+          .publish(command.toPayload(
+            requestId: _uuid.v4(),
+            targetInstanceId: target.instanceId,
+            source: CommandSource.button,
+            timestamp: DateTime.now().millisecondsSinceEpoch,
+            ack: false,
+          ))
+          .catchError((Object e) => debugPrint('publish ${command.fn} failed: $e')),
+    );
+  }
+
   void _showTimeout(String browserLabel) {
     final now = DateTime.now();
     if (now.difference(_lastTimeoutNotice) < const Duration(seconds: 5)) return;

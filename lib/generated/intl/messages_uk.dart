@@ -342,6 +342,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mute": MessageLookupByLibrary.simpleMessage("Вимкнути звук"),
     "nextChapter": MessageLookupByLibrary.simpleMessage("Наступний розділ"),
     "nextEpisode": MessageLookupByLibrary.simpleMessage("Наступна серія"),
+    "nextFrame": MessageLookupByLibrary.simpleMessage("Наступний кадр"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Наступна вкладка"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Наступне відео"),
     "noBrowser": MessageLookupByLibrary.simpleMessage("Немає браузера"),
@@ -544,6 +545,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousChapter": MessageLookupByLibrary.simpleMessage(
       "Попередній розділ",
     ),
+    "previousFrame": MessageLookupByLibrary.simpleMessage("Попередній кадр"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Попередня вкладка"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Попереднє відео"),
     "pricePerMonth": m22,

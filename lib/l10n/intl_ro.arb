@@ -138,6 +138,8 @@
   "hideChat": "Ascunde chatul",
   "showChat": "Afișează chatul",
   "frameByFrame": "Cadru cu cadru",
+  "previousFrame": "Cadrul anterior",
+  "nextFrame": "Cadrul următor",
   "theaterMode": "Mod cinema",
   "exitFullScreen": "Ieși din ecran complet",
   "fullScreen": "Ecran complet",

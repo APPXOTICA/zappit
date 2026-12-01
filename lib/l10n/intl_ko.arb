@@ -138,6 +138,8 @@
   "hideChat": "채팅 숨기기",
   "showChat": "채팅 보기",
   "frameByFrame": "프레임 단위 이동",
+  "previousFrame": "이전 프레임",
+  "nextFrame": "다음 프레임",
   "theaterMode": "영화관 모드",
   "exitFullScreen": "전체 화면 종료",
   "fullScreen": "전체 화면",

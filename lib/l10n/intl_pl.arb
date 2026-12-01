@@ -138,6 +138,8 @@
   "hideChat": "Ukryj czat",
   "showChat": "Pokaż czat",
   "frameByFrame": "Klatka po klatce",
+  "previousFrame": "Poprzednia klatka",
+  "nextFrame": "Następna klatka",
   "theaterMode": "Tryb kinowy",
   "exitFullScreen": "Zamknij pełny ekran",
   "fullScreen": "Pełny ekran",

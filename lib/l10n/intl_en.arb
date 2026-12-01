@@ -691,6 +691,14 @@
   "@frameByFrame": {
     "description": "Accessibility label of the frame dial above the timeline (drag to step one frame at a time)."
   },
+  "previousFrame": "Previous frame",
+  "@previousFrame": {
+    "description": "Accessibility label of the button that steps the paused video back one frame (free users)."
+  },
+  "nextFrame": "Next frame",
+  "@nextFrame": {
+    "description": "Accessibility label of the button that steps the paused video forward one frame (free users)."
+  },
   "theaterMode": "Theater mode",
   "@theaterMode": {
     "description": "Accessibility label."

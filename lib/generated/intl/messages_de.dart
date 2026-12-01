@@ -342,6 +342,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mute": MessageLookupByLibrary.simpleMessage("Stummschalten"),
     "nextChapter": MessageLookupByLibrary.simpleMessage("Nächstes Kapitel"),
     "nextEpisode": MessageLookupByLibrary.simpleMessage("Nächste Folge"),
+    "nextFrame": MessageLookupByLibrary.simpleMessage("Nächstes Einzelbild"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Nächster Tab"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Nächstes Video"),
     "noBrowser": MessageLookupByLibrary.simpleMessage("Kein Browser"),
@@ -547,6 +548,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "previousChapter": MessageLookupByLibrary.simpleMessage(
       "Vorheriges Kapitel",
+    ),
+    "previousFrame": MessageLookupByLibrary.simpleMessage(
+      "Vorheriges Einzelbild",
     ),
     "previousTab": MessageLookupByLibrary.simpleMessage("Vorheriger Tab"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Vorheriges Video"),

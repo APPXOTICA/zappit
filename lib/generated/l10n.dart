@@ -1427,6 +1427,26 @@ class S {
     );
   }
 
+  /// `Previous frame`
+  String get previousFrame {
+    return Intl.message(
+      'Previous frame',
+      name: 'previousFrame',
+      desc: 'Accessibility label of the button that steps the paused video back one frame (free users).',
+      args: [],
+    );
+  }
+
+  /// `Next frame`
+  String get nextFrame {
+    return Intl.message(
+      'Next frame',
+      name: 'nextFrame',
+      desc: 'Accessibility label of the button that steps the paused video forward one frame (free users).',
+      args: [],
+    );
+  }
+
   /// `Theater mode`
   String get theaterMode {
     return Intl.message(

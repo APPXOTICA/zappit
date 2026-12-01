@@ -339,6 +339,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mute": MessageLookupByLibrary.simpleMessage("كتم الصوت"),
     "nextChapter": MessageLookupByLibrary.simpleMessage("الفصل التالي"),
     "nextEpisode": MessageLookupByLibrary.simpleMessage("الحلقة التالية"),
+    "nextFrame": MessageLookupByLibrary.simpleMessage("الإطار التالي"),
     "nextTab": MessageLookupByLibrary.simpleMessage("علامة التبويب التالية"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("الفيديو التالي"),
     "noBrowser": MessageLookupByLibrary.simpleMessage("لا يوجد متصفح"),
@@ -533,6 +534,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يمكن تشغيل قائمة التشغيل هذه عشوائيًا",
     ),
     "previousChapter": MessageLookupByLibrary.simpleMessage("الفصل السابق"),
+    "previousFrame": MessageLookupByLibrary.simpleMessage("الإطار السابق"),
     "previousTab": MessageLookupByLibrary.simpleMessage(
       "علامة التبويب السابقة",
     ),

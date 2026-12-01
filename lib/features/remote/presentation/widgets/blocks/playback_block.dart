@@ -8,6 +8,8 @@ import 'package:zappit/features/remote/controllers/playback_math.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
 import 'package:zappit/features/remote/presentation/sheets/sleep_timer_sheet.dart';
+import 'package:zappit/features/purchase/pro_preview.dart';
+import 'package:zappit/features/remote/presentation/widgets/blocks/frame_buttons.dart';
 import 'package:zappit/features/remote/presentation/widgets/blocks/frame_dial.dart';
 import 'package:zappit/protocol/messages.dart';
 import 'package:zappit/protocol/protocol.dart';
@@ -224,6 +226,7 @@ class _TopRow extends ConsumerWidget {
     final hasFullscreen = target?.has(Capability.fullscreen) ?? false;
     final hasChat = (target?.has(Capability.chat) ?? false) && site.chatAvailable;
     final isLive = ref.watch(playbackControllerProvider.select((v) => v.isLive));
+    final pro = ref.watch(proAccessProvider);
     final hasDial = (target?.has(Capability.frameStep) ?? false) && hasData && !isLive && !isPhoto;
 
     final row = Row(
@@ -275,7 +278,7 @@ class _TopRow extends ConsumerWidget {
           alignment: Alignment.center,
           children: [
             row,
-            if (width >= 96) FrameDial(width: width),
+            if (width >= 96) (pro ? FrameDial(width: width) : FrameButtons(width: width)),
           ],
         );
       },

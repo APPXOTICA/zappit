@@ -138,6 +138,8 @@
   "hideChat": "Sohbeti gizle",
   "showChat": "Sohbeti göster",
   "frameByFrame": "Kare kare",
+  "previousFrame": "Önceki kare",
+  "nextFrame": "Sonraki kare",
   "theaterMode": "Sinema modu",
   "exitFullScreen": "Tam ekrandan çık",
   "fullScreen": "Tam ekran",

@@ -138,6 +138,8 @@
   "hideChat": "Skrýt chat",
   "showChat": "Zobrazit chat",
   "frameByFrame": "Snímek po snímku",
+  "previousFrame": "Předchozí snímek",
+  "nextFrame": "Další snímek",
   "theaterMode": "Režim kina",
   "exitFullScreen": "Ukončit celou obrazovku",
   "fullScreen": "Celá obrazovka",

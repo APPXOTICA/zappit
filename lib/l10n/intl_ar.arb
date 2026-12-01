@@ -138,6 +138,8 @@
   "hideChat": "إخفاء الدردشة",
   "showChat": "إظهار الدردشة",
   "frameByFrame": "إطارًا بإطار",
+  "previousFrame": "الإطار السابق",
+  "nextFrame": "الإطار التالي",
   "theaterMode": "وضع المسرح",
   "exitFullScreen": "الخروج من ملء الشاشة",
   "fullScreen": "ملء الشاشة",

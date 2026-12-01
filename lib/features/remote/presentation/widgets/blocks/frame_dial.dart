@@ -13,10 +13,11 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// Distance between two ticks: one frame.
 const _tick = 8.0;
 
-/// Frame-by-frame jog dial (Pro, paused): drag the ticks like a timeline,
+/// Frame-by-frame jog dial (Pro, paused; free users get [FrameButtons]): drag the ticks like a timeline,
 /// right for earlier frames, left for later ones; a haptic tick per frame.
 /// A flick keeps it turning and slowing down; it always comes to rest with a
-/// tick on the centre line. Dimmed and inert while playing, for free users,
+/// tick on the centre line. At the end (or the start) of the video it stops
+/// dead, even mid-flick, with a heavy haptic. Dimmed and inert while playing
 /// and during ads.
 class FrameDial extends ConsumerStatefulWidget {
   const FrameDial({super.key, required this.width});
@@ -44,6 +45,10 @@ class _FrameDialState extends ConsumerState<FrameDial> with SingleTickerProvider
   /// A finger is on the dial: no spinning or settling meanwhile.
   bool _dragging = false;
 
+  /// The dial is against the end or the start of the video (the heavy haptic
+  /// fires once per arrival, and again on every new push against it).
+  bool _hitLimit = false;
+
   double get _offset => _spin.value;
 
   @override
@@ -52,22 +57,42 @@ class _FrameDialState extends ConsumerState<FrameDial> with SingleTickerProvider
     super.dispose();
   }
 
-  void _step(int frames) {
-    unawaited(HapticFeedback.selectionClick());
+  void _step(int frames, {bool haptic = true}) {
+    if (haptic) unawaited(HapticFeedback.selectionClick());
     ref.read(remoteControllerProvider).stepFrames(frames);
   }
 
   void _moveTo(double offset) {
+    // The ticks stop where the video does: `lo` is the end (later frames are
+    // to the left), `hi` the start.
+    final remote = ref.read(remoteControllerProvider);
+    final lo = -(_frame + remote.framesLeft(forward: true)) * _tick;
+    final hi = (remote.framesLeft(forward: false) - _frame) * _tick;
+    if (offset < lo || offset > hi) {
+      final edge = offset < lo ? lo : hi;
+      if (_spin.isAnimating) _spin.stop();
+      if ((_spin.value - edge).abs() > 0.001) {
+        _spin.value = edge; // comes back here with offset == edge
+        return;
+      }
+      offset = edge;
+    }
+    final atLimit = (offset - lo).abs() < 0.001 || (offset - hi).abs() < 0.001;
+    final landed = atLimit && !_hitLimit;
+    _hitLimit = atLimit;
+
     final frame = -(offset / _tick).round();
     if (frame != _frame) {
-      _step(frame - _frame);
+      _step(frame - _frame, haptic: !landed);
       _frame = frame;
     }
+    if (landed) unawaited(HapticFeedback.heavyImpact());
     setState(() {});
   }
 
   void _dragStart(DragStartDetails _) {
     _dragging = true;
+    _hitLimit = false;
     _spin.stop();
   }
 
@@ -114,8 +139,8 @@ class _FrameDialState extends ConsumerState<FrameDial> with SingleTickerProvider
     return Semantics(
       label: S.of(context).frameByFrame,
       enabled: enabled,
-      onIncrease: enabled ? () => _step(1) : null,
-      onDecrease: enabled ? () => _step(-1) : null,
+      onIncrease: enabled ? () => _spin.value = _offset - _tick : null,
+      onDecrease: enabled ? () => _spin.value = _offset + _tick : null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onHorizontalDragStart: enabled ? _dragStart : null,
@@ -163,7 +188,7 @@ class _FrameDialState extends ConsumerState<FrameDial> with SingleTickerProvider
   }
 }
 
-/// Short ticks with a long one every fourth, shifted by [offset].
+/// Short ticks with a long one every fifth (groups of five frames), shifted by [offset].
 class _TicksPainter extends CustomPainter {
   _TicksPainter({required this.offset, required this.color});
 
@@ -183,7 +208,7 @@ class _TicksPainter extends CustomPainter {
     final last = ((size.width - center - offset) / _tick).ceil();
     for (var k = first; k <= last; k++) {
       final x = center + offset + k * _tick;
-      final half = (k % 4 == 0 ? 0.3 : 0.17) * size.height;
+      final half = (k % 5 == 0 ? 0.3 : 0.17) * size.height;
       canvas.drawLine(Offset(x, mid - half), Offset(x, mid + half), paint);
     }
   }

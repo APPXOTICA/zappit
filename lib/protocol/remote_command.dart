@@ -142,6 +142,7 @@ final class RemoteCommand {
     required String targetInstanceId,
     required CommandSource source,
     required int timestamp,
+    bool ack = true,
   }) =>
       {
         'fn': fn,
@@ -151,6 +152,8 @@ final class RemoteCommand {
         'targetInstanceId': targetInstanceId,
         'schema_version': Protocol.schemaVersion,
         'timestamp': timestamp,
+        // The extension sends no `ack` (frame buttons: one message less each way).
+        if (!ack) 'noAck': true,
       };
 
   @override

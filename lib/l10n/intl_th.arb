@@ -138,6 +138,8 @@
   "hideChat": "ซ่อนแชท",
   "showChat": "แสดงแชท",
   "frameByFrame": "ทีละเฟรม",
+  "previousFrame": "เฟรมก่อนหน้า",
+  "nextFrame": "เฟรมถัดไป",
   "theaterMode": "โหมดโรงภาพยนตร์",
   "exitFullScreen": "ออกจากโหมดเต็มหน้าจอ",
   "fullScreen": "เต็มหน้าจอ",

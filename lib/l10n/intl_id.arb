@@ -138,6 +138,8 @@
   "hideChat": "Sembunyikan chat",
   "showChat": "Tampilkan chat",
   "frameByFrame": "Per frame",
+  "previousFrame": "Frame sebelumnya",
+  "nextFrame": "Frame berikutnya",
   "theaterMode": "Mode bioskop",
   "exitFullScreen": "Keluar dari layar penuh",
   "fullScreen": "Layar penuh",

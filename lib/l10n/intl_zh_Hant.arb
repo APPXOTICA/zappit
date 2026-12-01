@@ -138,6 +138,8 @@
   "hideChat": "隱藏聊天室",
   "showChat": "顯示聊天室",
   "frameByFrame": "逐格",
+  "previousFrame": "上一幀",
+  "nextFrame": "下一幀",
   "theaterMode": "劇院模式",
   "exitFullScreen": "結束全螢幕",
   "fullScreen": "全螢幕",
