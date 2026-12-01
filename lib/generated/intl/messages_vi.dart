@@ -446,6 +446,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nhấp vào biểu tượng Zappit trên thanh công cụ của trình duyệt, rồi quét mã QR. Sau khi kết nối, hãy phát một video YouTube và xem điều kỳ diệu xảy ra!",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("Quét mã QR"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Nhấp vào biểu tượng Zappit trên thanh công cụ trình duyệt",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Bắt đầu"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Không thấy biểu tượng Zappit?",

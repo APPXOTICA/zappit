@@ -446,6 +446,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "انقر على أيقونة Zappit في شريط أدوات المتصفح، ثم امسح رمز QR ضوئيًا. بعد الاتصال، شغّل فيديو على YouTube وشاهد السحر يحدث!",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("امسح رمز QR"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "النقر على أيقونة Zappit في شريط أدوات المتصفح",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("ابدأ"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "لا ترى أيقونة Zappit؟",

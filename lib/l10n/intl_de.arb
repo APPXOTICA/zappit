@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Zappit-Symbol nicht zu sehen?",
   "onboarding1AnimLabel": "zappit.tv/get wird im Browser eingegeben und die Zappit-Erweiterung hinzugefügt",
   "onboarding2AnimLabel": "Klick auf das Zappit-Symbol im Browser, dann wird der QR-Code mit dem Handy gescannt",
+  "onboarding3AnimLabel": "Klick auf das Zappit-Symbol in der Browser-Symbolleiste",
   "obAnimTagline": "Schluss mit der Maus.",
   "obAnimAddExtension": "Erweiterung hinzufügen",
   "obAnimAdded": "Hinzugefügt",

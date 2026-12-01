@@ -335,6 +335,7 @@
   "onboardingIconHelp": "ไม่เห็นไอคอน Zappit ใช่ไหม",
   "onboarding1AnimLabel": "พิมพ์ zappit.tv/get ในเบราว์เซอร์และเพิ่มส่วนขยาย Zappit",
   "onboarding2AnimLabel": "คลิกไอคอน Zappit ในเบราว์เซอร์ แล้วสแกน QR โค้ดด้วยมือถือ",
+  "onboarding3AnimLabel": "คลิกไอคอน Zappit ในแถบเครื่องมือของเบราว์เซอร์",
   "obAnimTagline": "ลาก่อนเมาส์",
   "obAnimAddExtension": "เพิ่มส่วนขยาย",
   "obAnimAdded": "เพิ่มแล้ว",

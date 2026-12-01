@@ -447,6 +447,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "Отсканируйте QR-код",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Нажатие на значок Zappit на панели инструментов браузера",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Начать"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Не видите значок Zappit?",

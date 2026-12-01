@@ -7,7 +7,6 @@ import 'package:zappit/core/firebase/session_repository.dart';
 import 'package:zappit/core/storage/preferences.dart';
 import 'package:zappit/features/pairing/pairing_service.dart';
 import 'package:zappit/features/pairing/presentation/pair_page.dart';
-import 'package:zappit/features/pairing/presentation/scan_page.dart';
 import 'package:zappit/features/loading/presentation/pages/loading_page.dart';
 import 'package:zappit/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:zappit/features/purchase/presentation/pages/pro_page.dart';
@@ -34,8 +33,14 @@ GoRouter router(Ref ref) {
     redirect: notifier.redirect,
     routes: [
       GoRoute(path: AppRoutes.loading, builder: (context, state) => const LoadingPage()),
-      // First run, or pushed from the QR screen's "How to install" button.
+      // First run.
       GoRoute(path: AppRoutes.onboarding, pageBuilder: (context, state) => _push(state, const OnboardingPage())),
+      // The QR screen's "How to install the extension" (also from the modal while paired).
+      GoRoute(
+        path: AppRoutes.installGuide,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) => _push(state, const OnboardingPage()),
+      ),
       GoRoute(path: AppRoutes.pair, builder: (context, state) => const PairPage()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -64,7 +69,7 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: AppRoutes.scan,
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) => _modal(state, const ScanPage()),
+        pageBuilder: (context, state) => _modal(state, const PairPage(modal: true)),
       ),
       GoRoute(
         path: AppRoutes.supportedSites,
@@ -134,7 +139,7 @@ class _RouteNotifier extends ChangeNotifier {
       };
     }
     // Not paired: onboarding (first run), the QR screen, and the pages they open.
-    const unpairedPages = {AppRoutes.onboarding, AppRoutes.pair, AppRoutes.webView};
+    const unpairedPages = {AppRoutes.onboarding, AppRoutes.installGuide, AppRoutes.pair, AppRoutes.webView};
     if (paired == false && !unpairedPages.contains(location)) return unpairedHome;
     if (paired == true && (location == AppRoutes.pair || location == AppRoutes.onboarding)) return AppRoutes.remote;
     return null;

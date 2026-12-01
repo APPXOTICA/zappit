@@ -16,8 +16,8 @@ import 'package:zappit/shared/widgets/web_view_page.dart';
 /// First run, before the QR screen (design: OB-0, OB-1, OB-2): welcome,
 /// 1. add the extension on the computer, 2. how to scan its QR code. Done →
 /// the QR screen; it is not shown again on its own (also skipped once this
-/// phone has been connected). The QR screen's "How to install" button opens
-/// it again at step 1 (no welcome).
+/// phone has been connected). The QR screen's "How to install the extension"
+/// link opens it again at step 1 (no welcome, `AppRoutes.installGuide`).
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
 
@@ -36,7 +36,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   void _done() {
     ref.read(preferencesProvider).setOnboardingDone();
-    context.go(AppRoutes.pair);
+    // Opened from the QR screen: back to it (the modal one stays open).
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutes.pair);
+    }
   }
 
   void _back() => setState(() => _page--);
@@ -393,7 +398,7 @@ class _Step1 extends StatelessWidget {
   }
 }
 
-/// Step 2: click the toolbar icon, scan the code. Help row when the icon is hidden.
+/// Step 2: click the toolbar icon, scan the code. Text link when the icon is hidden.
 class _Step2 extends StatelessWidget {
   const _Step2();
 
@@ -404,17 +409,12 @@ class _Step2 extends StatelessWidget {
       children: [
         _Header(title: s.onboarding2Title, body: s.onboarding2Body),
         const Ob2Animation(),
-        const SizedBox(height: 40),
-        // Same button as step 1's "Share link". The Chrome / Safari fix lives in
-        // the FAQ (web view, rises from the bottom).
-        Semantics(
-          label: s.onboardingIconHelpLabel,
-          excludeSemantics: true,
-          child: ZpButton(
-            label: s.onboardingIconHelp,
-            icon: const Icon(Icons.extension),
-            onPressed: () => context.push(AppRoutes.webView, extra: WebViewArgs(title: s.faq, url: faqEntryUrl('toolbar-icon'))),
-          ),
+        const SizedBox(height: 20 - ZpTextLink.slop),
+        // The Chrome / Safari fix lives in the FAQ (web view, rises from the bottom).
+        ZpTextLink(
+          label: s.onboardingIconHelp,
+          semanticsLabel: s.onboardingIconHelpLabel,
+          onTap: () => context.push(AppRoutes.webView, extra: WebViewArgs(title: s.faq, url: faqEntryUrl('toolbar-icon'))),
         ),
       ],
     );

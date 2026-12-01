@@ -441,6 +441,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "QR kodunu tarayın",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Tarayıcı araç çubuğundaki Zappit simgesine tıklama",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Başlayalım"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Zappit simgesini göremiyor musunuz?",

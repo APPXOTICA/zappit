@@ -327,6 +327,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "點選瀏覽器工具列中的 Zappit 圖示，然後掃描 QR 碼。連線後，播放一支 YouTube 影片，見證神奇的時刻！",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("掃描 QR 碼"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "點擊瀏覽器工具列中的 Zappit 圖示",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("開始使用"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "看不到 Zappit 圖示？",

@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Zappit simgesini göremiyor musunuz?",
   "onboarding1AnimLabel": "Tarayıcıya zappit.tv/get yazılıyor ve Zappit uzantısı ekleniyor",
   "onboarding2AnimLabel": "Tarayıcıda Zappit simgesine tıklanıyor, ardından QR kodu telefonla taranıyor",
+  "onboarding3AnimLabel": "Tarayıcı araç çubuğundaki Zappit simgesine tıklama",
   "obAnimTagline": "Fareye elveda.",
   "obAnimAddExtension": "Uzantıyı ekle",
   "obAnimAdded": "Eklendi",

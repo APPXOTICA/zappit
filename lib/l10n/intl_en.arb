@@ -1597,6 +1597,10 @@
   "@onboarding2AnimLabel": {
     "description": "Onboarding step 2: accessibility label of the animation."
   },
+  "onboarding3AnimLabel": "Clicking the Zappit icon in the browser toolbar",
+  "@onboarding3AnimLabel": {
+    "description": "Screen reader label for the QR screen animation: a cursor clicks the Zappit icon in a browser toolbar."
+  },
   "obAnimTagline": "Kill the mouse.",
   "@obAnimTagline": {
     "description": "Onboarding animation: tagline on the drawn zappit.tv/get page."

@@ -326,6 +326,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "点击浏览器工具栏中的 Zappit 图标，然后扫描二维码。连接成功后，播放一个 YouTube 视频，见证神奇的时刻！",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("扫描二维码"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "点击浏览器工具栏中的 Zappit 图标",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("开始"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "看不到 Zappit 图标？",

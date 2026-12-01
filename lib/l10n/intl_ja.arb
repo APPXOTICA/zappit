@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Zappit アイコンが見当たらない場合",
   "onboarding1AnimLabel": "ブラウザに zappit.tv/get と入力し、Zappit 拡張機能を追加する様子",
   "onboarding2AnimLabel": "ブラウザで Zappit アイコンをクリックし、スマホで QR コードを読み取る様子",
+  "onboarding3AnimLabel": "ブラウザのツールバーにある Zappit アイコンをクリック",
   "obAnimTagline": "マウスはもういらない。",
   "obAnimAddExtension": "拡張機能を追加",
   "obAnimAdded": "追加済み",

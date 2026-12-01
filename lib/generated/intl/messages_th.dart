@@ -431,6 +431,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "คลิกไอคอน Zappit ในแถบเครื่องมือของเบราว์เซอร์ แล้วสแกน QR โค้ด เมื่อเชื่อมต่อแล้ว ลองเล่นวิดีโอ YouTube แล้วชมความมหัศจรรย์ได้เลย!",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("สแกน QR โค้ด"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "คลิกไอคอน Zappit ในแถบเครื่องมือของเบราว์เซอร์",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("เริ่มต้น"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "ไม่เห็นไอคอน Zappit ใช่ไหม",

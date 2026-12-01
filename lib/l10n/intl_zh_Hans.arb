@@ -335,6 +335,7 @@
   "onboardingIconHelp": "看不到 Zappit 图标？",
   "onboarding1AnimLabel": "在浏览器中输入 zappit.tv/get 并添加 Zappit 扩展程序",
   "onboarding2AnimLabel": "在浏览器中点击 Zappit 图标，然后用手机扫描二维码",
+  "onboarding3AnimLabel": "点击浏览器工具栏中的 Zappit 图标",
   "obAnimTagline": "告别鼠标。",
   "obAnimAddExtension": "添加扩展程序",
   "obAnimAdded": "已添加",

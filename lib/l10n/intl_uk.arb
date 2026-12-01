@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Не бачите значка Zappit?",
   "onboarding1AnimLabel": "У браузері вводиться zappit.tv/get і додається розширення Zappit",
   "onboarding2AnimLabel": "Натискання значка Zappit у браузері, потім сканування QR-коду телефоном",
+  "onboarding3AnimLabel": "Натискання значка Zappit на панелі інструментів браузера",
   "obAnimTagline": "Забудьте про мишу.",
   "obAnimAddExtension": "Додати розширення",
   "obAnimAdded": "Додано",

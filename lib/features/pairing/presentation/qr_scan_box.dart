@@ -9,7 +9,7 @@ import 'package:zappit/features/pairing/pairing_service.dart';
 
 /// Square camera view that reads the extension's QR and claims its code
 /// (`PairingService.claimWithFeedback`, which reports failures). Used by the
-/// first screen (`PairPage`) and by Scan QR code while paired (`ScanPage`).
+/// QR screen (`PairPage`, first screen and the modal while paired).
 class QrScanBox extends ConsumerStatefulWidget {
   const QrScanBox({super.key, this.onConnected});
 
@@ -51,7 +51,7 @@ class _QrScanBoxState extends ConsumerState<QrScanBox> {
     return AspectRatio(
       aspectRatio: 1,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+        borderRadius: BorderRadius.circular(32),
         child: Stack(
           fit: StackFit.expand,
           children: [

@@ -10,4 +10,5 @@ export 'package:zappit/shared/widgets/ds/zp_segmented_control.dart';
 export 'package:zappit/shared/widgets/ds/zp_shimmer.dart';
 export 'package:zappit/shared/widgets/ds/zp_surfaces.dart';
 export 'package:zappit/shared/widgets/ds/zp_tab_row.dart';
+export 'package:zappit/shared/widgets/ds/zp_text_link.dart';
 export 'package:zappit/shared/widgets/ds/zp_volume_rocker.dart';

@@ -445,6 +445,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Klik ikon Zappit di toolbar browser, lalu pindai kode QR. Setelah terhubung, putar video YouTube dan saksikan keajaibannya!",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("Pindai kode QR"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Mengklik ikon Zappit di toolbar browser",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Mulai"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Tidak melihat ikon Zappit?",

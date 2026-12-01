@@ -449,6 +449,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "Olvasd be a QR-kódot",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Kattintás a Zappit ikonra a böngésző eszköztárán",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Kezdjük"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Nem látod a Zappit ikont?",

@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Zappit 아이콘이 안 보이나요?",
   "onboarding1AnimLabel": "브라우저에 zappit.tv/get을 입력하고 Zappit 확장 프로그램을 추가하는 모습",
   "onboarding2AnimLabel": "브라우저에서 Zappit 아이콘을 클릭하고 폰으로 QR 코드를 스캔하는 모습",
+  "onboarding3AnimLabel": "브라우저 툴바의 Zappit 아이콘 클릭",
   "obAnimTagline": "마우스는 이제 그만.",
   "obAnimAddExtension": "확장 프로그램 추가",
   "obAnimAdded": "추가됨",

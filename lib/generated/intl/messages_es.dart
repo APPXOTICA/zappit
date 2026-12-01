@@ -470,6 +470,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "Escanea el código QR",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Clic en el icono de Zappit en la barra de herramientas del navegador",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Empezar"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "¿No ves el icono de Zappit?",

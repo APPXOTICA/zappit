@@ -448,6 +448,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "QR कोड स्कैन करें",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "ब्राउज़र टूलबार में Zappit आइकन पर क्लिक करना",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("शुरू करें"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Zappit आइकन नहीं दिख रहा?",

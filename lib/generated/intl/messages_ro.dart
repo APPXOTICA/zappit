@@ -461,6 +461,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "Scanează codul QR",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Clic pe pictograma Zappit din bara de instrumente a browserului",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Să începem"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Nu vezi pictograma Zappit?",

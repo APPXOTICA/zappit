@@ -335,6 +335,7 @@
   "onboardingIconHelp": "لا ترى أيقونة Zappit؟",
   "onboarding1AnimLabel": "كتابة zappit.tv/get في المتصفح وتثبيت إضافة Zappit",
   "onboarding2AnimLabel": "النقر على أيقونة Zappit في المتصفح، ثم مسح رمز QR بالهاتف",
+  "onboarding3AnimLabel": "النقر على أيقونة Zappit في شريط أدوات المتصفح",
   "obAnimTagline": "وداعًا للماوس.",
   "obAnimAddExtension": "تثبيت الإضافة",
   "obAnimAdded": "تمت الإضافة",

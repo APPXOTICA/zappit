@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Zappit आइकन नहीं दिख रहा?",
   "onboarding1AnimLabel": "ब्राउज़र में zappit.tv/get टाइप करना और Zappit एक्सटेंशन जोड़ना",
   "onboarding2AnimLabel": "ब्राउज़र में Zappit आइकन पर क्लिक, फिर फ़ोन से QR कोड स्कैन करना",
+  "onboarding3AnimLabel": "ब्राउज़र टूलबार में Zappit आइकन पर क्लिक करना",
   "obAnimTagline": "माउस को अलविदा।",
   "obAnimAddExtension": "एक्सटेंशन जोड़ें",
   "obAnimAdded": "जोड़ा गया",

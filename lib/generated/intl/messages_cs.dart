@@ -447,6 +447,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding2Title": MessageLookupByLibrary.simpleMessage(
       "Naskenujte QR kód",
     ),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Kliknutí na ikonu Zappit na panelu nástrojů prohlížeče",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Začít"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Nevidíte ikonu Zappit?",

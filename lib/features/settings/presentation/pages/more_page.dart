@@ -25,7 +25,7 @@ import 'package:zappit/shared/providers/activity_indicator_provider.dart';
 import 'package:zappit/shared/widgets/ds/ds.dart';
 import 'package:zappit/shared/widgets/web_view_page.dart';
 
-/// More tab: Pro banner, supported sites, support, account, version.
+/// More tab: Pro banner, supported sites, support, account, legal links, version.
 class MorePage extends ConsumerWidget {
   const MorePage({super.key});
 
@@ -94,7 +94,9 @@ class MorePage extends ConsumerWidget {
                   const _PhoneNameRow(),
                   ZpListRow(title: S.of(context).disconnectPhone, danger: true, onTap: () => _disconnect(context, ref)),
                 ]),
-                const SizedBox(height: AppTokens.space6),
+                const SizedBox(height: AppTokens.space6 - ZpTextLink.slop),
+                const _LegalLinks(),
+                const SizedBox(height: AppTokens.space4 - ZpTextLink.slop),
                 const _VersionFooter(),
               ],
             ),
@@ -209,6 +211,29 @@ class _PhoneNameRowState extends ConsumerState<_PhoneNameRow> {
     if (name == null || name.isEmpty || name == _name) return;
     final saved = await ref.read(pairingServiceProvider).rename(name);
     if (mounted && saved != null) setState(() => _name = saved);
+  }
+}
+
+/// Terms · Privacy (moved here from the QR screen), pushed like Guide and FAQ.
+class _LegalLinks extends StatelessWidget {
+  const _LegalLinks();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    void open(String title, String url) => context.push(AppRoutes.webPage, extra: WebViewArgs(title: title, url: url));
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12 - ZpTextLink.slop,
+      children: [
+        ZpTextLink(label: s.termsOfService, onTap: () => open(s.termsOfService, termsOfServiceUrl)),
+        ExcludeSemantics(
+          child: Text('·', style: TextStyle(fontSize: 13, height: 18 / 13, color: context.tokens.inkMuted)),
+        ),
+        ZpTextLink(label: s.privacyPolicy, onTap: () => open(s.privacyPolicy, privacyPolicyUrl)),
+      ],
+    );
   }
 }
 

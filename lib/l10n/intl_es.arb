@@ -335,6 +335,7 @@
   "onboardingIconHelp": "¿No ves el icono de Zappit?",
   "onboarding1AnimLabel": "Se escribe zappit.tv/get en el navegador y se añade la extensión de Zappit",
   "onboarding2AnimLabel": "Clic en el icono de Zappit del navegador y escaneo del código QR con el móvil",
+  "onboarding3AnimLabel": "Clic en el icono de Zappit en la barra de herramientas del navegador",
   "obAnimTagline": "Olvídate del ratón.",
   "obAnimAddExtension": "Añadir extensión",
   "obAnimAdded": "Añadida",

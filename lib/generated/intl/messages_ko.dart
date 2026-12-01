@@ -385,6 +385,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "브라우저 툴바의 Zappit 아이콘을 클릭한 뒤, QR 코드를 스캔하세요. 연결되면 YouTube 영상을 재생하고 마법 같은 순간을 확인해 보세요!",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("QR 코드를 스캔하세요"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "브라우저 툴바의 Zappit 아이콘 클릭",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("시작하기"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Zappit 아이콘이 안 보이나요?",

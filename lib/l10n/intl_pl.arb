@@ -335,6 +335,7 @@
   "onboardingIconHelp": "Nie widzisz ikony Zappit?",
   "onboarding1AnimLabel": "Wpisywanie zappit.tv/get w przeglądarce i dodawanie rozszerzenia Zappit",
   "onboarding2AnimLabel": "Kliknięcie ikony Zappit w przeglądarce, a potem skanowanie kodu QR telefonem",
+  "onboarding3AnimLabel": "Kliknięcie ikony Zappit na pasku narzędzi przeglądarki",
   "obAnimTagline": "Pożegnaj myszkę.",
   "obAnimAddExtension": "Dodaj rozszerzenie",
   "obAnimAdded": "Dodano",

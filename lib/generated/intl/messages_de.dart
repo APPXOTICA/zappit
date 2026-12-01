@@ -453,6 +453,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Klicke in der Symbolleiste deines Browsers auf das Zappit-Symbol und scanne dann den QR-Code. Sobald die Verbindung steht, spiel ein YouTube-Video ab und erlebe die Magie!",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("QR-Code scannen"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "Klick auf das Zappit-Symbol in der Browser-Symbolleiste",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Los geht’s"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Zappit-Symbol nicht zu sehen?",

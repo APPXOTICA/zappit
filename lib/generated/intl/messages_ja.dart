@@ -369,6 +369,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "ブラウザのツールバーにある Zappit アイコンをクリックし、QR コードをスキャンしてください。接続できたら YouTube の動画を再生して、魔法のような体験をご覧ください！",
     ),
     "onboarding2Title": MessageLookupByLibrary.simpleMessage("QR コードを読み取る"),
+    "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
+      "ブラウザのツールバーにある Zappit アイコンをクリック",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("はじめる"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Zappit アイコンが見当たらない場合",

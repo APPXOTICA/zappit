@@ -335,6 +335,7 @@
   "onboardingIconHelp": "看不到 Zappit 圖示？",
   "onboarding1AnimLabel": "在瀏覽器中輸入 zappit.tv/get 並加入 Zappit 擴充功能",
   "onboarding2AnimLabel": "在瀏覽器中點選 Zappit 圖示，然後用手機掃描 QR 碼",
+  "onboarding3AnimLabel": "點擊瀏覽器工具列中的 Zappit 圖示",
   "obAnimTagline": "告別滑鼠。",
   "obAnimAddExtension": "加入擴充功能",
   "obAnimAdded": "已加入",

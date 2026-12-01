@@ -3390,6 +3390,16 @@ class S {
     );
   }
 
+  /// `Clicking the Zappit icon in the browser toolbar`
+  String get onboarding3AnimLabel {
+    return Intl.message(
+      'Clicking the Zappit icon in the browser toolbar',
+      name: 'onboarding3AnimLabel',
+      desc: 'Screen reader label for the QR screen animation: a cursor clicks the Zappit icon in a browser toolbar.',
+      args: [],
+    );
+  }
+
   /// `Kill the mouse.`
   String get obAnimTagline {
     return Intl.message(

@@ -5,7 +5,7 @@
 `docs/design/onboarding-animations.md`와 `screens/onboarding-frames/`를 기준으로 온보딩 애니메이션을 구현하고, `docs/design/web/HANDOFF.md`의 FAQ 절도 다시 읽어.
 
 ### 1. Onboarding 구현 (모바일 앱 네이티브)
-- **디자인:** `docs/design/boards/OB-0.dc.html`, `OB-1.dc.html`, `OB-2.dc.html`, 정지 화면 `docs/design/screens/49-OB-0.png`, `45-OB-1.png`, `46-OB-2.png`. 화면 설명은 `docs/design/HANDOFF.md`의 "화면 목록 → 온보딩"에 있다.
+- **디자인:** `docs/design/boards/OB-0.dc.html`, `OB-1.dc.html`, `OB-2.dc.html`, `OB-3.dc.html`(QR 스캔 화면), 정지 화면 `docs/design/screens/49-OB-0.png`, `45-OB-1.png`, `46-OB-2.png`, `51-OB-3.png`. 화면 설명은 `docs/design/HANDOFF.md`의 "화면 목록 → 온보딩"에 있다.
 - **노출 조건:** 현재 앱을 처음 실행하면 바로 QR 스캔 화면이 나오는데, 최초 실행 시(온보딩 미완료 상태) QR 스캔 화면 직전에 온보딩을 먼저 보여줘. 흐름: `Welcome` → (`Get started`) → `Step 1 (1 / 2)` → (`Next`) → `Step 2 (2 / 2)` → (`Done`) → QR 스캔 화면. (온보딩 완료 후에는 기존처럼 바로 QR 스캔 화면으로 진입)
 - **공통 레이아웃:** 배경 `#01020A`(QR 스캔 화면과 같음), 위쪽 줄에 2칸 진행 막대와 `1 / 2`, `2 / 2` 표시(Step 1, Step 2만. Welcome에는 없다), 가운데 정렬 제목(26pt)과 설명(16pt), 그 아래 애니메이션 무대(콘텐츠 폭, 16:10), 맨 아래 accent 주 버튼(높이 56pt, pill).
 - **애니메이션:** 세 화면 모두 7초 무한 반복. 시점별 동작, 단위 환산(`cqw` = 무대 폭의 1%), keyframes 값은 `docs/design/onboarding-animations.md`, 프레임별 모습은 `docs/design/screens/onboarding-frames/`(5%마다 20장씩)와 `screens/50-OB-0-anim-frames.png`, `47-OB-1-anim-frames.png`, `48-OB-2-anim-frames.png`를 기준으로 맞춘다.
@@ -27,8 +27,15 @@
   - 제목: `Scan the QR code`
   - 설명: `Click the Zappit icon in your browser toolbar, then scan the QR code. Once connected, play a YouTube video and watch the magic happen!`
   - 애니메이션: 툴바의 Zappit 아이콘 클릭 → 확장 팝업의 QR → 폰으로 스캔 → 연결. 웹 가이드 시작하기 Step 2와 같은 애니메이션이다.
-  - 애니메이션 아래 도움말 줄(퍼즐 아이콘, 문구 `Don't see the Zappit icon?`, 오른쪽 `>` 화살표). 줄 전체가 버튼이고, 탭하면 인앱 웹뷰(상단 네이티브 뒤로가기 앱바 유지)로 `https://zappit.tv/faq?embed=1#toolbar-icon`을 연다. 주소는 `config.dart`에 상수로 추가한다. Chrome·Safari별 해결 방법은 화면에 쓰지 않고 그 FAQ 항목(13번)에서 보여 준다.
+  - 애니메이션 바로 아래 가운데에 `Don't see the Zappit icon?` 텍스트 링크(13pt, `--ink-muted` 색, 밑줄. 아이콘·카드 배경 없음). 탭하면 탭하면 인앱 웹뷰(상단 네이티브 뒤로가기 앱바 유지)로 `https://zappit.tv/faq?embed=1#toolbar-icon`을 연다. 주소는 `config.dart`에 상수로 추가한다. Chrome·Safari별 해결 방법은 화면에 쓰지 않고 그 FAQ 항목(13번)에서 보여 준다.
   - 하단 버튼: `Done` (탭하면 온보딩 완료 상태를 저장하고 즉시 QR 코드 스캔 화면을 띄움)
+- **QR 스캔 화면 (`pair_page.dart`) 단순화:** `docs/design/boards/OB-3.dc.html`, `screens/51-OB-3.png`, 애니메이션 `screens/52-OB-3-anim-frames.png`와 `onboarding-frames/ob3-*`, 값은 `onboarding-animations.md`의 OB-3 절.
+  - 맨 위 Zappit 로고를 없앤다.
+  - 순서: 제목 `Connect to the browser extension` → 브라우저 툴바 애니메이션(높이 48pt, 커서가 툴바의 Zappit 아이콘을 클릭하는 3.2초 반복) → 설명(지금 문구 그대로) → 남는 공간 → 카메라 뷰 → 하단 링크.
+  - 카메라 뷰는 남는 공간 아래로 내려 위쪽 공간을 확보한다.
+  - `How to install the extension`은 큰 버튼 대신 카메라 뷰 아래 24pt에 두는 텍스트 링크(13pt, `--ink-muted` 색, 밑줄, 아이콘 없음)로 바꾼다. 동작은 지금과 같다.
+  - `Terms of Service` · `Privacy Policy` 링크는 이 화면에서 뺀다(아래 More 탭으로 옮김).
+- **More 탭:** 맨 아래 버전 표시 바로 위 가운데에 `Terms of Service · Privacy Policy` 텍스트 링크를 둔다(QR 화면에 있던 모양 그대로: 13pt, `--ink-muted`, 밑줄, 가운데 점 구분). 주소는 `config.dart`의 `termsOfServiceUrl`, `privacyPolicyUrl`. 시안 `boards/Settings.dc.html`, `T-Settings.dc.html`, 화면 `screens/24-Settings.png`, `32-T-Settings.png`. Pro 결제 화면(`pro_page.dart`)의 두 링크는 그대로 둔다(구독 결제 화면 필수).
 
 
 ### 2. Tutorial(Guide) 구현 (모바일 앱 + 웹 연동)
