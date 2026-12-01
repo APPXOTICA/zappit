@@ -104,7 +104,7 @@ Cloud Functions (`../zappit_firebase/functions/`): `npm run serve`(에뮬레이�
 
 - 앱과 확장은 QR 연결로 같은 (익명) Firebase 계정이 되고, 같은 Ably 채널 `zappit:<Firebase UID>`를 쓴다.
 - 인증은 Ably 토큰: 앱(`RealtimeService`)과 확장(`ably-link.ts`)이 `authCallback`에서 Cloud Function `ably_token`을 부른다. 토큰은 본인 채널 `zappit:{uid}`에만 publish·subscribe·presence 권한, 24시간. 클라이언트에 Ably 키를 두지 않는다(키는 Secret Manager `ABLY_API_KEY`). 앱은 로그인 시 연결, 계정 전환 시 `authorize()`, 로그아웃 시 close. 이름 규칙은 앱 `core/realtime/channel_provider.dart`의 `RealtimeChannelNames`와 확장 `src/lib/ably-channel.ts`의 `getAblyChannelName`에 각각 있다. 바꾸려면 두 곳을 같이 바꾼다.
-- Ably clientId는 앱과 확장 모두 계정 uid다(토큰이 넣어 줌). Ably가 MAU(월 활성 clientId)로 과금하므로 한 사람은 기기 수와 무관하게 MAU 1개다. 기기 구분은 clientId가 아니라 presence data(`device`, `instanceId`)와 메시지의 `targetInstanceId`·`instanceId`로 한다. SDK는 기기용 패키지(앱 `ably_pubsub_device_flutter` 2.x, 확장 `@ably/pubsub-device` 3.x, `createClient()`)만 MAU 계정에서 받아 준다. `ably_token`은 MAU 패키지로 바꾸기 전까지 옛 clientId(`zappit-flutter`, `extension-…`) 요청도 받는다. 분석: `docs/Ably MAU 요금제 분석.md`.
+- Ably clientId는 앱과 확장 모두 계정 uid다(토큰이 넣어 줌). Ably가 MAU(월 활성 clientId)로 과금하므로 한 사람은 기기 수와 무관하게 MAU 1개다. 기기 구분은 clientId가 아니라 presence data(`device`, `instanceId`)와 메시지의 `targetInstanceId`·`instanceId`로 한다. SDK는 기기용 패키지(앱 `ably_pubsub_device_flutter` 2.x, 확장 `@ably/pubsub-device` 3.x, `createClient()`)만 MAU 계정에서 받아 준다. Ably 계정은 2026-12-02부터 MAU 요금(Free)이고, `ably_token`은 uid 외의 clientId를 거부한다. 앱은 이 폰이 연결(`phonePairedProvider`)된 계정에서만 Ably에 연결한다(`RealtimeService.setPaired`, `PairingWatcher`가 알려 줌): 연결 전 QR 화면의 익명 계정이 MAU로 세지지 않게. 확장은 원래 앱이 있을 때만 연결한다(on-demand). 분석: `docs/Ably MAU 요금제 분석.md`.
 - 앱 presence data `{device: 'flutter', type: 'remote', pro, sites}`. `sites`는 이 앱 버전이 전용 리모컨을 아는 사이트(`Site.supported`). 확장은 연결된 앱(여럿이면 모두)이 모르는 사이트를 일반 사이트로 다룬다(`forApp`: target·capability·어댑터 모두 generic, 카드 포커스 같은 사이트 동작 없음). 그래서 확장이 먼저 새 사이트를 지원해도 앱이 업데이트될 때까지는 일반 리모컨만 보인다. `sites`가 없는 앱은 처음 5개를 아는 것으로 본다. 확장은 목록을 `zappitAppSites`(chrome.storage)로 content script에 전하고, 바뀌면 열린 탭의 어댑터를 바꾼다. 확장 presence data에 `instanceId`·브라우저·OS·기기 이름·대상 탭 제목.
 - 선택된 브라우저(`session/{uid}/selectedInstanceId`)만 'target'·'state'·'ack'를 보내고 RTDB에 쓴다. 온라인 브라우저가 하나뿐이고 선택이 비었으면 앱과 확장이 같은 RTDB transaction 규칙으로 그 브라우저를 선택한다.
 - 앱은 포그라운드 동안 RTDB `session/{uid}/appOnline/{push key}`에 `{at, phoneId}`를 쓴다(연결마다 한 항목, `onDisconnect`로 지움). 확장은 이 노드를 항상 듣고, 앱이 있을 때만 Ably를 연다. 팝업 폰 목록의 "Connected"(초록 점)는 그 폰의 `phoneId`가 여기 있고 상단이 "Remote connected"(앱 presence 있음 + 이 브라우저가 선택됨)일 때다. 폰이 연결을 끊을 때는 자기 `phoneId` 항목만 지운다(`BrowserPresence.clearAppOnline`).
@@ -190,8 +190,6 @@ https://app.notion.com/p/Dev-Strategies-3eb30e346279803992f7fe674ffc93d3?source=
 ## More tab
 
 - Support의 Guide(`tutorialUrl`, `/guide?embed=1`, 메뉴 이름은 웹 가이드 제목과 같게)·FAQ(`faqUrl`, `/faq?embed=1`)는 오른쪽에서 밀려 들어오는 웹뷰(`AppRoutes.webPage`, 뒤로 버튼). 앱 알림이 FAQ 항목을 열 때는 `faqEntryUrl('<id>')`(앵커 id는 웹 FAQ에 고정: toolbar-icon(온보딩 2단계 도움말 줄), site-access, safari-access, chrome-access, camera, sound-blocked 등)
-
-- Developer > Latency test(디버그 빌드만, `latency_test_page.dart`): Ably와 RTDB로 동시에 왕복 20회를 재서 비교한다. Ably는 `echo` 명령(확장 background가 바로 ack), RTDB는 `session/{uid}/latency/ping` → 선택된 브라우저가 `pong`(확장 `latency-echo.ts`). 1회차는 워밍업이라 요약에서 뺀다. Ably를 RTDB로 바꿀지 판단용(`docs/Ably MAU 요금제 분석.md`).
 
 - Contact us : 이메일 클라이언트를 띄운다. sssurf와 동일. 이메일 주소는 Remote Config에서 받아온다. Key = support_email_address
 

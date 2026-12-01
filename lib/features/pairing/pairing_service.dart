@@ -17,6 +17,7 @@ import 'package:zappit/core/routes/router_provider.dart';
 import 'package:zappit/core/storage/preferences.dart';
 import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/features/auth/presentation/controllers/auth_state_provider.dart';
+import 'package:zappit/core/realtime/realtime_service.dart';
 import 'package:zappit/features/pairing/phone_identity.dart';
 import 'package:zappit/features/purchase/purchase_service.dart';
 import 'package:zappit/protocol/messages.dart';
@@ -239,6 +240,8 @@ class PairingWatcher extends _$PairingWatcher {
       final uid = ref.read(currentUidProvider);
       final paired = next.value;
       if (uid == null || paired == null) return;
+      // Ably only once paired: every connection counts as an MAU.
+      ref.read(realtimeServiceProvider).setPaired(uid, paired);
       final pairedUid = prefs.getString(_pairedUidKey);
       if (paired) {
         if (pairedUid != uid) unawaited(prefs.setString(_pairedUidKey, uid));

@@ -116,7 +116,7 @@ class RealtimeService {
     for (final delay in const [0, 1, 2, 4]) {
       Future<void>.delayed(Duration(seconds: delay), () async {
         final realtime = _realtime;
-        if (realtime == null || _uid == null) return;
+        if (realtime == null || !_shouldConnect) return;
         final state = realtime.connection.state;
         if (state != ably.ConnectionState.disconnected && state != ably.ConnectionState.suspended) return;
         debugPrint('Ably reconnect on resume (${state.name}, +${delay}s)');
@@ -161,18 +161,55 @@ class RealtimeService {
     }
   }
 
+  /// The account this phone is paired in (`phonePairedProvider`), null while
+  /// unpaired.
+  String? _pairedUid;
+
+  /// Connected only once this phone is paired, in the account it is paired
+  /// in. Before that there is no browser to talk to (pairing goes through
+  /// Cloud Functions and RTDB), and every connection counts as an Ably MAU:
+  /// a phone that never pairs, or the anonymous account a fresh install has
+  /// until it joins the browser's, would each cost one.
+  bool get _shouldConnect => _uid != null && _pairedUid == _uid;
+
+  /// From `PairingWatcher`: whether this phone is paired in [uid].
+  void setPaired(String uid, bool paired) {
+    final next = paired ? uid : (_pairedUid == uid ? null : _pairedUid);
+    if (next == _pairedUid) return;
+    _pairedUid = next;
+    unawaited(_apply());
+  }
+
   Future<void> _onUser(User? user) async {
     final uid = user?.uid;
     if (_realtime == null || uid == _uid) return;
     _uid = uid;
     try {
       if (_clientUid != uid) await _replaceClient(uid);
-      if (uid != null && _uid == uid) {
-        await realtime.connect();
-        _syncStateSoon();
-      }
     } catch (e) {
       debugPrint('Ably auth change failed: $e');
+    }
+    await _apply();
+  }
+
+  /// Connects or closes to match [_shouldConnect].
+  Future<void> _apply() async {
+    final realtime = _realtime;
+    if (realtime == null) return;
+    final state = realtime.connection.state;
+    try {
+      if (_shouldConnect) {
+        if (state == ably.ConnectionState.connected || state == ably.ConnectionState.connecting) return;
+        await realtime.connect();
+        _syncStateSoon();
+      } else if (state != ably.ConnectionState.initialized &&
+          state != ably.ConnectionState.closed &&
+          state != ably.ConnectionState.closing) {
+        await realtime.close();
+        _setConnected(false);
+      }
+    } catch (e) {
+      debugPrint('Ably connect/close failed: $e');
     }
   }
 
@@ -185,7 +222,7 @@ class RealtimeService {
   ably.RealtimeChannel channel(String name) => realtime.channels.get(name);
 
   Future<void> reconnect() async {
-    if (_realtime == null) return;
+    if (_realtime == null || !_shouldConnect) return;
     await _realtime!.connect();
     _syncStateSoon();
   }
