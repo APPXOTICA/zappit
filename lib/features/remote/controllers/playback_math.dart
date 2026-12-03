@@ -54,7 +54,7 @@ abstract final class PlaybackMath {
 
 /// The timeline shown on the scrub bar.
 ///
-/// RTDB delivers about one update per second. Between updates the position is
+/// The extension sends about one update per second. Between updates the position is
 /// interpolated from the local receive time (not the server `updatedAt`, so
 /// phone clock skew doesn't matter). After a seek the app keeps its own
 /// target until a nearby value arrives or two seconds pass, so the thumb
@@ -83,7 +83,7 @@ class Timeline {
 
   bool seekHeld(int nowMs) => seekTarget != null && seekUntilMs != null && nowMs < seekUntilMs!;
 
-  /// Applies an RTDB snapshot received at [nowMs].
+  /// Applies a `playback` snapshot received at [nowMs].
   void accept(PlaybackSnapshot snapshot, int nowMs) {
     duration = snapshot.duration;
     rate = snapshot.playbackRate <= 0 ? 1 : snapshot.playbackRate;

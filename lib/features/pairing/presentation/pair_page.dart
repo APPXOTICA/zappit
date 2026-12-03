@@ -71,15 +71,15 @@ class _PairPageState extends ConsumerState<PairPage> {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 16, height: 24 / 16, color: t.inkMuted),
                   ),
-                  const SizedBox(height: AppTokens.space6),
+                  const SizedBox(height: 20),
                   // The room above the camera; a short screen shrinks the camera instead.
                   Expanded(
                     child: Align(
-                      alignment: Alignment.bottomCenter,
+                      alignment: Alignment.center,
                       child: QrScanBox(onConnected: widget.modal ? _close : null),
                     ),
                   ),
-                  const SizedBox(height: 30 - ZpTextLink.slop),
+                  const SizedBox(height: 20),
                   ZpTextLink(label: s.pairHowToInstall, onTap: () => context.push(AppRoutes.installGuide)),
                   const SizedBox(height: 10)
                 ],

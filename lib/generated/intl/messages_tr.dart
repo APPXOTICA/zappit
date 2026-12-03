@@ -516,9 +516,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Sekmelerini görmek için bu kumandanın kontrol edeceği tarayıcıyı seçin.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pro ile videoları telefonunuzdan seçin",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Oynat"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Telefonda devam et"),
     "playNow": MessageLookupByLibrary.simpleMessage("Şimdi oynat"),
@@ -636,7 +633,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Oynatılan bir şey yok",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "İzlemeye başlamak için bilgisayarınızda herhangi bir videoya tıklayın. Kumanda burada görünecek.",
+      "Bilgisayarınızda bir videoya tıklayıp oynatın. Ardından kumanda burada görünecek.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Gönder"),
     "settings": MessageLookupByLibrary.simpleMessage("Ayarlar"),
@@ -653,6 +650,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Reklamı atla"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Girişi atla"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Özeti atla"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısı"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
       "Uyku zamanlayıcısı",

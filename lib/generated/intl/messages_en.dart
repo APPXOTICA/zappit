@@ -511,9 +511,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Pick the browser this remote should control to see its tabs.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pick videos from your phone with Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Play"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Continue on phone"),
     "playNow": MessageLookupByLibrary.simpleMessage("Play now"),
@@ -627,7 +624,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nothing playing",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Click any video on your computer to start watching. The remote will appear here.",
+      "Click any video on your computer to start watching. Then the remote will appear here.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Send"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
@@ -642,6 +639,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Skip Ad"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Skip Intro"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Skip Recap"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Sleep Timer"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Sleep timer"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Smaller captions"),

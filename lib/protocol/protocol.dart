@@ -9,6 +9,8 @@ abstract final class Protocol {
   static const ack = 'ack';
   static const target = 'target';
   static const state = 'state';
+  /// Media timeline from the selected browser (null data: no media).
+  static const playback = 'playback';
 
   // Presence
   // Ably clientId is the account's uid on every device (MAU pricing): tell

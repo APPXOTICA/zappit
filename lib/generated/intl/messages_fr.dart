@@ -542,9 +542,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Choisissez le navigateur que cette télécommande doit contrôler pour voir ses onglets.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Choisissez vos vidéos depuis le téléphone avec Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Lecture"),
     "playInApp": MessageLookupByLibrary.simpleMessage(
       "Continuer sur le téléphone",
@@ -668,7 +665,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Aucune lecture en cours",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Cliquez sur une vidéo sur votre ordinateur pour commencer. La télécommande apparaîtra ici.",
+      "Cliquez sur une vidéo sur votre ordinateur pour la lancer. La télécommande apparaîtra alors ici.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Envoyer"),
     "settings": MessageLookupByLibrary.simpleMessage("Réglages"),
@@ -689,6 +686,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Passer la pub"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Passer l’intro"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Passer le récap"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Minuteur de veille"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
       "Minuteur de veille",

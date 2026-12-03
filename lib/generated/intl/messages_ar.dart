@@ -519,9 +519,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "اختر المتصفح الذي سيتحكم فيه جهاز التحكم هذا لرؤية علامات التبويب فيه.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "اختر الفيديوهات من هاتفك مع Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("تشغيل"),
     "playInApp": MessageLookupByLibrary.simpleMessage("المتابعة على الهاتف"),
     "playNow": MessageLookupByLibrary.simpleMessage("شغّل الآن"),
@@ -637,7 +634,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا شيء قيد التشغيل",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "انقر على أي فيديو على حاسوبك لبدء المشاهدة. سيظهر جهاز التحكم هنا.",
+      "انقر على أي فيديو على حاسوبك لتشغيله، وسيظهر جهاز التحكم هنا.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("إرسال"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
@@ -656,6 +653,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("الويب"),
     "skipAd": MessageLookupByLibrary.simpleMessage("تخطي الإعلان"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("تخطي المقدمة"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("تخطي الملخص"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("مؤقت النوم"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("مؤقت النوم"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("ترجمة أصغر"),

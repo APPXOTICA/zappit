@@ -5,8 +5,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/firebase/user_settings_repository.dart';
 import 'package:zappit/core/realtime/command_bus.dart';
-import 'package:zappit/core/routes/app_routes.dart';
-import 'package:zappit/core/routes/router_provider.dart';
 import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/core/utils/haptic_utils.dart';
 import 'package:zappit/core/utils/link_utils.dart';
@@ -42,8 +40,6 @@ class RemoteController {
   static const voiceBoostTrialSeconds = 10;
 
   void _tap() => unawaited(HapticUtils.hapticFeedback(HapticType.light));
-
-  void openPro() => _ref.read(routerProvider).push(AppRoutes.pro);
 
   // ---------------------------------------------------------------- playback
 

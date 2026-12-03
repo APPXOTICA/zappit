@@ -811,6 +811,10 @@
   "@skipIntro": {
     "description": "Button."
   },
+  "skipRecap": "Skip Recap",
+  "@skipRecap": {
+    "description": "Button: skips the previous-episode recap (Netflix). Same wording as the site's own button."
+  },
   "noSubtitles": "This video has no subtitles",
   "@noSubtitles": {
     "description": "Snackbar."
@@ -984,7 +988,7 @@
   "@selectVideoInBrowser": {
     "description": "Remote screen title on a YouTube / Netflix page that has videos but none is playing (the message below says to pick one)."
   },
-  "selectVideoInBrowserMessage": "Click any video on your computer to start watching. The remote will appear here.",
+  "selectVideoInBrowserMessage": "Click any video on your computer to start watching. Then the remote will appear here.",
   "@selectVideoInBrowserMessage": {
     "description": "Under \"Select a video in your browser\": what to do next."
   },
@@ -995,10 +999,6 @@
   "nothingPlayingMessage": "There's no video on this screen. Pick another tab, or paste a video link.",
   "@nothingPlayingMessage": {
     "description": "Remote screen message when the browser tab has no video at all."
-  },
-  "pickVideosWithPro": "Pick videos from your phone with Pro",
-  "@pickVideosWithPro": {
-    "description": "Upsell button for free users on browse pages."
   },
   "pickATab": "Pick a tab",
   "@pickATab": {

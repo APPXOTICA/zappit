@@ -220,6 +220,7 @@ final class SiteState {
     this.instanceId = '',
     this.skipAd = false,
     this.skipIntro = false,
+    this.skipRecap = false,
     this.nextEpisodeAvailable = false,
     this.chatAvailable = false,
     this.chatVisible = false,
@@ -247,6 +248,9 @@ final class SiteState {
   final String instanceId;
   final bool skipAd;
   final bool skipIntro;
+
+  /// With [skipIntro]: it skips the recap ("Skip Recap"), not the intro.
+  final bool skipRecap;
   final bool nextEpisodeAvailable;
   final bool chatAvailable;
   final bool chatVisible;
@@ -299,6 +303,7 @@ final class SiteState {
       instanceId: asString(json['instanceId']) ?? '',
       skipAd: asBool(json['skipAd']),
       skipIntro: asBool(json['skipIntro']),
+      skipRecap: asBool(json['skipRecap']),
       nextEpisodeAvailable: asBool(asJsonMap(json['nextEpisode'])['available']),
       chatAvailable: asBool(chat['available']),
       chatVisible: asBool(chat['visible']),
@@ -441,7 +446,7 @@ enum MediaKind {
   static MediaKind fromName(String? value) => value == 'photo' ? photo : video;
 }
 
-/// RTDB `playback/{uid}`.
+/// Ably `playback` message (null data: the target has no media).
 final class PlaybackSnapshot {
   const PlaybackSnapshot({
     this.source,

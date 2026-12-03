@@ -8,15 +8,70 @@ part of 'playback_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Merges RTDB `playback/{uid}` with the app's optimistic updates.
+/// Ably `playback` from the selected browser: its media timeline. Null until
+/// the first message for this browser, and when its target has no media. The
+/// extension sends it again whenever the app joins or pings, since Ably
+/// doesn't keep the last message.
+
+@ProviderFor(playbackSnapshot)
+final playbackSnapshotProvider = PlaybackSnapshotProvider._();
+
+/// Ably `playback` from the selected browser: its media timeline. Null until
+/// the first message for this browser, and when its target has no media. The
+/// extension sends it again whenever the app joins or pings, since Ably
+/// doesn't keep the last message.
+
+final class PlaybackSnapshotProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PlaybackSnapshot?>,
+          PlaybackSnapshot?,
+          Stream<PlaybackSnapshot?>
+        >
+    with
+        $FutureModifier<PlaybackSnapshot?>,
+        $StreamProvider<PlaybackSnapshot?> {
+  /// Ably `playback` from the selected browser: its media timeline. Null until
+  /// the first message for this browser, and when its target has no media. The
+  /// extension sends it again whenever the app joins or pings, since Ably
+  /// doesn't keep the last message.
+  PlaybackSnapshotProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'playbackSnapshotProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$playbackSnapshotHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<PlaybackSnapshot?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<PlaybackSnapshot?> create(Ref ref) {
+    return playbackSnapshot(ref);
+  }
+}
+
+String _$playbackSnapshotHash() => r'5c8a260165b4e4cd31a2a8701d040a1f5ea99ea6';
+
+/// Merges the `playback` messages with the app's optimistic updates.
 
 @ProviderFor(PlaybackController)
 final playbackControllerProvider = PlaybackControllerProvider._();
 
-/// Merges RTDB `playback/{uid}` with the app's optimistic updates.
+/// Merges the `playback` messages with the app's optimistic updates.
 final class PlaybackControllerProvider
     extends $NotifierProvider<PlaybackController, PlaybackView> {
-  /// Merges RTDB `playback/{uid}` with the app's optimistic updates.
+  /// Merges the `playback` messages with the app's optimistic updates.
   PlaybackControllerProvider._()
     : super(
         from: null,
@@ -45,9 +100,9 @@ final class PlaybackControllerProvider
 }
 
 String _$playbackControllerHash() =>
-    r'c579937931dd5708d56d3a2c67aa9881c6c74b28';
+    r'da90bb7972f377729681ed1882b6a70089798a63';
 
-/// Merges RTDB `playback/{uid}` with the app's optimistic updates.
+/// Merges the `playback` messages with the app's optimistic updates.
 
 abstract class _$PlaybackController extends $Notifier<PlaybackView> {
   PlaybackView build();

@@ -540,9 +540,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Escolha o navegador que este controle deve comandar para ver as abas dele.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Escolha vídeos pelo celular com o Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Reproduzir"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Continuar no celular"),
     "playNow": MessageLookupByLibrary.simpleMessage("Tocar agora"),
@@ -666,7 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nada tocando",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Clique em qualquer vídeo no computador para começar a assistir. O controle vai aparecer aqui.",
+      "Clique em qualquer vídeo no computador para reproduzi-lo. Aí o controle vai aparecer aqui.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Enviar"),
     "settings": MessageLookupByLibrary.simpleMessage("Configurações"),
@@ -683,6 +680,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Pular anúncio"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Pular abertura"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Pular resumo"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Timer para dormir"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
       "Timer para dormir",

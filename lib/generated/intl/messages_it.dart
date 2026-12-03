@@ -544,9 +544,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Scegli il browser che questo telecomando deve controllare per vederne le schede.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Scegli i video dal telefono con Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Riproduci"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Continua sul telefono"),
     "playNow": MessageLookupByLibrary.simpleMessage("Riproduci ora"),
@@ -674,7 +671,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Niente in riproduzione",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Fai clic su un video qualsiasi sul computer per iniziare a guardarlo. Il telecomando apparirà qui.",
+      "Fai clic su un video sul computer per riprodurlo. Il telecomando apparirà qui.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Invia"),
     "settings": MessageLookupByLibrary.simpleMessage("Impostazioni"),
@@ -695,6 +692,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Salta pubblicità"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Salta intro"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Salta riassunto"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Timer di spegnimento"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
       "Timer di spegnimento",

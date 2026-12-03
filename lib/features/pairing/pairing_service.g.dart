@@ -132,7 +132,7 @@ final class PairingWatcherProvider
   }
 }
 
-String _$pairingWatcherHash() => r'080eb1ad7172a61ce0f89d39fd51940014dcdf09';
+String _$pairingWatcherHash() => r'5e10d3a74431a92b132d3df214b5aba5f1affdf6';
 
 /// App-wide: watches this phone's entry (leaves when it is removed), shows the
 /// "disconnected from …" notice once, and claims codes from QR links opened

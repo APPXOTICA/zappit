@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
 import 'package:zappit/core/routes/app_routes.dart';
-import 'package:zappit/features/purchase/pro_preview.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
 import 'package:zappit/features/remote/presentation/sheets/categories_sheet.dart';
@@ -258,8 +257,6 @@ class NothingPlayingView extends ConsumerWidget {
     // YouTube / Netflix outside a video page: the user is choosing a video
     // there, so "nothing playing" would read as broken.
     final browsing = endPick || (target != null && target.site.hasBrowsePages && target.page != PageKind.watch);
-    // Where Pro has the d-pad: the place to tell free users.
-    final upsell = (endPick || (browsing && target!.isSpatialHome)) && !ref.watch(proAccessProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -270,16 +267,7 @@ class NothingPlayingView extends ConsumerWidget {
               title: browsing ? S.of(context).selectVideoInBrowser : S.of(context).nothingPlaying,
               message: browsing ? S.of(context).selectVideoInBrowserMessage : S.of(context).nothingPlayingMessage,
               actions: [
-                if (upsell)
-                  ZpButton(
-                    label: S.of(context).pickVideosWithPro,
-                    expand: false,
-                    height: AppTokens.controlMd,
-                    style: ZpButtonStyle.accent,
-                    icon: const Icon(Icons.auto_awesome_rounded),
-                    onPressed: ref.read(remoteControllerProvider).openPro,
-                  )
-                else if (!browsing) ...[
+                if (!browsing) ...[
                   ZpButton(label: S.of(context).pickATab, expand: false, height: AppTokens.controlMd, icon: const ZpImageIcon('assets/images/ic_tabs.svg'), onPressed: () => context.go(AppRoutes.tabs)),
                   ZpButton(label: S.of(context).pasteALink, expand: false, height: AppTokens.controlMd, icon: const ZpImageIcon('assets/images/export.svg'), onPressed: () => showLinkPanel(context, ref)),
                 ],

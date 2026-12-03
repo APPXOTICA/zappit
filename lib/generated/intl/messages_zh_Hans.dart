@@ -385,9 +385,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "请选择此遥控器要控制的浏览器，以查看其标签页。",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "使用 Pro 在手机上选择视频",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("播放"),
     "playInApp": MessageLookupByLibrary.simpleMessage("在手机上继续观看"),
     "playNow": MessageLookupByLibrary.simpleMessage("立即播放"),
@@ -465,7 +462,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "select": MessageLookupByLibrary.simpleMessage("选择"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage("没有正在播放的内容"),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "在电脑上点击任意视频开始观看，遥控器会显示在这里。",
+      "在电脑上点击视频开始播放，遥控器就会显示在这里。",
     ),
     "send": MessageLookupByLibrary.simpleMessage("发送"),
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
@@ -478,6 +475,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("网页"),
     "skipAd": MessageLookupByLibrary.simpleMessage("跳过广告"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("跳过片头"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("跳过前情提要"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("定时关闭"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("定时关闭"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("缩小字幕"),

@@ -81,7 +81,7 @@ final class ProPreviewProvider
   }
 }
 
-String _$proPreviewHash() => r'e16de86403d53e5a3d16a30f1b4257b693d8a949';
+String _$proPreviewHash() => r'ed7205e942e6d095e309eeff6b04920b2a2093b9';
 
 abstract class _$ProPreview extends $Notifier<ProPreviewState> {
   ProPreviewState build();

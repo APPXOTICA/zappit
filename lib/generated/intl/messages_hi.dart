@@ -525,9 +525,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "टैब देखने के लिए वह ब्राउज़र चुनें जिसे यह रिमोट कंट्रोल करेगा।",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pro के साथ फ़ोन से वीडियो चुनें",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("चलाएँ"),
     "playInApp": MessageLookupByLibrary.simpleMessage("फ़ोन पर आगे देखें"),
     "playNow": MessageLookupByLibrary.simpleMessage("अभी चलाएँ"),
@@ -643,7 +640,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "कुछ नहीं चल रहा",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "देखना शुरू करने के लिए अपने कंप्यूटर पर किसी भी वीडियो पर क्लिक करें। रिमोट यहाँ दिखेगा।",
+      "अपने कंप्यूटर पर कोई भी वीडियो क्लिक करके चलाएँ, फिर रिमोट यहाँ दिखेगा।",
     ),
     "send": MessageLookupByLibrary.simpleMessage("भेजें"),
     "settings": MessageLookupByLibrary.simpleMessage("सेटिंग"),
@@ -658,6 +655,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("वेब"),
     "skipAd": MessageLookupByLibrary.simpleMessage("विज्ञापन छोड़ें"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("इंट्रो छोड़ें"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("रीकैप छोड़ें"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("स्लीप टाइमर"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("स्लीप टाइमर"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("छोटे कैप्शन"),

@@ -450,9 +450,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "탭을 보려면 이 리모컨으로 제어할 브라우저를 고르세요.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pro로 폰에서 영상 고르기",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("재생"),
     "playInApp": MessageLookupByLibrary.simpleMessage("폰에서 이어 보기"),
     "playNow": MessageLookupByLibrary.simpleMessage("지금 재생"),
@@ -550,7 +547,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "select": MessageLookupByLibrary.simpleMessage("선택"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage("재생 중인 영상 없음"),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "컴퓨터에서 아무 영상이나 클릭해 시청을 시작하세요. 리모컨이 여기에 나타나요.",
+      "컴퓨터에서 영상을 클릭해 재생하면, 여기에 리모컨이 나타납니다.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("보내기"),
     "settings": MessageLookupByLibrary.simpleMessage("설정"),
@@ -565,6 +562,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("웹"),
     "skipAd": MessageLookupByLibrary.simpleMessage("광고 건너뛰기"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("오프닝 건너뛰기"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("지난 줄거리 건너뛰기"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("취침 타이머"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("취침 타이머"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("자막 작게"),

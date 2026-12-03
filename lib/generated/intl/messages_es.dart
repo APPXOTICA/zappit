@@ -547,9 +547,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Elige el navegador que controlará este mando para ver sus pestañas.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Elige vídeos desde el móvil con Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Reproducir"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Seguir en el móvil"),
     "playNow": MessageLookupByLibrary.simpleMessage("Reproducir ya"),
@@ -673,7 +670,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "No se reproduce nada",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Haz clic en cualquier vídeo en tu ordenador para empezar a verlo. El mando aparecerá aquí.",
+      "Haz clic en cualquier vídeo de tu ordenador para reproducirlo. Entonces aparecerá aquí el mando.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Enviar"),
     "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
@@ -690,6 +687,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Saltar anuncio"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Saltar intro"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Saltar resumen"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Temporizador"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Temporizador"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage(

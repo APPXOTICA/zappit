@@ -89,52 +89,6 @@ final class SelectedInstanceIdProvider
 String _$selectedInstanceIdHash() =>
     r'2619763c681ec88979e02b47a16bb69e4429faae';
 
-/// RTDB `playback/{uid}`: media timeline written by the selected browser.
-
-@ProviderFor(playbackSnapshot)
-final playbackSnapshotProvider = PlaybackSnapshotProvider._();
-
-/// RTDB `playback/{uid}`: media timeline written by the selected browser.
-
-final class PlaybackSnapshotProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<PlaybackSnapshot?>,
-          PlaybackSnapshot?,
-          Stream<PlaybackSnapshot?>
-        >
-    with
-        $FutureModifier<PlaybackSnapshot?>,
-        $StreamProvider<PlaybackSnapshot?> {
-  /// RTDB `playback/{uid}`: media timeline written by the selected browser.
-  PlaybackSnapshotProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'playbackSnapshotProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$playbackSnapshotHash();
-
-  @$internal
-  @override
-  $StreamProviderElement<PlaybackSnapshot?> $createElement(
-    $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
-
-  @override
-  Stream<PlaybackSnapshot?> create(Ref ref) {
-    return playbackSnapshot(ref);
-  }
-}
-
-String _$playbackSnapshotHash() => r'22ed3beba9fcade9920fdc7abd22c7181766d588';
-
 @ProviderFor(sessionRepository)
 final sessionRepositoryProvider = SessionRepositoryProvider._();
 

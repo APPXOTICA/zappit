@@ -436,9 +436,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "タブを表示するには、このリモコンで操作するブラウザを選んでください。",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pro ならスマホで動画を選べます",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("再生"),
     "playInApp": MessageLookupByLibrary.simpleMessage("スマホで続きを見る"),
     "playNow": MessageLookupByLibrary.simpleMessage("今すぐ再生"),
@@ -536,7 +533,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "再生中の動画はありません",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "パソコンで好きな動画をクリックして視聴を始めてください。ここにリモコンが表示されます。",
+      "パソコンで動画をクリックして再生すると、ここにリモコンが表示されます。",
     ),
     "send": MessageLookupByLibrary.simpleMessage("送信"),
     "settings": MessageLookupByLibrary.simpleMessage("設定"),
@@ -551,6 +548,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("ウェブ"),
     "skipAd": MessageLookupByLibrary.simpleMessage("広告をスキップ"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("イントロをスキップ"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("あらすじをスキップ"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("スリープタイマー"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("スリープタイマー"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("字幕を小さく"),

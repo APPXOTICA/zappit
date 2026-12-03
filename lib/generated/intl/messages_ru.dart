@@ -524,9 +524,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Выберите браузер, которым будет управлять этот пульт, чтобы увидеть его вкладки.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "С Pro выбирайте видео прямо с телефона",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Воспроизвести"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Продолжить на телефоне"),
     "playNow": MessageLookupByLibrary.simpleMessage("Смотреть сейчас"),
@@ -644,7 +641,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ничего не воспроизводится",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Нажмите на любое видео на компьютере, чтобы начать просмотр. Пульт появится здесь.",
+      "Нажмите на любое видео на компьютере, чтобы включить его. Тогда здесь появится пульт.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Отправить"),
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
@@ -663,6 +660,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Веб"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Пропустить рекламу"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Пропустить заставку"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Пропустить пересказ"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Таймер сна"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Таймер сна"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Субтитры мельче"),

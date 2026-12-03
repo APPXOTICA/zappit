@@ -88,6 +88,19 @@ Chrome은 zip을 올리는 방식이다. 심사에 보통 며칠이 걸리고, `
 8. ☐ **심사 메모(Test instructions)**: 위 공통 심사 메모를 붙인다. 폰 앱이 있어야 연결이 확인되므로, 앱 설치 링크나 시연 영상 링크를 같이 적는다.
 9. ☐ **제출 → 승인 후 게시**: 게시 방식(승인 즉시 / 수동 게시)을 고를 수 있다. 수동 게시로 두면 Safari 출시 시점과 맞추기 쉽다. 이후 웹 `stores.ts`에 Chrome 주소를 넣는다.
 
+### 업로드할 파일 (Upload new package)
+대시보드 Package 탭의 **Upload new package**에는 `zappit_extension/.output/zappit-<버전>-chrome.zip` 하나를 고른다(예: `zappit-1.0.0-chrome.zip`). 올리기 직전에 `npm run zip`을 다시 실행해 최신 소스로 만든 zip인지 확인한다(파일 수정 시각을 본다). `npm run build`는 zip을 만들지 않는다.
+
+`.output` 폴더의 나머지는 올리지 않는다.
+
+| 항목 | 정체 | 용도 |
+|---|---|---|
+| `zappit-<버전>-chrome.zip` | `npm run zip`이 만든 Chrome MV3 패키지(`chrome-mv3` 폴더를 압축한 것, `key` 없음) | **웹 스토어 업로드용** |
+| `chrome-mv3/` | `npm run build`(또는 `npm run zip`) 결과 폴더 | 크롬 "압축해제된 확장 로드"로 테스트. 업로드하지 않는다 |
+| `safari-mv2/` | `npm run build:safari` 결과 | Xcode 프로젝트(`zappit_safari`)가 참조. Safari 출시는 Xcode Archive로 한다 |
+
+이미 게시된 버전이 있으면 manifest의 `version`이 그보다 커야 한다. 심사 중인 항목을 새 zip으로 바꾸려면 먼저 심사를 취소(Cancel review)하고 올린다. 같은 버전으로 올라가지 않으면 버전을 올린다.
+
 ### 업데이트할 때 (Chrome)
 - `wxt.config.ts`의 `version`을 올리고 `npm run zip` → 대시보드 Package 탭에서 새 zip 업로드 → 제출. 권한을 늘리면 사용자에게 재동의 경고가 뜨고 심사도 길어지니, 가능하면 권한은 늘리지 않는다.
 - 사이트 UI가 바뀌어서 생기는 문제는 스토어 심사 없이 원격 셀렉터 JSON(`zappit_firebase/hosting/selectors/v1.json`, `firebase deploy --only hosting`)으로 고친다.

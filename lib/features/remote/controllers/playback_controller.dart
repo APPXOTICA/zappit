@@ -1,10 +1,26 @@
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
-import 'package:zappit/core/firebase/session_repository.dart';
+import 'package:zappit/core/realtime/zappit_channel.dart';
 import 'package:zappit/features/connection/connection_controller.dart';
 import 'package:zappit/features/remote/controllers/playback_math.dart';
 import 'package:zappit/protocol/messages.dart';
 
 part 'playback_controller.g.dart';
+
+/// Ably `playback` from the selected browser: its media timeline. Null until
+/// the first message for this browser, and when its target has no media. The
+/// extension sends it again whenever the app joins or pings, since Ably
+/// doesn't keep the last message.
+@Riverpod(keepAlive: true)
+Stream<PlaybackSnapshot?> playbackSnapshot(Ref ref) async* {
+  final instanceId = ref.watch(targetInstanceIdProvider);
+  final events = ref.watch(channelEventsProvider).stream;
+  yield null;
+  if (instanceId == null) return;
+  yield* events
+      .where((event) => event is PlaybackEvent)
+      .map((event) => (event as PlaybackEvent).snapshot)
+      .where((snapshot) => snapshot == null || snapshot.source == null || snapshot.source!.startsWith('$instanceId:'));
+}
 
 /// What the remote shows for the media timeline, volume and speed.
 class PlaybackView {
@@ -41,7 +57,7 @@ class PlaybackView {
   double get duration => snapshot?.duration ?? 0;
 }
 
-/// Merges RTDB `playback/{uid}` with the app's optimistic updates.
+/// Merges the `playback` messages with the app's optimistic updates.
 @Riverpod(keepAlive: true)
 class PlaybackController extends _$PlaybackController {
   final _timeline = Timeline();

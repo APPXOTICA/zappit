@@ -530,9 +530,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Wybierz przeglądarkę, którą ma sterować ten pilot, aby zobaczyć jej karty.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Wybieraj filmy z telefonu dzięki Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Odtwórz"),
     "playInApp": MessageLookupByLibrary.simpleMessage(
       "Oglądaj dalej na telefonie",
@@ -656,7 +653,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nic nie jest odtwarzane",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Kliknij dowolne wideo na komputerze, aby zacząć oglądać. Pilot pojawi się tutaj.",
+      "Kliknij dowolne wideo na komputerze, aby je odtworzyć. Wtedy pojawi się tu pilot.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Wyślij"),
     "settings": MessageLookupByLibrary.simpleMessage("Ustawienia"),
@@ -677,6 +674,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Sieć"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Pomiń reklamę"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Pomiń czołówkę"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Pomiń streszczenie"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Wyłącznik czasowy"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
       "Wyłącznik czasowy",

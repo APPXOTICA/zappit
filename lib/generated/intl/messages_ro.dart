@@ -538,9 +538,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Alege browserul pe care îl va controla această telecomandă ca să-i vezi filele.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Alege videoclipuri de pe telefon cu Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Redă"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Continuă pe telefon"),
     "playNow": MessageLookupByLibrary.simpleMessage("Redă acum"),
@@ -666,7 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nu rulează nimic",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Dă clic pe orice videoclip de pe computer ca să începi vizionarea. Telecomanda va apărea aici.",
+      "Dă clic pe orice videoclip de pe computer ca să-l pornești. Apoi telecomanda va apărea aici.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Trimite"),
     "settings": MessageLookupByLibrary.simpleMessage("Setări"),
@@ -687,6 +684,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Omite reclama"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Omite introducerea"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Omite rezumatul"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Temporizator"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Temporizator"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage(

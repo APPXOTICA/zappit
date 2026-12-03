@@ -156,8 +156,10 @@ class ActionButton extends ConsumerWidget {
     // Pro (`skip_ad`, `skip_intro`): free users skip on the site.
     final skipAd = ref.watch(siteStateControllerProvider.select((s) => s.skipAd)) && ref.watch(targetProvider.select((t) => t?.has(Capability.skipAd) ?? false));
     final skipIntro = ref.watch(siteStateControllerProvider.select((s) => s.skipIntro)) && ref.watch(targetProvider.select((t) => t?.has(Capability.skipIntro) ?? false));
+    final skipRecap = ref.watch(siteStateControllerProvider.select((s) => s.skipRecap));
     final controller = ref.read(remoteControllerProvider);
     final visible = skipAd || skipIntro;
+    final s = S.of(context);
 
     return AnimatedSize(
       duration: const Duration(milliseconds: 250),
@@ -175,10 +177,10 @@ class ActionButton extends ConsumerWidget {
         ),
         child: visible
             ? Padding(
-                key: ValueKey(skipAd ? 'ad' : 'intro'),
+                key: ValueKey(skipAd ? 'ad' : (skipRecap ? 'recap' : 'intro')),
                 padding: const EdgeInsets.only(top: AppTokens.space2, bottom: AppTokens.space3),
                 child: ZpButton(
-                  label: skipAd ? S.of(context).skipAd : S.of(context).skipIntro,
+                  label: skipAd ? s.skipAd : (skipRecap ? s.skipRecap : s.skipIntro),
                   style: ZpButtonStyle.signal,
                   trailingIcon: const Icon(Icons.skip_next_rounded, size: 26),
                   textStyle: AppText.button.copyWith(fontSize: 18),

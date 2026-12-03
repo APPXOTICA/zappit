@@ -532,9 +532,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Wähle den Browser, den diese Fernbedienung steuern soll, um seine Tabs zu sehen.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Mit Pro Videos am Handy auswählen",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Abspielen"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Am Handy weiterschauen"),
     "playNow": MessageLookupByLibrary.simpleMessage("Jetzt abspielen"),
@@ -660,7 +657,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nichts läuft",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Klicke auf dem Computer auf ein beliebiges Video, um loszulegen. Die Fernbedienung erscheint dann hier.",
+      "Klicke auf dem Computer auf ein Video, um es abzuspielen. Dann erscheint hier die Fernbedienung.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Senden"),
     "settings": MessageLookupByLibrary.simpleMessage("Einstellungen"),
@@ -677,6 +674,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Werbung überspringen"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Intro überspringen"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Rückblick überspringen"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Sleep-Timer"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Sleep-Timer"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage(

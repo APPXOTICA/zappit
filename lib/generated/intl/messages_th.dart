@@ -504,9 +504,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "เลือกเบราว์เซอร์ที่ต้องการให้รีโมตนี้ควบคุมเพื่อดูแท็บของเบราว์เซอร์นั้น",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "เลือกวิดีโอจากมือถือได้ด้วย Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("เล่น"),
     "playInApp": MessageLookupByLibrary.simpleMessage("ดูต่อบนมือถือ"),
     "playNow": MessageLookupByLibrary.simpleMessage("เล่นเลย"),
@@ -620,7 +617,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ยังไม่มีวิดีโอที่กำลังเล่น",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "คลิกวิดีโอใดก็ได้บนคอมพิวเตอร์เพื่อเริ่มดู รีโมตจะปรากฏที่นี่",
+      "คลิกวิดีโอใดก็ได้บนคอมพิวเตอร์เพื่อเล่น แล้วรีโมตจะปรากฏที่นี่",
     ),
     "send": MessageLookupByLibrary.simpleMessage("ส่ง"),
     "settings": MessageLookupByLibrary.simpleMessage("การตั้งค่า"),
@@ -637,6 +634,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("เว็บ"),
     "skipAd": MessageLookupByLibrary.simpleMessage("ข้ามโฆษณา"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("ข้ามช่วงเปิด"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("ข้ามเรื่องย่อ"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("ตั้งเวลาปิด"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("ตั้งเวลาปิด"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("คำบรรยายเล็กลง"),

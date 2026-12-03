@@ -524,9 +524,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Vyberte prohlížeč, který má tento ovladač ovládat, a uvidíte jeho karty.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "S Pro vybírejte videa z telefonu",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Přehrát"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Pokračovat v telefonu"),
     "playNow": MessageLookupByLibrary.simpleMessage("Přehrát hned"),
@@ -646,7 +643,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nic se nepřehrává",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Klikněte v počítači na libovolné video a začněte sledovat. Ovladač se objeví tady.",
+      "Klikněte v počítači na libovolné video a pusťte ho. Pak se tady objeví ovladač.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Odeslat"),
     "settings": MessageLookupByLibrary.simpleMessage("Nastavení"),
@@ -667,6 +664,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Přeskočit reklamu"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Přeskočit úvod"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Přeskočit shrnutí"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Časovač vypnutí"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Časovač vypnutí"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Menší titulky"),

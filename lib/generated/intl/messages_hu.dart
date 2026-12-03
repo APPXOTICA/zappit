@@ -528,9 +528,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Válaszd ki, melyik böngészőt irányítsa ez a távirányító, és látni fogod a lapjait.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pro-val a telefonról választhatsz videót",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Lejátszás"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Folytatás a telefonon"),
     "playNow": MessageLookupByLibrary.simpleMessage("Lejátszás most"),
@@ -654,7 +651,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nincs lejátszás",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Kattints bármelyik videóra a számítógépen, és kezdődhet a nézés. A távirányító itt jelenik meg.",
+      "Kattints egy videóra a számítógépen, és indítsd el. Ezután itt megjelenik a távirányító.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Küldés"),
     "settings": MessageLookupByLibrary.simpleMessage("Beállítások"),
@@ -671,6 +668,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Hirdetés átugrása"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Intró átugrása"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Összefoglaló átugrása"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Elalvásidőzítő"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Elalvásidőzítő"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Kisebb felirat"),

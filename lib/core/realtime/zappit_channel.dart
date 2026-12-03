@@ -80,7 +80,13 @@ final class AckEvent extends ChannelEvent {
   final Ack ack;
 }
 
-/// `target`, `state` and `ack` messages, decoded, as a broadcast stream.
+/// Null: the target has no media any more.
+final class PlaybackEvent extends ChannelEvent {
+  const PlaybackEvent(this.snapshot);
+  final PlaybackSnapshot? snapshot;
+}
+
+/// `target`, `state`, `ack` and `playback` messages, decoded, as a broadcast stream.
 ///
 /// Wrapped in an object so listeners get the raw stream (every event), not
 /// only the latest value a StreamProvider would keep.
@@ -96,13 +102,14 @@ ChannelEventBus channelEvents(Ref ref) {
   if (channel == null) return ChannelEventBus(const Stream.empty());
 
   return ChannelEventBus(channel
-      .subscribe(names: const [Protocol.target, Protocol.state, Protocol.ack])
+      .subscribe(names: const [Protocol.target, Protocol.state, Protocol.ack, Protocol.playback])
       .map<ChannelEvent?>((message) {
         try {
           return switch (message.name) {
             Protocol.target => TargetEvent(TargetInfo.fromJson(message.data)),
             Protocol.state => StateEvent(SiteState.fromJson(message.data)),
             Protocol.ack => AckEvent(Ack.fromJson(message.data)),
+            Protocol.playback => PlaybackEvent(message.data == null ? null : PlaybackSnapshot.fromJson(message.data)),
             _ => null,
           };
         } catch (e) {
@@ -117,7 +124,7 @@ ChannelEventBus channelEvents(Ref ref) {
 /// Browsers online on the channel, and the app's own presence.
 ///
 /// The app enters presence while in the foreground and leaves when it goes
-/// to the background, so the extension stops writing RTDB while nobody
+/// to the background, so the extension stops sending playback while nobody
 /// watches. It re-enters whenever the channel re-attaches.
 ///
 /// After a long time away the list is dropped on resume: the extension may

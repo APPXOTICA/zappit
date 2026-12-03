@@ -1722,6 +1722,16 @@ class S {
     );
   }
 
+  /// `Skip Recap`
+  String get skipRecap {
+    return Intl.message(
+      'Skip Recap',
+      name: 'skipRecap',
+      desc: 'Button: skips the previous-episode recap (Netflix). Same wording as the site\'s own button.',
+      args: [],
+    );
+  }
+
   /// `This video has no subtitles`
   String get noSubtitles {
     return Intl.message(
@@ -2092,10 +2102,10 @@ class S {
     );
   }
 
-  /// `Click any video on your computer to start watching. The remote will appear here.`
+  /// `Click any video on your computer to start watching. Then the remote will appear here.`
   String get selectVideoInBrowserMessage {
     return Intl.message(
-      'Click any video on your computer to start watching. The remote will appear here.',
+      'Click any video on your computer to start watching. Then the remote will appear here.',
       name: 'selectVideoInBrowserMessage',
       desc: 'Under "Select a video in your browser": what to do next.',
       args: [],
@@ -2118,16 +2128,6 @@ class S {
       'There\'s no video on this screen. Pick another tab, or paste a video link.',
       name: 'nothingPlayingMessage',
       desc: 'Remote screen message when the browser tab has no video at all.',
-      args: [],
-    );
-  }
-
-  /// `Pick videos from your phone with Pro`
-  String get pickVideosWithPro {
-    return Intl.message(
-      'Pick videos from your phone with Pro',
-      name: 'pickVideosWithPro',
-      desc: 'Upsell button for free users on browse pages.',
       args: [],
     );
   }

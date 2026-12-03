@@ -17,6 +17,7 @@ import 'package:zappit/shared/l10n/app_locale.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/firebase/browser_tabs_repository.dart';
 import 'package:zappit/core/firebase/session_repository.dart';
+import 'package:zappit/features/remote/controllers/playback_controller.dart';
 import 'package:zappit/core/firebase/user_settings_repository.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/routes/router_provider.dart';

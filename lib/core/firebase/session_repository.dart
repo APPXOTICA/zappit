@@ -4,7 +4,6 @@ import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/firebase/firebase_paths.dart';
 import 'package:zappit/features/auth/presentation/controllers/auth_state_provider.dart';
 import 'package:zappit/protocol/json_utils.dart';
-import 'package:zappit/protocol/messages.dart';
 
 part 'session_repository.g.dart';
 
@@ -23,18 +22,6 @@ Stream<String?> selectedInstanceId(Ref ref) {
       .ref(FirebasePaths.selectedInstance(uid))
       .onValue
       .map((event) => asString(event.snapshot.value));
-}
-
-/// RTDB `playback/{uid}`: media timeline written by the selected browser.
-@Riverpod(keepAlive: true)
-Stream<PlaybackSnapshot?> playbackSnapshot(Ref ref) {
-  final uid = ref.watch(currentUidProvider);
-  if (uid == null) return Stream.value(null);
-  return FirebaseDatabase.instance.ref(FirebasePaths.playback(uid)).onValue.map((event) {
-    final value = event.snapshot.value;
-    if (value == null) return null;
-    return PlaybackSnapshot.fromJson(value);
-  });
 }
 
 @Riverpod(keepAlive: true)

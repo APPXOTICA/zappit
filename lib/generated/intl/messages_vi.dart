@@ -523,9 +523,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Hãy chọn trình duyệt bạn muốn điều khiển để xem các thẻ đang mở.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Chọn video từ điện thoại với Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Phát"),
     "playInApp": MessageLookupByLibrary.simpleMessage(
       "Xem tiếp trên điện thoại",
@@ -645,7 +642,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Không có gì đang phát",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Nhấp vào video bất kỳ trên máy tính để bắt đầu xem. Điều khiển sẽ xuất hiện ở đây.",
+      "Nhấp vào video bất kỳ trên máy tính để phát. Khi đó, điều khiển sẽ xuất hiện ở đây.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Gửi"),
     "settings": MessageLookupByLibrary.simpleMessage("Cài đặt"),
@@ -664,6 +661,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Bỏ qua quảng cáo"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Bỏ qua phần mở đầu"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Bỏ qua phần tóm tắt"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Hẹn giờ tắt"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Hẹn giờ tắt"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Phụ đề nhỏ hơn"),

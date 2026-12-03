@@ -520,9 +520,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
       "Pilih browser yang akan dikontrol remote ini untuk melihat tab-tabnya.",
     ),
-    "pickVideosWithPro": MessageLookupByLibrary.simpleMessage(
-      "Pilih video dari ponsel dengan Pro",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("Putar"),
     "playInApp": MessageLookupByLibrary.simpleMessage("Lanjutkan di ponsel"),
     "playNow": MessageLookupByLibrary.simpleMessage("Putar sekarang"),
@@ -634,7 +631,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tidak ada yang diputar",
     ),
     "selectVideoInBrowserMessage": MessageLookupByLibrary.simpleMessage(
-      "Klik video apa saja di komputer untuk mulai menonton. Remote akan muncul di sini.",
+      "Klik video apa saja di komputer untuk memutarnya. Setelah itu, remote akan muncul di sini.",
     ),
     "send": MessageLookupByLibrary.simpleMessage("Kirim"),
     "settings": MessageLookupByLibrary.simpleMessage("Pengaturan"),
@@ -649,6 +646,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Lewati Iklan"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Lewati Intro"),
+    "skipRecap": MessageLookupByLibrary.simpleMessage("Lewati Rekap"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Timer tidur"),
     "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Timer tidur"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Teks lebih kecil"),

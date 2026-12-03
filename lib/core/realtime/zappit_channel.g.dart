@@ -174,7 +174,7 @@ final class ChannelEventsProvider
   }
 }
 
-String _$channelEventsHash() => r'ea5513d93b6c9581b150e9ea3e417cb6a7aeb8de';
+String _$channelEventsHash() => r'74764be8df5dc10d91419fb48648b21716a2a7be';
 
 /// Browsers online on the channel, and the app's own presence.
 ///
@@ -242,7 +242,7 @@ final class BrowserPresenceProvider
   }
 }
 
-String _$browserPresenceHash() => r'3c3385077c8ec0f1b8308648ae9635d1934b0b02';
+String _$browserPresenceHash() => r'984cf8412522adf776c31f59fdbf24673f97529b';
 
 /// Browsers online on the channel, and the app's own presence.
 ///
