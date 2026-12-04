@@ -7,16 +7,14 @@ import 'package:zappit/features/remote/controllers/playback_controller.dart';
 import 'package:zappit/features/remote/controllers/playback_math.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
-import 'package:zappit/features/remote/presentation/sheets/sleep_timer_sheet.dart';
 import 'package:zappit/features/purchase/pro_preview.dart';
 import 'package:zappit/features/remote/presentation/widgets/blocks/frame_buttons.dart';
 import 'package:zappit/features/remote/presentation/widgets/blocks/frame_dial.dart';
-import 'package:zappit/protocol/messages.dart';
 import 'package:zappit/protocol/protocol.dart';
 import 'package:zappit/shared/widgets/ds/ds.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
-/// Playback block (`.za-play`): sleep · chat · theater · full screen above,
+/// Playback block (`.za-play`): chat · theater · full screen above,
 /// `[` timeline `]`, time, then Replay · −N · Play · +N · Loop.
 class PlaybackBlock extends ConsumerWidget {
   const PlaybackBlock({super.key});
@@ -208,8 +206,8 @@ class _LoopButton extends StatelessWidget {
   }
 }
 
-/// Sleep timer at the left; live chat, theater and full screen at the right;
-/// the frame dial in the middle.
+/// Live chat at the left; theater and full screen at the right; the frame
+/// dial in the middle.
 class _TopRow extends ConsumerWidget {
   const _TopRow();
 
@@ -219,11 +217,12 @@ class _TopRow extends ConsumerWidget {
     final site = ref.watch(siteStateControllerProvider);
     final hasData = ref.watch(playbackControllerProvider.select((v) => v.hasData));
     final isPhoto = ref.watch(playbackControllerProvider.select((v) => v.isPhoto));
-    final sleepMode = ref.watch(playbackControllerProvider.select((v) => v.snapshot?.sleepMode ?? SleepMode.off));
     final controller = ref.read(remoteControllerProvider);
 
     final hasTheater = target?.has(Capability.theater) ?? false;
-    final hasFullscreen = target?.has(Capability.fullscreen) ?? false;
+    final shortForm = target?.isShortForm ?? false;
+    // Vertical video: full screen only adds a little height.
+    final hasFullscreen = !shortForm && (target?.has(Capability.fullscreen) ?? false);
     final hasChat = (target?.has(Capability.chat) ?? false) && site.chatAvailable;
     final isLive = ref.watch(playbackControllerProvider.select((v) => v.isLive));
     final pro = ref.watch(proAccessProvider);
@@ -231,19 +230,16 @@ class _TopRow extends ConsumerWidget {
 
     final row = Row(
       children: [
-        _SleepButton(
-          active: sleepMode != SleepMode.off,
-          onPressed: hasData && !isPhoto ? () => showSleepTimerSheet(context, ref) : null,
-          onDisabledTap: isPhoto ? () => AppNotice.snack(_photoNotice) : null,
-        ),
-        const Spacer(),
         if (hasChat)
           ZpIconButton(
             size: ZpIconButtonSize.sm,
             semanticLabel: site.chatVisible ? S.of(context).hideChat : S.of(context).showChat,
             onPressed: controller.toggleChat,
             child: Icon(site.chatVisible ? Icons.chat_rounded : Icons.chat_outlined),
-          ),
+          )
+        else
+          const SizedBox(width: AppTokens.targetMin),
+        const Spacer(),
         if (hasTheater)
           ZpIconButton(
             size: ZpIconButtonSize.sm,
@@ -266,84 +262,32 @@ class _TopRow extends ConsumerWidget {
     );
     if (!hasDial) return row;
 
-    // Centred on the block, clear of the buttons on the wider side (the sleep
-    // button grows with its minutes).
-    final right = [hasChat, hasTheater, hasFullscreen].where((b) => b).length * AppTokens.targetMin;
-    final left = sleepMode == SleepMode.off ? AppTokens.targetMin : 96.0;
+    // Centred on the block, clear of the buttons on the wider side.
+    final right = [hasTheater, hasFullscreen].where((b) => b).length * AppTokens.targetMin;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final side = (left > right ? left : right) + AppTokens.space3;
-        final width = (constraints.maxWidth - 2 * side).clamp(0.0, 300.0);
+        double widthFor(double left, double right, double gap) {
+          final widest = left > right ? left : right;
+          final side = widest > 0 ? widest + gap : 0.0;
+          return (constraints.maxWidth - 2 * side).clamp(0.0, 300.0);
+        }
+
+        // The dial runs up to the buttons (an empty left slot doesn't count).
+        // The frame buttons keep their earlier width: every button counted
+        // at the right, the left slot reserved.
+        final width = pro
+            ? widthFor(hasChat ? AppTokens.targetMin : 0, right, AppTokens.space2)
+            : widthFor(AppTokens.targetMin, right + (hasChat ? AppTokens.targetMin : 0), AppTokens.space3);
         return Stack(
           alignment: Alignment.center,
           children: [
             row,
-            if (width >= 96) (pro ? FrameDial(width: width) : FrameButtons(width: width)),
+            // Below 72 the dial shows too few ticks to read.
+            if (width >= 72) (pro ? FrameDial(width: width) : FrameButtons(width: width)),
           ],
         );
       },
     );
-  }
-}
-
-/// Moon-style snooze button with the remaining minutes when a timer runs.
-class _SleepButton extends ConsumerStatefulWidget {
-  const _SleepButton({required this.active, required this.onPressed, this.onDisabledTap});
-
-  final bool active;
-  final VoidCallback? onPressed;
-  final VoidCallback? onDisabledTap;
-
-  @override
-  ConsumerState<_SleepButton> createState() => _SleepButtonState();
-}
-
-class _SleepButtonState extends ConsumerState<_SleepButton> {
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final view = ref.watch(playbackControllerProvider);
-    final label = widget.active ? _remaining(view) : null;
-
-    return ZpPressable(
-      onTap: widget.onPressed ?? widget.onDisabledTap,
-      semanticLabel: S.of(context).sleepTimerLabel,
-      builder: (context, pressed) => Container(
-        height: AppTokens.targetMin,
-        constraints: const BoxConstraints(minWidth: AppTokens.targetMin),
-        padding: const EdgeInsets.symmetric(horizontal: AppTokens.space2),
-        decoration: BoxDecoration(
-          color: pressed ? t.surface300 : Colors.transparent,
-          borderRadius: BorderRadius.circular(AppTokens.radiusFull),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.snooze, size: 28, color: widget.onPressed == null ? t.inkDisabled : t.ink),
-            if (label != null) ...[
-              const SizedBox(width: 6),
-              Text(label, style: AppText.bodyStrong.copyWith(color: t.ink)),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Minutes left, rounded up; under a minute shows 1m.
-  String? _remaining(PlaybackView view) {
-    final snapshot = view.snapshot;
-    if (snapshot == null) return null;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    double? seconds;
-    if (snapshot.sleepMode == SleepMode.timer && snapshot.sleepEndsAt != null) {
-      seconds = (snapshot.sleepEndsAt! - now) / 1000;
-    } else if (snapshot.sleepMode == SleepMode.endOfVideo && snapshot.duration != null) {
-      seconds = (snapshot.duration! - view.timeline.positionAt(now)) / (view.rate <= 0 ? 1 : view.rate);
-    }
-    if (seconds == null || seconds <= 0) return null;
-    final minutes = (seconds / 60).ceil().clamp(1, 999);
-    return '${minutes}m';
   }
 }
 

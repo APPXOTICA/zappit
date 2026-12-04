@@ -22,6 +22,7 @@ import 'package:zappit/core/theme/theme.dart';
 import 'package:zappit/core/utils/ui_helper.dart';
 import 'package:zappit/features/loading/presentation/pages/loading_page.dart';
 import 'package:zappit/features/pairing/pairing_service.dart';
+import 'package:zappit/features/pairing/phone_identity.dart';
 import 'package:zappit/features/purchase/purchase_service.dart';
 import 'package:zappit/features/share_intent/share_intent_controller.dart';
 import 'package:zappit/features/voice/voice_command_service.dart';
@@ -130,7 +131,7 @@ class _AppServicesState extends ConsumerState<_AppServices> with WidgetsBindingO
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     ref.listenManual(currentUidProvider, (previous, uid) {
-      unawaited(ref.read(purchaseServiceProvider).syncUser(uid));
+      unawaited(PhoneIdentity.load().then((phone) => ref.read(purchaseServiceProvider).tagUser(uid: uid, phoneId: phone?.phoneId)));
       if (uid != null) {
         unawaited(Analytics.identify(uid));
       } else if (previous != null) {

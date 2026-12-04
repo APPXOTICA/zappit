@@ -47,84 +47,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Chỉ ${price}/tháng";
 
-  static String m13(count) => "${Intl.plural(count, other: '${count} phút')}";
+  static String m13(count) => "${count} phút";
 
-  static String m14(count) => "${count} phút";
+  static String m14(time) => "Mã mới sau ${time}";
 
-  static String m15(time) => "Mã mới sau ${time}";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Mở ${url} trong trình duyệt trên máy tính để cài đặt tiện ích Zappit.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Bước ${current}/${total}";
+  static String m17(current, total) => "Bước ${current}/${total}";
 
-  static String m19(site) => "Mở ${site}";
+  static String m18(site) => "Mở ${site}";
 
-  static String m20(browser) => "Đã mở trong ${browser}";
+  static String m19(browser) => "Đã mở trong ${browser}";
 
-  static String m21(browser) => "Đang mở trong ${browser}…";
+  static String m20(browser) => "Đang mở trong ${browser}…";
 
-  static String m22(price) => "${price} / tháng";
+  static String m21(price) => "${price} / tháng";
 
-  static String m23(price) => "${price} / năm";
+  static String m22(price) => "${price} / năm";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Bạn đang trải nghiệm Pro miễn phí đến ${date}. Hãy đăng ký trước khi kết thúc để tiếp tục dùng mọi tính năng Pro không gián đoạn.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Thời gian trải nghiệm Pro miễn phí đã kết thúc. Tiếp tục dùng mọi tính năng Pro với ${proName}.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Trải nghiệm mọi tính năng Zappit Pro trong ${days} ngày. Hoàn toàn miễn phí, không tự động trừ tiền.";
 
-  static String m27(date) => "Trải nghiệm Pro miễn phí đến ${date}";
+  static String m26(date) => "Trải nghiệm Pro miễn phí đến ${date}";
 
-  static String m28(proName) => "Đã khôi phục ${proName}";
+  static String m27(proName) => "Đã khôi phục ${proName}";
 
-  static String m29(site) => "Xóa ${site} khỏi Yêu thích";
+  static String m28(site) => "Xóa ${site} khỏi Yêu thích";
 
-  static String m30(site) => "Đã xóa ${site} khỏi Yêu thích";
+  static String m29(site) => "Đã xóa ${site} khỏi Yêu thích";
 
-  static String m31(site) => "Sắp xếp lại ${site}";
+  static String m30(site) => "Sắp xếp lại ${site}";
 
-  static String m32(percent) => "Tiết kiệm ${percent}%";
+  static String m31(percent) => "Tiết kiệm ${percent}%";
 
-  static String m33(number) => "Phần ${number}";
+  static String m32(number) => "Phần ${number}";
 
-  static String m34(count) => "${count} giây";
+  static String m33(count) => "${count} giây";
 
-  static String m35(site) => "Cài đặt ${site}";
+  static String m34(site) => "Cài đặt ${site}";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "Đã về 1x. Nếu không có Pro, bạn dùng được tốc độ này trong ${count} giây.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Thời gian dùng thử miễn phí của bạn kết thúc vào ngày mai. Bạn sẽ bị trừ ${price} vào ${date}. Nếu không muốn tiếp tục, hãy hủy gói đăng ký trước ngày đó.";
 
-  static String m38(price) =>
+  static String m37(price) =>
       "Bắt đầu với thời gian dùng thử miễn phí, sau đó ${price}/năm.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "Bắt đầu với ${count} ngày dùng thử miễn phí, sau đó ${price}/năm.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "Bắt đầu với ${count} tháng dùng thử miễn phí, sau đó ${price}/năm.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "Bắt đầu với ${count} năm dùng thử miễn phí, sau đó ${price}/năm.";
 
-  static String m42(count) => "Tiếp theo · phát sau ${count} giây";
+  static String m41(count) => "Tiếp theo · phát sau ${count} giây";
 
-  static String m43(count) => "Dùng thử Voice Boost, còn ${count} giây";
+  static String m42(count) => "Dùng thử Voice Boost, còn ${count} giây";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost đã tắt. Nếu không có Pro, bạn dùng được Voice Boost trong ${count} giây.";
 
-  static String m45(proName) => "Đã nâng cấp lên ${proName}!";
+  static String m44(proName) => "Đã nâng cấp lên ${proName}!";
 
-  static String m46(number) => "Cửa sổ ${number}";
+  static String m45(number) => "Cửa sổ ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -235,7 +233,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Điện thoại này sẽ không còn điều khiển máy tính của bạn. Để kết nối lại, hãy quét mã QR trên máy tính.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Xuống"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("Khi hết video"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "Nhập liên kết bắt đầu bằng http hoặc https",
     ),
@@ -320,8 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Quản lý gói đăng ký",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Danh sách này phát video mới liên tục không dừng nên không thể lặp lại",
     ),
@@ -383,12 +379,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Không khả dụng khi đang có quảng cáo",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Không dùng được với video trực tiếp",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Không khả dụng cho video phát trực tiếp",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Không khả dụng cho bài đăng ảnh",
     ),
@@ -413,7 +403,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Kết nối điện thoại",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Đã kết nối điều khiển",
     ),
@@ -424,7 +414,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage(
       "Điện thoại của bạn",
     ),
-    "off": MessageLookupByLibrary.simpleMessage("Tắt"),
     "offline": MessageLookupByLibrary.simpleMessage("Ngoại tuyến"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "Hãy kiểm tra kết nối Internet. Zappit sẽ tự kết nối lại.",
@@ -435,7 +424,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Nhập zappit.tv/get vào trình duyệt và thêm tiện ích Zappit",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Trước tiên, hãy thêm tiện ích Zappit vào trình duyệt",
     ),
@@ -463,8 +452,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Gửi liên kết cài đặt",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Điều khiển mọi video trong trình duyệt. Chỉ cần hai bước nhanh chóng để thiết lập.",
     ),
@@ -478,9 +467,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Mở liên kết trong trình duyệt",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Mã này đã hết hạn. Hãy quét mã mới trên máy tính.",
     ),
@@ -543,8 +532,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Khung hình trước"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Thẻ trước"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Video trước"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Chính sách quyền riêng tư",
     ),
@@ -566,20 +555,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Dùng Voice Boost không giới hạn",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Bạn thấy Zappit Pro thế nào? Hãy đăng ký để tiếp tục dùng mọi tính năng Pro không gián đoạn.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Trải nghiệm Pro miễn phí đã kết thúc",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Trải nghiệm Pro miễn phí sẽ kết thúc vào ngày mai",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Gói Pro của bạn đã kết thúc",
     ),
@@ -613,12 +602,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "Cài đặt điều khiển",
     ),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Chạm và giữ một mục rồi kéo để sắp xếp lại",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Đã tắt lặp lại"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("Đã tắt lặp lại"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("Đã bật lặp lại"),
@@ -632,10 +621,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Phải"),
     "save": MessageLookupByLibrary.simpleMessage("Lưu"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Tìm thể loại"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Khoảng tua"),
     "select": MessageLookupByLibrary.simpleMessage("Chọn"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -657,13 +646,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Đang phát ngẫu nhiên danh sách này",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Bỏ qua quảng cáo"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Bỏ qua phần mở đầu"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Bỏ qua phần tóm tắt"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Hẹn giờ tắt"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Hẹn giờ tắt"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Phụ đề nhỏ hơn"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "Chạm để xem cách bật âm thanh.",
@@ -672,7 +659,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sao không nghe thấy gì?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Âm thanh"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Bắt đầu dùng thử miễn phí",
     ),
@@ -706,7 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "theaterMode": MessageLookupByLibrary.simpleMessage(
       "Chế độ rạp chiếu phim",
     ),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Nhắc trước khi hết dùng thử miễn phí",
     ),
@@ -722,10 +709,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Nhắc trước khi hết dùng thử",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Thử lại"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Hãy tắt A-B Loop trước",
@@ -737,11 +724,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Không có tiêu đề"),
     "up": MessageLookupByLibrary.simpleMessage("Lên"),
     "upNext": MessageLookupByLibrary.simpleMessage("Tiếp theo"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Nâng cấp"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "Không rõ độ dài của video này",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Chất lượng video"),
     "view": MessageLookupByLibrary.simpleMessage("Xem"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -749,8 +733,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Đã tắt Voice Boost"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Đã bật Voice Boost"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Đã bật Voice Boost: giọng nói rõ hơn",
     ),
@@ -764,8 +748,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Xem lại"),
     "watching": MessageLookupByLibrary.simpleMessage("Đang xem"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("Hằng năm"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("trình duyệt của bạn"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Đã kết nối!"),

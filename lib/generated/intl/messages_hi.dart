@@ -47,84 +47,81 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "सिर्फ़ ${price}/महीना";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '1 मिनट', other: '${count} मिनट')}";
+  static String m13(count) => "${count} मिनट";
 
-  static String m14(count) => "${count} मिनट";
+  static String m14(time) => "${time} में नया कोड";
 
-  static String m15(time) => "${time} में नया कोड";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Zappit एक्सटेंशन इंस्टॉल करने के लिए अपने कंप्यूटर के ब्राउज़र में ${url} खोलें।";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "${total} में से चरण ${current}";
+  static String m17(current, total) => "${total} में से चरण ${current}";
 
-  static String m19(site) => "${site} खोलें";
+  static String m18(site) => "${site} खोलें";
 
-  static String m20(browser) => "${browser} में खुल गया";
+  static String m19(browser) => "${browser} में खुल गया";
 
-  static String m21(browser) => "${browser} में खुल रहा है…";
+  static String m20(browser) => "${browser} में खुल रहा है…";
 
-  static String m22(price) => "${price} / महीना";
+  static String m21(price) => "${price} / महीना";
 
-  static String m23(price) => "${price} / साल";
+  static String m22(price) => "${price} / साल";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "आपका Pro मुफ़्त ट्रायल ${date} तक चालू है। सभी Pro फ़ीचर बिना रुकावट इस्तेमाल करते रहने के लिए, ट्रायल ख़त्म होने से पहले सब्सक्राइब करें।";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "आपका Pro मुफ़्त ट्रायल ख़त्म हो गया है। ${proName} के साथ सभी Pro फ़ीचर इस्तेमाल करते रहें।";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "${days} दिन तक Zappit Pro के सभी फ़ीचर इस्तेमाल करें। यह पूरी तरह मुफ़्त है, अपने-आप कोई पैसा नहीं कटेगा।";
 
-  static String m27(date) => "${date} तक Pro मुफ़्त ट्रायल";
+  static String m26(date) => "${date} तक Pro मुफ़्त ट्रायल";
 
-  static String m28(proName) => "${proName} वापस आ गया";
+  static String m27(proName) => "${proName} वापस आ गया";
 
-  static String m29(site) => "${site} को पसंदीदा से हटाएँ";
+  static String m28(site) => "${site} को पसंदीदा से हटाएँ";
 
-  static String m30(site) => "${site} को पसंदीदा से हटाया गया";
+  static String m29(site) => "${site} को पसंदीदा से हटाया गया";
 
-  static String m31(site) => "${site} का क्रम बदलें";
+  static String m30(site) => "${site} का क्रम बदलें";
 
-  static String m32(percent) => "${percent}% बचाएँ";
+  static String m31(percent) => "${percent}% बचाएँ";
 
-  static String m33(number) => "सीज़न ${number}";
+  static String m32(number) => "सीज़न ${number}";
 
-  static String m34(count) => "${count} से॰";
+  static String m33(count) => "${count} से॰";
 
-  static String m35(site) => "${site} सेटिंग";
+  static String m34(site) => "${site} सेटिंग";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "वापस 1x पर। Pro के बिना यह स्पीड ${count} सेकंड तक इस्तेमाल हो सकती है।";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "आपका मुफ़्त ट्रायल कल ख़त्म हो रहा है। ${date} को ${price} चार्ज होंगे। अगर सदस्यता जारी नहीं रखनी है, तो उससे पहले उसे रद्द करें।";
 
-  static String m38(price) => "मुफ़्त ट्रायल से शुरू, फिर ${price}/साल।";
+  static String m37(price) => "मुफ़्त ट्रायल से शुरू, फिर ${price}/साल।";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "${count} दिन के मुफ़्त ट्रायल से शुरू, फिर ${price}/साल।";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "${count} महीने के मुफ़्त ट्रायल से शुरू, फिर ${price}/साल।";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "${count} साल के मुफ़्त ट्रायल से शुरू, फिर ${price}/साल।";
 
-  static String m42(count) => "अगला वीडियो · ${count} से॰ में चलेगा";
+  static String m41(count) => "अगला वीडियो · ${count} से॰ में चलेगा";
 
-  static String m43(count) => "Voice Boost ट्रायल, ${count} सेकंड बाकी";
+  static String m42(count) => "Voice Boost ट्रायल, ${count} सेकंड बाकी";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost बंद हो गया। Pro के बिना Voice Boost ${count} सेकंड तक इस्तेमाल हो सकता है।";
 
-  static String m45(proName) => "${proName} में अपग्रेड हो गया!";
+  static String m44(proName) => "${proName} में अपग्रेड हो गया!";
 
-  static String m46(number) => "विंडो ${number}";
+  static String m45(number) => "विंडो ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -235,7 +232,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "यह फ़ोन अब आपके कंप्यूटर को कंट्रोल नहीं करेगा। फिर से कनेक्ट करने के लिए, कंप्यूटर पर दिख रहा QR कोड स्कैन करें।",
     ),
     "down": MessageLookupByLibrary.simpleMessage("नीचे"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("वीडियो ख़त्म होने पर"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "http या https से शुरू होने वाला लिंक डालें",
     ),
@@ -322,8 +318,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "सदस्यता मैनेज करें",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "यह प्लेलिस्ट लगातार नए वीडियो चलाती रहती है, इसलिए इसे दोहराया नहीं जा सकता",
     ),
@@ -383,12 +378,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "विज्ञापन के दौरान उपलब्ध नहीं",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "लाइव में उपलब्ध नहीं",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "लाइव स्ट्रीम में उपलब्ध नहीं",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "फ़ोटो पोस्ट के लिए उपलब्ध नहीं",
     ),
@@ -415,7 +404,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "अपना फ़ोन कनेक्ट करें",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "रिमोट कनेक्ट हो गया",
     ),
@@ -424,7 +413,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("माउस को अलविदा।"),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("आपके फ़ोन"),
-    "off": MessageLookupByLibrary.simpleMessage("बंद"),
     "offline": MessageLookupByLibrary.simpleMessage("ऑफ़लाइन"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "अपना इंटरनेट कनेक्शन देखें। Zappit अपने-आप फिर से कनेक्ट हो जाएगा।",
@@ -435,7 +423,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "ब्राउज़र में zappit.tv/get टाइप करना और Zappit एक्सटेंशन जोड़ना",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "पहले, अपने ब्राउज़र में Zappit एक्सटेंशन जोड़ें",
     ),
@@ -465,8 +453,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "इंस्टॉल लिंक भेजें",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "अपने ब्राउज़र में चल रहा कोई भी वीडियो कंट्रोल करें। सेटअप में बस दो छोटे चरण लगते हैं।",
     ),
@@ -480,9 +468,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "ब्राउज़र में लिंक खोलें",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "इस कोड की अवधि ख़त्म हो गई है। अपने कंप्यूटर पर दिख रहा नया कोड स्कैन करें।",
     ),
@@ -543,8 +531,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("पिछला फ़्रेम"),
     "previousTab": MessageLookupByLibrary.simpleMessage("पिछला टैब"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("पिछला वीडियो"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("निजता नीति"),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "अपने रिमोट की पूरी ताक़त इस्तेमाल करें",
@@ -562,20 +550,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "असीमित Voice Boost",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Zappit Pro कैसा लगा? सभी Pro फ़ीचर बिना रुकावट इस्तेमाल करते रहने के लिए सब्सक्राइब करें।",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "आपका Pro मुफ़्त ट्रायल ख़त्म हो गया",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Pro मुफ़्त ट्रायल कल ख़त्म होगा",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "आपकी Pro सदस्यता ख़त्म हो गई",
     ),
@@ -607,12 +595,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("रीलोड करें"),
     "remindMe": MessageLookupByLibrary.simpleMessage("याद दिलाएँ"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("रिमोट सेटिंग"),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "किसी आइटम को दबाकर रखें, फिर क्रम बदलने के लिए खींचें",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("दोहराना बंद"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("दोहराना बंद"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("दोहराना चालू"),
@@ -628,10 +616,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("दाएँ"),
     "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("कैटगरी खोजें"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage(
       "आगे-पीछे जाने का अंतर",
     ),
@@ -651,13 +639,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "यह प्लेलिस्ट शफ़ल हो रही है",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("वेब"),
     "skipAd": MessageLookupByLibrary.simpleMessage("विज्ञापन छोड़ें"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("इंट्रो छोड़ें"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("रीकैप छोड़ें"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("स्लीप टाइमर"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("स्लीप टाइमर"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("छोटे कैप्शन"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "आवाज़ चालू करने का तरीका देखने के लिए टैप करें।",
@@ -666,7 +652,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "आवाज़ क्यों नहीं आ रही?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("आवाज़"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "मुफ़्त ट्रायल शुरू करें",
     ),
@@ -694,7 +680,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("दोस्त को बताएँ"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("थिएटर मोड"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "मुफ़्त ट्रायल रिमाइंडर",
     ),
@@ -710,10 +696,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "ट्रायल रिमाइंडर",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "पहले A-B Loop बंद करें",
@@ -725,11 +711,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("बिना शीर्षक"),
     "up": MessageLookupByLibrary.simpleMessage("ऊपर"),
     "upNext": MessageLookupByLibrary.simpleMessage("अगला वीडियो"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("अपग्रेड करें"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "इस वीडियो की लंबाई पता नहीं है",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("वीडियो क्वालिटी"),
     "view": MessageLookupByLibrary.simpleMessage("देखें"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -737,8 +720,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost बंद"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost चालू"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost चालू: आवाज़ें ज़्यादा साफ़ सुनाई देंगी",
     ),
@@ -752,8 +735,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("फिर से देखें"),
     "watching": MessageLookupByLibrary.simpleMessage("देख रहे हैं"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("सालाना"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("आपके ब्राउज़र"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("कनेक्ट हो गया!"),

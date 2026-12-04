@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:zappit/core/analytics/analytics.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/constants/config.dart' as config;
-import 'package:zappit/core/firebase/firebase_paths.dart';
 import 'package:zappit/core/firebase/session_repository.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/routes/router_provider.dart';
@@ -31,12 +30,14 @@ const proPreviewLength = Duration(days: 7);
 /// The "ends tomorrow" notice shows in the last day of the preview.
 const proPreviewEndingSoon = Duration(days: 1);
 
-/// Firestore `users/{uid}` field: when the preview started (server time).
+/// Firestore `proPreviewClaims/{phoneId}.startedAt`: when this phone's preview
+/// started (server time). The preview is the phone's own, like its
+/// subscription: joining another account (QR) or a Reset doesn't change it.
 /// Written only by the Cloud Function `pro_preview_start`, which allows one
-/// preview per phone (iOS DeviceCheck / Android device recall bits, and the
-/// phone marker hash in `proPreviewClaims`), so a reinstall with a new
-/// anonymous account inherits the old start instead of a new preview.
-const proPreviewStartedAtField = 'proPreviewStartedAt';
+/// preview per phone (the phone marker hash, plus iOS DeviceCheck / Android
+/// device recall bits), so a reinstall gets the old start, not a new preview.
+const proPreviewClaimsCollection = 'proPreviewClaims';
+const proPreviewStartedAtField = 'startedAt';
 
 /// Server time minus phone time (RTDB `.info/serverTimeOffset`), so moving the
 /// phone's clock back doesn't stretch the preview.
@@ -73,13 +74,22 @@ class ProPreview extends _$ProPreview {
       _expiry?.cancel();
       _endingSoon?.cancel();
     });
+    // Signed in (any account): the rules let any user read one claim.
     if (uid == null) return const ProPreviewState();
 
-    final sub = _doc(uid).snapshots().listen((snapshot) {
-      final raw = snapshot.data()?[proPreviewStartedAtField];
-      _apply(raw is Timestamp ? raw.toDate() : null, loaded: true);
-    }, onError: (Object e) => debugPrint('pro preview listen failed: $e'));
-    ref.onDispose(sub.cancel);
+    var disposed = false;
+    StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? sub;
+    ref.onDispose(() {
+      disposed = true;
+      unawaited(sub?.cancel());
+    });
+    unawaited(PhoneIdentity.load().then((phone) {
+      if (disposed || phone == null) return;
+      sub = _claim(phone.phoneId).snapshots().listen((snapshot) {
+        final raw = snapshot.data()?[proPreviewStartedAtField];
+        _apply(raw is Timestamp ? raw.toDate() : null, loaded: true);
+      }, onError: (Object e) => debugPrint('pro preview listen failed: $e'));
+    }));
 
     // The clock offset arrives after the first read: recheck the end then.
     ref.listen(serverTimeOffsetProvider, (previous, next) => _apply(state.startedAt, loaded: state.loaded));
@@ -89,7 +99,7 @@ class ProPreview extends _$ProPreview {
     return const ProPreviewState();
   }
 
-  DocumentReference<Map<String, dynamic>> _doc(String uid) => FirebaseFirestore.instance.collection(FirebasePaths.users).doc(uid);
+  DocumentReference<Map<String, dynamic>> _claim(String phoneId) => FirebaseFirestore.instance.collection(proPreviewClaimsCollection).doc(phoneId);
 
   bool get _connected => ref.read(_connectedProvider);
 
@@ -118,8 +128,8 @@ class ProPreview extends _$ProPreview {
     }
   }
 
-  /// First connection: start the preview (server side, once per person) and
-  /// say so. Subscribers don't need it.
+  /// First connection of this phone: start its preview (server side, once per
+  /// phone) and say so. Subscribers don't need it.
   Future<void> _startIfNew() async {
     if (_starting || ref.read(proControllerProvider)) return;
     _starting = true;
@@ -138,7 +148,7 @@ class ProPreview extends _$ProPreview {
       });
       final startedAt = result.data['startedAt'];
       if (startedAt is num) _apply(DateTime.fromMillisecondsSinceEpoch(startedAt.toInt()), loaded: true);
-      // false: this person already had a preview (another device, or a deleted account).
+      // false: this phone already had a preview (a reinstall, or a marker the OS reset).
       if (result.data['started'] == true) {
         unawaited(Analytics.event('pro_preview_start', {}));
         await _announce();
@@ -161,9 +171,8 @@ class ProPreview extends _$ProPreview {
     );
   }
 
-  /// The last day, once on this phone (not per account: a Reset and a new QR
-  /// pairing make a new account with the same preview), while connected and
-  /// not subscribed: a top notice.
+  /// The last day, once on this phone, while connected and not subscribed: a
+  /// top notice.
   void _nudge() {
     final uid = ref.read(currentUidProvider);
     final endsAt = state.endsAt;
@@ -183,10 +192,8 @@ class ProPreview extends _$ProPreview {
   bool _endedShowing = false;
   VoidCallback? _waitForApp;
 
-  /// After the end, once on this phone (not per account: every Reset and QR
-  /// pairing makes a new account that inherits the ended preview) and not
-  /// subscribed, a
-  /// popup (only its buttons close it): when it ends with the app open, or
+  /// After the end, once on this phone and not subscribed, a popup (only its
+  /// buttons close it): when it ends with the app open, or
   /// the next time the app opens. Learn More opens the Pro screen. Not on a
   /// phone without an OS marker: it never gets a preview, so it never "ends".
   Future<void> _endedPopup() async {

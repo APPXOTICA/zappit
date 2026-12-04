@@ -47,85 +47,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Doar ${price}/lună";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '1 minut', few: '${count} minute', other: '${count} de minute')}";
+  static String m13(count) => "${count} min";
 
-  static String m14(count) => "${count} min";
+  static String m14(time) => "Cod nou în ${time}";
 
-  static String m15(time) => "Cod nou în ${time}";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Deschide ${url} în browserul computerului ca să instalezi extensia Zappit.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Pasul ${current} din ${total}";
+  static String m17(current, total) => "Pasul ${current} din ${total}";
 
-  static String m19(site) => "Deschide ${site}";
+  static String m18(site) => "Deschide ${site}";
 
-  static String m20(browser) => "Deschis în ${browser}";
+  static String m19(browser) => "Deschis în ${browser}";
 
-  static String m21(browser) => "Se deschide în ${browser}…";
+  static String m20(browser) => "Se deschide în ${browser}…";
 
-  static String m22(price) => "${price} / lună";
+  static String m21(price) => "${price} / lună";
 
-  static String m23(price) => "${price} / an";
+  static String m22(price) => "${price} / an";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Accesul gratuit la Pro este activ până la ${date}. Abonează-te înainte să se termine ca să păstrezi toate funcțiile Pro fără întrerupere.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Accesul gratuit la Pro s-a încheiat. Păstrează toate funcțiile Pro cu ${proName}.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Folosește toate funcțiile Zappit Pro timp de ${days} zile. Complet gratuit, fără nicio plată automată.";
 
-  static String m27(date) => "Acces gratuit la Pro până la ${date}";
+  static String m26(date) => "Acces gratuit la Pro până la ${date}";
 
-  static String m28(proName) => "${proName} a fost restabilit";
+  static String m27(proName) => "${proName} a fost restabilit";
 
-  static String m29(site) => "Elimină ${site} din Favorite";
+  static String m28(site) => "Elimină ${site} din Favorite";
 
-  static String m30(site) => "${site} a fost eliminat din Favorite";
+  static String m29(site) => "${site} a fost eliminat din Favorite";
 
-  static String m31(site) => "Reordonează ${site}";
+  static String m30(site) => "Reordonează ${site}";
 
-  static String m32(percent) => "Economisești ${percent}%";
+  static String m31(percent) => "Economisești ${percent}%";
 
-  static String m33(number) => "Sezonul ${number}";
+  static String m32(number) => "Sezonul ${number}";
 
-  static String m34(count) => "${count} s";
+  static String m33(count) => "${count} s";
 
-  static String m35(site) => "Setări ${site}";
+  static String m34(site) => "Setări ${site}";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "Înapoi la 1x. Fără Pro poți folosi această viteză ${count} secunde.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Perioada de probă gratuită se termină mâine. Pe ${date} vei plăti automat ${price}. Dacă nu vrei să continui, anulează abonamentul înainte de această dată.";
 
-  static String m38(price) =>
+  static String m37(price) =>
       "Începe cu o perioadă de probă gratuită, apoi ${price}/an.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "Începe cu ${count} zile gratuite, apoi ${price}/an.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "Începe cu ${count} luni gratuite, apoi ${price}/an.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "Începe cu ${count} ani gratuiți, apoi ${price}/an.";
 
-  static String m42(count) => "Urmează · pornește în ${count} s";
+  static String m41(count) => "Urmează · pornește în ${count} s";
 
-  static String m43(count) => "Probă Voice Boost, mai sunt ${count} secunde";
+  static String m42(count) => "Probă Voice Boost, mai sunt ${count} secunde";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost s-a oprit. Fără Pro poți folosi Voice Boost ${count} secunde.";
 
-  static String m45(proName) => "${proName} este acum activ!";
+  static String m44(proName) => "${proName} este acum activ!";
 
-  static String m46(number) => "Fereastra ${number}";
+  static String m45(number) => "Fereastra ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -240,9 +237,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Acest telefon nu va mai controla computerul. Ca să-l conectezi din nou, scanează codul QR de pe computer.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Jos"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage(
-      "La finalul videoclipului",
-    ),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "Introdu un link care începe cu http sau https",
     ),
@@ -333,8 +327,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Gestionează abonamentul",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Acest playlist redă la nesfârșit videoclipuri noi, așa că nu poate fi repetat",
     ),
@@ -394,12 +387,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Indisponibil în timpul unei reclame",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Indisponibil în direct",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Indisponibil pentru transmisiuni live",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Indisponibil pentru postările cu fotografii",
     ),
@@ -426,7 +413,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Conectează-ți telefonul",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Telecomandă conectată",
     ),
@@ -437,7 +424,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage(
       "Telefoanele tale",
     ),
-    "off": MessageLookupByLibrary.simpleMessage("Dezactivat"),
     "offline": MessageLookupByLibrary.simpleMessage("Offline"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "Verifică conexiunea la internet. Zappit se reconectează singur.",
@@ -448,7 +434,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Se tastează zappit.tv/get în browser și se adaugă extensia Zappit",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Mai întâi, adaugă extensia Zappit în browser",
     ),
@@ -478,8 +464,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Trimite linkul de instalare",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Controlează orice videoclip din browser. Configurarea are doar doi pași rapizi.",
     ),
@@ -493,9 +479,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Deschide un link în browser",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Acest cod a expirat. Scanează codul nou de pe computer.",
     ),
@@ -560,8 +546,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousVideo": MessageLookupByLibrary.simpleMessage(
       "Videoclipul anterior",
     ),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Politica de confidențialitate",
     ),
@@ -583,20 +569,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost nelimitat",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Sperăm că ți-a plăcut accesul gratuit la Zappit Pro! Abonează-te ca să folosești în continuare toate funcțiile Pro fără întrerupere.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Accesul gratuit la Pro s-a încheiat",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Accesul gratuit la Pro se încheie mâine",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Abonamentul Pro s-a încheiat",
     ),
@@ -630,12 +616,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "Setările telecomenzii",
     ),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Ține apăsat un element, apoi trage-l ca să schimbi ordinea",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Repetare dezactivată"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage(
       "Repetare dezactivată",
@@ -653,10 +639,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Dreapta"),
     "save": MessageLookupByLibrary.simpleMessage("Salvează"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Caută categorii"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Interval de salt"),
     "select": MessageLookupByLibrary.simpleMessage("Selectează"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -680,13 +666,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Playlistul este redat aleatoriu",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Omite reclama"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Omite introducerea"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Omite rezumatul"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Temporizator"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Temporizator"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage(
       "Subtitrări mai mici",
     ),
@@ -697,7 +681,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "De ce nu se aude nimic?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Sunet"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Începe perioada de probă gratuită",
     ),
@@ -729,7 +713,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Termeni și condiții",
     ),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Mod cinema"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Memento perioadă de probă gratuită",
     ),
@@ -745,10 +729,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Memento perioadă de probă",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Încearcă din nou"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Oprește mai întâi A-B Loop",
@@ -760,11 +744,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Fără titlu"),
     "up": MessageLookupByLibrary.simpleMessage("Sus"),
     "upNext": MessageLookupByLibrary.simpleMessage("Urmează"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Treci la Pro"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "Durata videoclipului nu este cunoscută",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Calitate video"),
     "view": MessageLookupByLibrary.simpleMessage("Vezi"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -774,8 +755,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Voice Boost dezactivat",
     ),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost activat"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost activat: vocile se aud mai bine",
     ),
@@ -789,8 +770,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Vizionează din nou"),
     "watching": MessageLookupByLibrary.simpleMessage("Urmărești"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("Anual"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("browserul tău"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Conectat!"),

@@ -46,76 +46,74 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "每月只要 ${price}";
 
-  static String m13(count) => "${Intl.plural(count, other: '${count} 分鐘')}";
+  static String m13(count) => "${count} 分鐘";
 
-  static String m14(count) => "${count} 分鐘";
+  static String m14(time) => "${time} 後更新 QR 碼";
 
-  static String m15(time) => "${time} 後更新 QR 碼";
+  static String m15(url) => "在電腦的瀏覽器中開啟 ${url}，安裝 Zappit 擴充功能。";
 
-  static String m16(url) => "在電腦的瀏覽器中開啟 ${url}，安裝 Zappit 擴充功能。";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m17(current, total) => "第 ${current} 步，共 ${total} 步";
 
-  static String m18(current, total) => "第 ${current} 步，共 ${total} 步";
+  static String m18(site) => "開啟 ${site}";
 
-  static String m19(site) => "開啟 ${site}";
+  static String m19(browser) => "已在 ${browser} 中開啟";
 
-  static String m20(browser) => "已在 ${browser} 中開啟";
+  static String m20(browser) => "正在 ${browser} 中開啟…";
 
-  static String m21(browser) => "正在 ${browser} 中開啟…";
+  static String m21(price) => "${price} / 月";
 
-  static String m22(price) => "${price} / 月";
+  static String m22(price) => "${price} / 年";
 
-  static String m23(price) => "${price} / 年";
-
-  static String m24(date) =>
+  static String m23(date) =>
       "你的 Pro 免費體驗有效至 ${date}。在結束前訂閱，即可不間斷地繼續使用所有 Pro 功能。";
 
-  static String m25(proName) => "你的 Pro 免費體驗已結束。訂閱 ${proName}，即可繼續使用所有 Pro 功能。";
+  static String m24(proName) => "你的 Pro 免費體驗已結束。訂閱 ${proName}，即可繼續使用所有 Pro 功能。";
 
-  static String m26(days) => "${days} 天內免費暢享 Zappit Pro 全部功能。完全免費，不會自動扣款。";
+  static String m25(days) => "${days} 天內免費暢享 Zappit Pro 全部功能。完全免費，不會自動扣款。";
 
-  static String m27(date) => "Pro 免費體驗至 ${date}";
+  static String m26(date) => "Pro 免費體驗至 ${date}";
 
-  static String m28(proName) => "已回復 ${proName}";
+  static String m27(proName) => "已回復 ${proName}";
 
-  static String m29(site) => "將 ${site} 從我的最愛中移除";
+  static String m28(site) => "將 ${site} 從我的最愛中移除";
 
-  static String m30(site) => "已將 ${site} 從我的最愛中移除";
+  static String m29(site) => "已將 ${site} 從我的最愛中移除";
 
-  static String m31(site) => "調整 ${site} 的順序";
+  static String m30(site) => "調整 ${site} 的順序";
 
-  static String m32(percent) => "省 ${percent}%";
+  static String m31(percent) => "省 ${percent}%";
 
-  static String m33(number) => "第 ${number} 季";
+  static String m32(number) => "第 ${number} 季";
 
-  static String m34(count) => "${count} 秒";
+  static String m33(count) => "${count} 秒";
 
-  static String m35(site) => "${site} 設定";
+  static String m34(site) => "${site} 設定";
 
-  static String m36(count) => "已恢復 1 倍速。免費使用者可使用此速度 ${count} 秒。";
+  static String m35(count) => "已恢復 1 倍速。免費使用者可使用此速度 ${count} 秒。";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "你的免費試用明天結束。${date} 將收取 ${price}。如果不想繼續，請在那之前取消訂閱。";
 
-  static String m38(price) => "先免費試用，之後每年 ${price}。";
+  static String m37(price) => "先免費試用，之後每年 ${price}。";
 
-  static String m39(count, price) => "先免費試用 ${count} 天，之後每年 ${price}。";
+  static String m38(count, price) => "先免費試用 ${count} 天，之後每年 ${price}。";
 
-  static String m40(count, price) => "先免費試用 ${count} 個月，之後每年 ${price}。";
+  static String m39(count, price) => "先免費試用 ${count} 個月，之後每年 ${price}。";
 
-  static String m41(count, price) => "先免費試用 ${count} 年，之後每年 ${price}。";
+  static String m40(count, price) => "先免費試用 ${count} 年，之後每年 ${price}。";
 
-  static String m42(count) => "即將播放 · ${count} 秒後開始";
+  static String m41(count) => "即將播放 · ${count} 秒後開始";
 
-  static String m43(count) => "Voice Boost 試用，剩餘 ${count} 秒";
+  static String m42(count) => "Voice Boost 試用，剩餘 ${count} 秒";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost 已關閉。免費使用者可使用 Voice Boost ${count} 秒。";
 
-  static String m45(proName) => "已成功升級為 ${proName}！";
+  static String m44(proName) => "已成功升級為 ${proName}！";
 
-  static String m46(number) => "視窗 ${number}";
+  static String m45(number) => "視窗 ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -184,7 +182,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "這支手機將不再控制你的電腦。如需重新連線，請掃描電腦上的 QR 碼。",
     ),
     "down": MessageLookupByLibrary.simpleMessage("下"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("影片結束時"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "請輸入以 http 或 https 開頭的連結",
     ),
@@ -241,8 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loopOn": MessageLookupByLibrary.simpleMessage("循環已開啟"),
     "loopStart": MessageLookupByLibrary.simpleMessage("循環起點"),
     "manageSubscription": MessageLookupByLibrary.simpleMessage("管理訂閱"),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "此播放清單會不斷播放新影片，因此無法重複播放",
     ),
@@ -280,10 +276,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "noThanks": MessageLookupByLibrary.simpleMessage("不用了"),
     "noVideosOnPage": MessageLookupByLibrary.simpleMessage("瀏覽器目前的頁面上沒有影片。"),
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage("廣告播放時無法使用"),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage("直播無法使用"),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "直播無法使用此功能",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage("相片貼文無法使用"),
     "notConnected": MessageLookupByLibrary.simpleMessage("未連線"),
     "nothingPlaying": MessageLookupByLibrary.simpleMessage("找不到影片"),
@@ -298,14 +290,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimAdded": MessageLookupByLibrary.simpleMessage("已加入"),
     "obAnimConnectComputer": MessageLookupByLibrary.simpleMessage("連接到你的電腦"),
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage("連接手機"),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage("遙控器已連線"),
     "obAnimScanCode": MessageLookupByLibrary.simpleMessage(
       "請用手機上的 Zappit App 掃描這個 QR 碼。",
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("告別滑鼠。"),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("你的手機"),
-    "off": MessageLookupByLibrary.simpleMessage("關閉"),
     "offline": MessageLookupByLibrary.simpleMessage("離線"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "請檢查網路連線。Zappit 會自動重新連線。",
@@ -316,7 +307,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "在瀏覽器中輸入 zappit.tv/get 並加入 Zappit 擴充功能",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "首先，將 Zappit 擴充功能加入瀏覽器",
     ),
@@ -342,8 +333,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "開啟 QR 碼掃描器",
     ),
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage("傳送安裝連結"),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "控制瀏覽器中的任何影片。只要兩個簡單步驟即可完成設定。",
     ),
@@ -353,9 +344,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "請開啟安裝了 Zappit 擴充功能的瀏覽器，以查看它的分頁。",
     ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("在瀏覽器中開啟連結"),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "此代碼已過期。請掃描電腦上的新代碼。",
     ),
@@ -398,8 +389,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("上一幀"),
     "previousTab": MessageLookupByLibrary.simpleMessage("上一個分頁"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("上一部影片"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隱私權政策"),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage("發揮遙控器的完整實力"),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage("無限使用區段循環"),
@@ -411,20 +402,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "無限使用 Voice Boost",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "覺得 Zappit Pro 如何？訂閱後即可不間斷地繼續使用所有 Pro 功能。",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "你的 Pro 免費體驗已結束",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Pro 免費體驗明天結束",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "你的 Pro 訂閱已結束",
     ),
@@ -446,10 +437,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("重新載入"),
     "remindMe": MessageLookupByLibrary.simpleMessage("提醒我"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("遙控器設定"),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage("按住項目並拖曳即可調整順序"),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("重複播放已關閉"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("重複播放已關閉"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("重複播放已開啟"),
@@ -459,10 +450,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restorePurchases": MessageLookupByLibrary.simpleMessage("回復購買"),
     "right": MessageLookupByLibrary.simpleMessage("右"),
     "save": MessageLookupByLibrary.simpleMessage("儲存"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("搜尋類別"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("快轉/倒轉間隔"),
     "select": MessageLookupByLibrary.simpleMessage("選取"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage("沒有正在播放的內容"),
@@ -476,18 +467,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "shuffleOffNotice": MessageLookupByLibrary.simpleMessage("隨機播放已關閉"),
     "shuffleOn": MessageLookupByLibrary.simpleMessage("隨機播放已開啟"),
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage("正在隨機播放此播放清單"),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("網頁"),
     "skipAd": MessageLookupByLibrary.simpleMessage("略過廣告"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("略過片頭"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("略過前情提要"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("睡眠定時"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("睡眠定時"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("縮小字幕"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage("點一下查看如何開啟聲音。"),
     "soundBlockedTitle": MessageLookupByLibrary.simpleMessage("為什麼聽不到聲音？"),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("聲音"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage("開始免費試用"),
     "storeProblem": MessageLookupByLibrary.simpleMessage("購買時發生問題。請稍後再試。"),
     "storeUnavailable": MessageLookupByLibrary.simpleMessage("目前無法購買。請稍後再試。"),
@@ -505,7 +494,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("推薦給朋友"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("服務條款"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("劇院模式"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage("免費試用提醒"),
     "trialReminderChannelDescription": MessageLookupByLibrary.simpleMessage(
       "免費試用結束前的提醒",
@@ -517,10 +506,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Zappit Pro 免費試用即將結束",
     ),
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage("試用提醒"),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("再試一次"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage("請先關閉區段循環"),
     "tutorial": MessageLookupByLibrary.simpleMessage("使用指南"),
@@ -530,9 +519,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("未命名"),
     "up": MessageLookupByLibrary.simpleMessage("上"),
     "upNext": MessageLookupByLibrary.simpleMessage("即將播放"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("升級"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage("無法得知此影片的長度"),
     "videoQuality": MessageLookupByLibrary.simpleMessage("畫質"),
     "view": MessageLookupByLibrary.simpleMessage("查看"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -540,8 +528,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost 已關閉"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost 已開啟"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost 已開啟：人聲更清楚",
     ),
@@ -553,8 +541,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "waitingForBrowser": MessageLookupByLibrary.simpleMessage("正在等待瀏覽器…"),
     "watchAgain": MessageLookupByLibrary.simpleMessage("重新觀看"),
     "watching": MessageLookupByLibrary.simpleMessage("正在觀看"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("年繳"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("你的瀏覽器"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("已連線！"),

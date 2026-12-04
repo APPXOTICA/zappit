@@ -222,18 +222,6 @@ class RemoteController {
     AppNotice.snack(CommandBus.messageFor(Ack.local('', error)));
   }
 
-  // ------------------------------------------------------------ sleep timer
-
-  /// [minutes] 0 turns it off. Free for everyone.
-  void setSleepTimer(int minutes) {
-    _tap();
-    _bus.fire(RemoteCommand.setSleepTimer(minutes));
-  }
-
-  void sleepAtEndOfVideo() {
-    _tap();
-    _bus.fire(RemoteCommand.sleepAtEndOfVideo());
-  }
 
   // -------------------------------------------------------------------- view
 

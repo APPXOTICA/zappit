@@ -47,85 +47,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Ayda yalnızca ${price}";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '${count} dakika', other: '${count} dakika')}";
+  static String m13(count) => "${count} dk";
 
-  static String m14(count) => "${count} dk";
+  static String m14(time) => "${time} sonra yeni kod";
 
-  static String m15(time) => "${time} sonra yeni kod";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Zappit uzantısını yüklemek için bilgisayarınızın tarayıcısında ${url} adresini açın.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Adım ${current}/${total}";
+  static String m17(current, total) => "Adım ${current}/${total}";
 
-  static String m19(site) => "${site} sitesini aç";
+  static String m18(site) => "${site} sitesini aç";
 
-  static String m20(browser) => "Açıldı: ${browser}";
+  static String m19(browser) => "Açıldı: ${browser}";
 
-  static String m21(browser) => "Açılıyor: ${browser}…";
+  static String m20(browser) => "Açılıyor: ${browser}…";
 
-  static String m22(price) => "${price} / ay";
+  static String m21(price) => "${price} / ay";
 
-  static String m23(price) => "${price} / yıl";
+  static String m22(price) => "${price} / yıl";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Ücretsiz Pro süreniz ${date} tarihine kadar geçerli. Süre bitmeden abone olursanız tüm Pro özelliklerini kesintisiz kullanmaya devam edebilirsiniz.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Ücretsiz Pro süreniz sona erdi. ${proName} ile tüm Pro özelliklerini kullanmaya devam edin.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Zappit Pro’nun tüm özelliklerini ${days} gün boyunca ücretsiz kullanın. Tamamen ücretsiz; süre bitince hiçbir ücret alınmaz.";
 
-  static String m27(date) => "${date} tarihine kadar ücretsiz Pro";
+  static String m26(date) => "${date} tarihine kadar ücretsiz Pro";
 
-  static String m28(proName) => "${proName} geri yüklendi";
+  static String m27(proName) => "${proName} geri yüklendi";
 
-  static String m29(site) => "${site} sitesini Favorilerden kaldır";
+  static String m28(site) => "${site} sitesini Favorilerden kaldır";
 
-  static String m30(site) => "${site} Favorilerden kaldırıldı";
+  static String m29(site) => "${site} Favorilerden kaldırıldı";
 
-  static String m31(site) => "${site} sırasını değiştir";
+  static String m30(site) => "${site} sırasını değiştir";
 
-  static String m32(percent) => "%${percent} tasarruf";
+  static String m31(percent) => "%${percent} tasarruf";
 
-  static String m33(number) => "${number}. Sezon";
+  static String m32(number) => "${number}. Sezon";
 
-  static String m34(count) => "${count} sn";
+  static String m33(count) => "${count} sn";
 
-  static String m35(site) => "${site} ayarları";
+  static String m34(site) => "${site} ayarları";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "1x’e dönüldü. Pro olmadan bu hızı ${count} saniye kullanabilirsiniz.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Ücretsiz denemeniz yarın bitiyor. ${date} tarihinde ${price} ücret alınacak. Devam etmek istemiyorsanız aboneliğinizi o tarihten önce iptal edin.";
 
-  static String m38(price) =>
+  static String m37(price) =>
       "Ücretsiz denemeyle başlar, ardından yıllık ${price} ücret alınır.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "${count} günlük ücretsiz denemeyle başlar, ardından yıllık ${price} ücret alınır.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "${count} aylık ücretsiz denemeyle başlar, ardından yıllık ${price} ücret alınır.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "${count} yıllık ücretsiz denemeyle başlar, ardından yıllık ${price} ücret alınır.";
 
-  static String m42(count) => "Sıradaki · ${count} sn sonra başlıyor";
+  static String m41(count) => "Sıradaki · ${count} sn sonra başlıyor";
 
-  static String m43(count) => "Voice Boost denemesi, ${count} saniye kaldı";
+  static String m42(count) => "Voice Boost denemesi, ${count} saniye kaldı";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost kapandı. Pro olmadan Voice Boost’u ${count} saniye kullanabilirsiniz.";
 
-  static String m45(proName) => "${proName} etkinleştirildi";
+  static String m44(proName) => "${proName} etkinleştirildi";
 
-  static String m46(number) => "Pencere ${number}";
+  static String m45(number) => "Pencere ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -236,7 +233,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bu telefon artık bilgisayarınızı kontrol etmeyecek. Yeniden bağlanmak için bilgisayarınızdaki QR kodunu tarayın.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Aşağı"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("Video bitince"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "http veya https ile başlayan bir bağlantı girin",
     ),
@@ -321,8 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Aboneliği yönet",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Bu oynatma listesi sürekli yeni videolar çalar, bu yüzden tekrarlanamaz",
     ),
@@ -380,12 +375,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Reklam sırasında kullanılamaz",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Canlıda kullanılamaz",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Canlı yayınlarda kullanılamaz",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Fotoğraf gönderilerinde kullanılamaz",
     ),
@@ -408,7 +397,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Telefonunuzu bağlayın",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Kumanda bağlandı",
     ),
@@ -417,7 +406,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("Fareye elveda."),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("Telefonlarınız"),
-    "off": MessageLookupByLibrary.simpleMessage("Kapalı"),
     "offline": MessageLookupByLibrary.simpleMessage("Çevrimdışı"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "İnternet bağlantınızı kontrol edin. Zappit kendiliğinden yeniden bağlanır.",
@@ -428,7 +416,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Tarayıcıya zappit.tv/get yazılıyor ve Zappit uzantısı ekleniyor",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Önce Zappit uzantısını tarayıcınıza ekleyin",
     ),
@@ -458,8 +446,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Yükleme bağlantısını gönder",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Tarayıcınızdaki her videoyu kontrol edin. Kurulum yalnızca iki kısa adımda tamamlanır.",
     ),
@@ -473,9 +461,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Tarayıcıda bağlantı aç",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Bu kodun süresi doldu. Bilgisayarınızdaki yeni kodu tarayın.",
     ),
@@ -534,8 +522,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Önceki kare"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Önceki sekme"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Önceki video"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Gizlilik Politikası",
     ),
@@ -557,20 +545,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Sınırsız Voice Boost",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Zappit Pro’yu beğendiniz mi? Tüm Pro özelliklerini kesintisiz kullanmaya devam etmek için abone olun.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Ücretsiz Pro süreniz sona erdi",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Ücretsiz Pro süreniz yarın bitiyor",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Pro aboneliğiniz sona erdi",
     ),
@@ -602,12 +590,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("Yenile"),
     "remindMe": MessageLookupByLibrary.simpleMessage("Hatırlat"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("Kumanda ayarları"),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Sırasını değiştirmek için bir öğeyi basılı tutup sürükleyin",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Tekrar kapalı"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("Tekrar kapalı"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("Tekrar açık"),
@@ -623,10 +611,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Sağ"),
     "save": MessageLookupByLibrary.simpleMessage("Kaydet"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Kategori ara"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Atlama aralığı"),
     "select": MessageLookupByLibrary.simpleMessage("Seç"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -646,15 +634,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Bu oynatma listesi karışık çalınıyor",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Reklamı atla"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Girişi atla"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Özeti atla"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısı"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
-      "Uyku zamanlayıcısı",
-    ),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage(
       "Daha küçük altyazı",
     ),
@@ -665,7 +649,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Neden ses gelmiyor?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Ses"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Ücretsiz denemeyi başlat",
     ),
@@ -693,7 +677,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("Bir arkadaşa öner"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("Hizmet Şartları"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Sinema modu"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Ücretsiz deneme hatırlatıcısı",
     ),
@@ -709,10 +693,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Deneme hatırlatıcısı",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Tekrar dene"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Önce A-B döngüsünü kapatın",
@@ -724,11 +708,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Başlıksız"),
     "up": MessageLookupByLibrary.simpleMessage("Yukarı"),
     "upNext": MessageLookupByLibrary.simpleMessage("Sıradaki"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Yükselt"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "Bu videonun uzunluğu bilinmiyor",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Video kalitesi"),
     "view": MessageLookupByLibrary.simpleMessage("Görüntüle"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -736,8 +717,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost kapalı"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost açık"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost açık: sesler daha net duyuluyor",
     ),
@@ -751,8 +732,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Tekrar izle"),
     "watching": MessageLookupByLibrary.simpleMessage("İzleniyor"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("Yıllık"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("tarayıcınız"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Bağlandınız!"),

@@ -5,7 +5,7 @@
 //   or build once and write the scenario to tmp/scenario.txt in the app container
 //
 // Scenarios: main, ad, live, ab, upnext, pick, home, playlist, netflix, shorts, photo, web,
-// disconnected, nobrowser, nothing, more, settings, pro, pair, tabs, sleep, episodes.
+// disconnected, nobrowser, nothing, more, settings, pro, pair, tabs, episodes.
 import 'dart:async';
 import 'dart:io';
 
@@ -34,7 +34,6 @@ import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
 import 'package:zappit/features/remote/presentation/pages/remote_page.dart';
 import 'package:zappit/features/remote/presentation/sheets/episodes_sheet.dart';
-import 'package:zappit/features/remote/presentation/sheets/sleep_timer_sheet.dart';
 import 'package:zappit/features/settings/presentation/pages/more_page.dart';
 import 'package:zappit/features/settings/presentation/pages/remote_settings_page.dart';
 import 'package:zappit/features/shell/presentation/app_shell.dart';
@@ -66,27 +65,27 @@ const _edge = BrowserInstance(instanceId: 'i2', browserName: 'Edge', os: 'Window
 
 const _ytCaps = {
   Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.replay, Capability.loop,
-  Capability.abLoop, Capability.sleepTimer, Capability.theater, Capability.voiceBoost,
+  Capability.abLoop, Capability.theater, Capability.voiceBoost,
   Capability.chat, Capability.captions, Capability.chapters, Capability.skipAd, Capability.endScreen,
   Capability.home, Capability.openInApp, Capability.quality, Capability.spatialNav, Capability.browseMenu,
   Capability.playlist, Capability.channel,
 };
 const _nfCaps = {
   Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.replay, Capability.loop,
-  Capability.abLoop, Capability.sleepTimer, Capability.fullscreen, Capability.captions, Capability.episodes,
+  Capability.abLoop, Capability.fullscreen, Capability.captions, Capability.episodes,
   Capability.nextEpisode, Capability.skipIntro, Capability.home, Capability.openInApp,
 };
 const _shortCaps = {
-  Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.abLoop, Capability.sleepTimer,
+  Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.abLoop,
   Capability.fullscreen, Capability.prevNext, Capability.openInApp, Capability.home, Capability.browseMenu,
 };
 const _tiktokCaps = {
-  Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.abLoop, Capability.sleepTimer,
+  Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.abLoop,
   Capability.fullscreen, Capability.prevNext, Capability.openInApp,
 };
 const _genericCaps = {
   Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.replay, Capability.loop,
-  Capability.abLoop, Capability.sleepTimer, Capability.fullscreen,
+  Capability.abLoop, Capability.fullscreen,
 };
 
 const _subs = SubtitleState(
@@ -132,7 +131,7 @@ PlaybackSnapshot? _playback() {
   return switch (scenario) {
     'home' || 'nothing' => null,
     'ad' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 1420, duration: 10800, paused: false, isAd: true, volume: 0.64, updatedAt: now),
-    'live' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 5, duration: null, paused: false, volume: 0.72, sleepMode: SleepMode.timer, sleepEndsAt: now + 13 * 60000, updatedAt: now),
+    'live' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 5, duration: null, paused: false, volume: 0.72, updatedAt: now),
     'ab' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 1640, duration: 10800, paused: false, volume: 0.64, loopStart: 1500, loopEnd: 1900, loopLeft: 2, updatedAt: now),
     'netflix' || 'episodes' => PlaybackSnapshot(source: 'i1:1', site: Site.netflix, currentTime: 62, duration: 3104, paused: false, volume: 0.48, updatedAt: now),
     'shorts' => PlaybackSnapshot(source: 'i1:1', site: Site.shorts, currentTime: 23, duration: 58, paused: false, volume: 0.64, updatedAt: now),
@@ -261,7 +260,7 @@ Future<void> main() async {
   ));
 }
 
-/// Opens the sleep / episodes sheet for those scenarios.
+/// Opens the episodes sheet for that scenario.
 class _RemoteWithSheet extends ConsumerStatefulWidget {
   const _RemoteWithSheet();
 
@@ -275,7 +274,6 @@ class _RemoteWithSheetState extends ConsumerState<_RemoteWithSheet> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (scenario == 'sleep') unawaited(showSleepTimerSheet(context, ref));
       if (scenario == 'episodes') unawaited(showEpisodesSheet(context, ref));
     });
   }

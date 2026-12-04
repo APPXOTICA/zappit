@@ -423,19 +423,6 @@ final class PlaylistItems {
   }
 }
 
-enum SleepMode {
-  off,
-  timer,
-  endOfVideo('end_of_video');
-
-  const SleepMode([this._wire]);
-
-  final String? _wire;
-
-  static SleepMode fromWire(String? value) =>
-      SleepMode.values.firstWhere((m) => (m._wire ?? m.name) == value, orElse: () => off);
-}
-
 /// What `playback/{uid}` describes.
 enum MediaKind {
   video,
@@ -467,8 +454,6 @@ final class PlaybackSnapshot {
     this.loopStart,
     this.loopEnd,
     this.loopLeft,
-    this.sleepMode = SleepMode.off,
-    this.sleepEndsAt,
     this.speedTrialEndsAt,
     this.updatedAt = 0,
   });
@@ -499,8 +484,6 @@ final class PlaybackSnapshot {
   final double? loopStart;
   final double? loopEnd;
   final int? loopLeft;
-  final SleepMode sleepMode;
-  final int? sleepEndsAt;
   final int? speedTrialEndsAt;
   final int updatedAt;
 
@@ -532,8 +515,6 @@ final class PlaybackSnapshot {
       loopStart: asDouble(json['loopStart']),
       loopEnd: asDouble(json['loopEnd']),
       loopLeft: asInt(json['loopLeft']),
-      sleepMode: SleepMode.fromWire(asString(json['sleepMode'])),
-      sleepEndsAt: asInt(json['sleepEndsAt']),
       speedTrialEndsAt: asInt(json['speedTrialEndsAt']),
       updatedAt: asInt(json['updatedAt']) ?? 0,
     );

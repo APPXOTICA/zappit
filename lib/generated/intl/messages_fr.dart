@@ -47,85 +47,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Seulement ${price}/mois";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '${count} minute', other: '${count} minutes')}";
+  static String m13(count) => "${count} min";
 
-  static String m14(count) => "${count} min";
+  static String m14(time) => "Nouveau code dans ${time}";
 
-  static String m15(time) => "Nouveau code dans ${time}";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Ouvrez ${url} dans le navigateur de votre ordinateur pour installer l’extension Zappit.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Étape ${current} sur ${total}";
+  static String m17(current, total) => "Étape ${current} sur ${total}";
 
-  static String m19(site) => "Ouvrir ${site}";
+  static String m18(site) => "Ouvrir ${site}";
 
-  static String m20(browser) => "Ouvert dans ${browser}";
+  static String m19(browser) => "Ouvert dans ${browser}";
 
-  static String m21(browser) => "Ouverture dans ${browser}…";
+  static String m20(browser) => "Ouverture dans ${browser}…";
 
-  static String m22(price) => "${price} / mois";
+  static String m21(price) => "${price} / mois";
 
-  static String m23(price) => "${price} / an";
+  static String m22(price) => "${price} / an";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Votre essai Pro gratuit est actif jusqu’au ${date}. Abonnez-vous avant la fin pour garder toutes les fonctions Pro sans interruption.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Votre essai Pro gratuit est terminé. Continuez à profiter de toutes les fonctions Pro avec ${proName}.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Profitez gratuitement de toutes les fonctions de Zappit Pro pendant ${days} jours. Sans carte bancaire, sans prélèvement automatique.";
 
-  static String m27(date) => "Essai Pro gratuit jusqu’au ${date}";
+  static String m26(date) => "Essai Pro gratuit jusqu’au ${date}";
 
-  static String m28(proName) => "${proName} restauré";
+  static String m27(proName) => "${proName} restauré";
 
-  static String m29(site) => "Retirer ${site} des favoris";
+  static String m28(site) => "Retirer ${site} des favoris";
 
-  static String m30(site) => "${site} retiré des favoris";
+  static String m29(site) => "${site} retiré des favoris";
 
-  static String m31(site) => "Déplacer ${site}";
+  static String m30(site) => "Déplacer ${site}";
 
-  static String m32(percent) => "−${percent} %";
+  static String m31(percent) => "−${percent} %";
 
-  static String m33(number) => "Saison ${number}";
+  static String m32(number) => "Saison ${number}";
 
-  static String m34(count) => "${count} s";
+  static String m33(count) => "${count} s";
 
-  static String m35(site) => "Réglages ${site}";
+  static String m34(site) => "Réglages ${site}";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "Retour à 1x. Sans Pro, cette vitesse est disponible pendant ${count} secondes.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Votre essai gratuit se termine demain. ${price} sera débité le ${date}. Si vous ne souhaitez pas continuer, résiliez votre abonnement avant cette date.";
 
-  static String m38(price) =>
+  static String m37(price) =>
       "Commence par un essai gratuit, puis ${price}/an.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "Commence par un essai gratuit de ${count} jours, puis ${price}/an.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "Commence par un essai gratuit de ${count} mois, puis ${price}/an.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "Commence par un essai gratuit de ${count} an(s), puis ${price}/an.";
 
-  static String m42(count) => "À suivre · lecture dans ${count} s";
+  static String m41(count) => "À suivre · lecture dans ${count} s";
 
-  static String m43(count) => "Essai de Voice Boost, encore ${count} secondes";
+  static String m42(count) => "Essai de Voice Boost, encore ${count} secondes";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost est désactivé. Sans Pro, Voice Boost est disponible pendant ${count} secondes.";
 
-  static String m45(proName) => "Bienvenue dans ${proName}";
+  static String m44(proName) => "Bienvenue dans ${proName}";
 
-  static String m46(number) => "Fenêtre ${number}";
+  static String m45(number) => "Fenêtre ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -246,7 +243,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ce téléphone ne contrôlera plus votre ordinateur. Pour le reconnecter, scannez le code QR sur votre ordinateur.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Bas"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("Fin de la vidéo"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "Saisissez un lien commençant par http ou https",
     ),
@@ -339,8 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Gérer l’abonnement",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Cette playlist enchaîne sans fin de nouvelles vidéos, elle ne peut donc pas être répétée",
     ),
@@ -400,12 +395,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Indisponible pendant une publicité",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Indisponible en direct",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Indisponible pour les diffusions en direct",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Indisponible pour les publications photo",
     ),
@@ -432,7 +421,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Connectez votre téléphone",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Télécommande connectée",
     ),
@@ -441,7 +430,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("Adieu la souris."),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("Vos téléphones"),
-    "off": MessageLookupByLibrary.simpleMessage("Désactivé"),
     "offline": MessageLookupByLibrary.simpleMessage("Hors ligne"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "Vérifiez votre connexion internet. Zappit se reconnecte tout seul.",
@@ -452,7 +440,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Saisie de zappit.tv/get dans le navigateur et ajout de l’extension Zappit",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Commencez par ajouter l’extension Zappit à votre navigateur",
     ),
@@ -482,8 +470,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Envoyer le lien d’installation",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Contrôlez n’importe quelle vidéo dans votre navigateur. La configuration se fait en deux étapes rapides.",
     ),
@@ -497,9 +485,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Ouvrir un lien dans le navigateur",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Ce code a expiré. Scannez le nouveau code sur votre ordinateur.",
     ),
@@ -564,8 +552,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Image précédente"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Onglet précédent"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Vidéo précédente"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Politique de confidentialité",
     ),
@@ -587,20 +575,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost illimité",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Merci d’avoir essayé Zappit Pro ! Abonnez-vous pour continuer à profiter de toutes les fonctions Pro sans interruption.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Votre essai Pro gratuit est terminé",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Votre essai Pro gratuit se termine demain",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Votre abonnement Pro est terminé",
     ),
@@ -630,12 +618,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "Réglages de la télécommande",
     ),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Maintenez un élément, puis faites-le glisser pour le déplacer",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Répétition désactivée"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage(
       "Répétition désactivée",
@@ -653,12 +641,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Droite"),
     "save": MessageLookupByLibrary.simpleMessage("Enregistrer"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage(
       "Rechercher une catégorie",
     ),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Intervalle de saut"),
     "select": MessageLookupByLibrary.simpleMessage("Sélectionner"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -682,15 +670,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Lecture aléatoire de cette playlist",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Passer la pub"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Passer l’intro"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Passer le récap"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Minuteur de veille"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage(
-      "Minuteur de veille",
-    ),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage(
       "Sous-titres plus petits",
     ),
@@ -701,7 +685,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pourquoi je n’entends rien ?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Son"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Commencer l’essai gratuit",
     ),
@@ -729,7 +713,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Conditions d’utilisation",
     ),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Mode cinéma"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Rappel d’essai gratuit",
     ),
@@ -745,10 +729,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Rappel de fin d’essai",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Réessayer"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Désactivez d’abord la boucle A-B",
@@ -760,11 +744,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Sans titre"),
     "up": MessageLookupByLibrary.simpleMessage("Haut"),
     "upNext": MessageLookupByLibrary.simpleMessage("À suivre"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Passer à Pro"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "La durée de cette vidéo est inconnue",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Qualité vidéo"),
     "view": MessageLookupByLibrary.simpleMessage("Voir"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -774,8 +755,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Voice Boost désactivé",
     ),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost activé"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost activé : les voix sont plus nettes",
     ),
@@ -789,8 +770,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Revoir"),
     "watching": MessageLookupByLibrary.simpleMessage("En cours"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("Annuel"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("votre navigateur"),
     "youreConnected": MessageLookupByLibrary.simpleMessage(

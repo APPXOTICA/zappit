@@ -47,85 +47,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Лише ${price}/міс.";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '${count} хвилина', few: '${count} хвилини', many: '${count} хвилин', other: '${count} хвилини')}";
+  static String m13(count) => "${count} хв";
 
-  static String m14(count) => "${count} хв";
+  static String m14(time) => "Новий код через ${time}";
 
-  static String m15(time) => "Новий код через ${time}";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Відкрийте ${url} у браузері на комп’ютері, щоб установити розширення Zappit.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Крок ${current} з ${total}";
+  static String m17(current, total) => "Крок ${current} з ${total}";
 
-  static String m19(site) => "Відкрити ${site}";
+  static String m18(site) => "Відкрити ${site}";
 
-  static String m20(browser) => "Відкрито в ${browser}";
+  static String m19(browser) => "Відкрито в ${browser}";
 
-  static String m21(browser) => "Відкриваємо в ${browser}…";
+  static String m20(browser) => "Відкриваємо в ${browser}…";
 
-  static String m22(price) => "${price} / міс.";
+  static String m21(price) => "${price} / міс.";
 
-  static String m23(price) => "${price} / рік";
+  static String m22(price) => "${price} / рік";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Безкоштовний пробний доступ до Pro діє до ${date}. Оформіть підписку до його завершення, щоб без перерви користуватися всіма функціями Pro.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Пробний доступ до Pro закінчився. Оформіть підписку ${proName}, щоб і далі користуватися всіма функціями Pro.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Користуйтеся всіма функціями Zappit Pro безкоштовно ${days} дн. Жодних платежів і автоматичних списань.";
 
-  static String m27(date) => "Пробний доступ до Pro діє до ${date}";
+  static String m26(date) => "Пробний доступ до Pro діє до ${date}";
 
-  static String m28(proName) => "${proName} відновлено";
+  static String m27(proName) => "${proName} відновлено";
 
-  static String m29(site) => "Видалити ${site} з обраного";
+  static String m28(site) => "Видалити ${site} з обраного";
 
-  static String m30(site) => "${site} видалено з обраного";
+  static String m29(site) => "${site} видалено з обраного";
 
-  static String m31(site) => "Перемістити ${site}";
+  static String m30(site) => "Перемістити ${site}";
 
-  static String m32(percent) => "Вигода ${percent}%";
+  static String m31(percent) => "Вигода ${percent}%";
 
-  static String m33(number) => "Сезон ${number}";
+  static String m32(number) => "Сезон ${number}";
 
-  static String m34(count) => "${count} с";
+  static String m33(count) => "${count} с";
 
-  static String m35(site) => "Налаштування ${site}";
+  static String m34(site) => "Налаштування ${site}";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "Знову 1x. Без Pro ця швидкість доступна ${count} с.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Безкоштовний період закінчується завтра. ${date} буде списано ${price}. Якщо не хочете продовжувати, скасуйте підписку до цього дня.";
 
-  static String m38(price) =>
+  static String m37(price) =>
       "Спочатку безкоштовний період, потім ${price}/рік.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "Спочатку безкоштовно ${count} дн., потім ${price}/рік.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "Спочатку безкоштовно ${count} міс., потім ${price}/рік.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "Спочатку безкоштовно ${count} р., потім ${price}/рік.";
 
-  static String m42(count) => "Далі · через ${count} с";
+  static String m41(count) => "Далі · через ${count} с";
 
-  static String m43(count) => "Пробний Voice Boost, лишилося ${count} с";
+  static String m42(count) => "Пробний Voice Boost, лишилося ${count} с";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost вимкнено. Без Pro Voice Boost доступний ${count} с.";
 
-  static String m45(proName) => "${proName} активовано!";
+  static String m44(proName) => "${proName} активовано!";
 
-  static String m46(number) => "Вікно ${number}";
+  static String m45(number) => "Вікно ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -238,7 +235,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Цей телефон більше не керуватиме комп’ютером. Щоб підключити його знову, відскануйте QR-код на комп’ютері.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Униз"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("Кінець відео"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "Введіть посилання, що починається з http або https",
     ),
@@ -327,8 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Керувати підпискою",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Цей плейлист безкінечно додає нові відео, тому його не можна повторювати",
     ),
@@ -390,12 +385,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Недоступно під час реклами",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Недоступно в ефірі",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Недоступно для прямих трансляцій",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Недоступно для фотодописів",
     ),
@@ -420,7 +409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Підключіть телефон",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Пульт підключено",
     ),
@@ -429,7 +418,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("Забудьте про мишу."),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("Ваші телефони"),
-    "off": MessageLookupByLibrary.simpleMessage("Вимк."),
     "offline": MessageLookupByLibrary.simpleMessage("Не в мережі"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "Перевірте підключення до інтернету. Zappit перепідключиться сам.",
@@ -440,7 +428,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "У браузері вводиться zappit.tv/get і додається розширення Zappit",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Спочатку додайте розширення Zappit у браузер",
     ),
@@ -470,8 +458,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Надіслати посилання для встановлення",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Керуйте будь-яким відео в браузері. Налаштування займе лише два короткі кроки.",
     ),
@@ -485,9 +473,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Відкрити посилання в браузері",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Термін дії коду минув. Відскануйте новий код на комп’ютері.",
     ),
@@ -548,8 +536,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Попередній кадр"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Попередня вкладка"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Попереднє відео"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Політика конфіденційності",
     ),
@@ -571,20 +559,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Необмежений Voice Boost",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Дякуємо, що спробували Zappit Pro! Оформіть підписку, щоб і далі без перерви користуватися всіма функціями Pro.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Пробний доступ до Pro закінчився",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Пробний доступ до Pro закінчиться завтра",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Підписка Pro закінчилася",
     ),
@@ -618,12 +606,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "Налаштування пульта",
     ),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Натисніть і утримуйте елемент, потім перетягніть, щоб змінити порядок",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Повтор вимкнено"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("Повтор вимкнено"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("Повтор увімкнено"),
@@ -639,10 +627,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Праворуч"),
     "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Пошук категорій"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Крок перемотування"),
     "select": MessageLookupByLibrary.simpleMessage("Вибрати"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -666,13 +654,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Плейлист відтворюється у випадковому порядку",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Веб"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Пропустити рекламу"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Пропустити заставку"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Пропустити переказ"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Таймер сну"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Таймер сну"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Менші субтитри"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "Натисніть, щоб дізнатися, як увімкнути звук.",
@@ -681,7 +667,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Чому немає звуку?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Звук"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Почати безкоштовний період",
     ),
@@ -711,7 +697,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Умови використання",
     ),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Режим кінотеатру"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Нагадування про безкоштовний період",
     ),
@@ -727,10 +713,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Нагадування про безкоштовний період",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Повторити"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Спочатку вимкніть A-B Loop",
@@ -742,11 +728,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Без назви"),
     "up": MessageLookupByLibrary.simpleMessage("Угору"),
     "upNext": MessageLookupByLibrary.simpleMessage("Далі"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Перейти на Pro"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "Тривалість цього відео невідома",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Якість відео"),
     "view": MessageLookupByLibrary.simpleMessage("Переглянути"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -758,8 +741,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost увімкнено",
     ),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost увімкнено: голоси чути краще",
     ),
@@ -773,8 +756,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Переглянути ще раз"),
     "watching": MessageLookupByLibrary.simpleMessage("Ви дивитеся"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("На рік"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("браузері"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Підключено!"),

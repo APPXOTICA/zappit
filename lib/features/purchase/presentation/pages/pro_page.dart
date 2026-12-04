@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
+import 'package:zappit/core/storage/preferences.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
 import 'package:zappit/core/constants/config.dart';
 import 'package:zappit/core/constants/strings.dart';
@@ -27,7 +28,6 @@ class ProPage extends ConsumerStatefulWidget {
   const ProPage({super.key});
 
   /// "Dedicated controllers" will open a page that shows them (later).
-  /// Sleep Timer is free.
   static List<String> features(S s) => [
         s.proFeatureDedicatedControllers,
         s.proFeatureAllSpeeds,
@@ -281,9 +281,11 @@ class _ProPageState extends ConsumerState<ProPage> {
                               Expanded(
                                 child: Text('Debug: act as Pro', style: AppText.body.copyWith(color: t.inkMuted)),
                               ),
+                              // The forced flag itself, not isPro: a real subscription
+                              // is Pro anyway, and the switch must still turn off.
                               Switch(
-                                value: isPro,
-                                onChanged: (on) => ref.read(proControllerProvider.notifier).setDebugPro(on),
+                                value: ref.read(preferencesProvider).debugPro,
+                                onChanged: (on) => setState(() => ref.read(proControllerProvider.notifier).setDebugPro(on)),
                               ),
                             ],
                           ),

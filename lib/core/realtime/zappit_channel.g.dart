@@ -179,7 +179,7 @@ String _$channelEventsHash() => r'74764be8df5dc10d91419fb48648b21716a2a7be';
 /// Browsers online on the channel, and the app's own presence.
 ///
 /// The app enters presence while in the foreground and leaves when it goes
-/// to the background, so the extension stops writing RTDB while nobody
+/// to the background, so the extension stops sending playback while nobody
 /// watches. It re-enters whenever the channel re-attaches.
 ///
 /// After a long time away the list is dropped on resume: the extension may
@@ -194,7 +194,7 @@ final browserPresenceProvider = BrowserPresenceProvider._();
 /// Browsers online on the channel, and the app's own presence.
 ///
 /// The app enters presence while in the foreground and leaves when it goes
-/// to the background, so the extension stops writing RTDB while nobody
+/// to the background, so the extension stops sending playback while nobody
 /// watches. It re-enters whenever the channel re-attaches.
 ///
 /// After a long time away the list is dropped on resume: the extension may
@@ -207,7 +207,7 @@ final class BrowserPresenceProvider
   /// Browsers online on the channel, and the app's own presence.
   ///
   /// The app enters presence while in the foreground and leaves when it goes
-  /// to the background, so the extension stops writing RTDB while nobody
+  /// to the background, so the extension stops sending playback while nobody
   /// watches. It re-enters whenever the channel re-attaches.
   ///
   /// After a long time away the list is dropped on resume: the extension may
@@ -247,7 +247,7 @@ String _$browserPresenceHash() => r'984cf8412522adf776c31f59fdbf24673f97529b';
 /// Browsers online on the channel, and the app's own presence.
 ///
 /// The app enters presence while in the foreground and leaves when it goes
-/// to the background, so the extension stops writing RTDB while nobody
+/// to the background, so the extension stops sending playback while nobody
 /// watches. It re-enters whenever the channel re-attaches.
 ///
 /// After a long time away the list is dropped on resume: the extension may

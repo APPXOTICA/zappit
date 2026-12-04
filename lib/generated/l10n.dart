@@ -1155,78 +1155,6 @@ class S {
     );
   }
 
-  /// `Sleep Timer`
-  String get sleepTimer {
-    return Intl.message(
-      'Sleep Timer',
-      name: 'sleepTimer',
-      desc: 'Sleep timer sheet title.',
-      args: [],
-    );
-  }
-
-  /// `Off`
-  String get off {
-    return Intl.message(
-      'Off',
-      name: 'off',
-      desc: 'Sleep timer option: turned off.',
-      args: [],
-    );
-  }
-
-  /// `{count, plural, one{1 minute} other{{count} minutes}}`
-  String minutesCount(int count) {
-    return Intl.plural(
-      count,
-      one: '1 minute',
-      other: '$count minutes',
-      name: 'minutesCount',
-      desc: 'Sleep timer option.',
-      args: [count],
-    );
-  }
-
-  /// `End of video`
-  String get endOfVideo {
-    return Intl.message(
-      'End of video',
-      name: 'endOfVideo',
-      desc: 'Sleep timer option: stop when the video ends.',
-      args: [],
-    );
-  }
-
-  /// `Not available for live`
-  String get notAvailableForLive {
-    return Intl.message(
-      'Not available for live',
-      name: 'notAvailableForLive',
-      desc: 'Sleep timer: "End of video" is not available for live streams (short).',
-      args: [],
-    );
-  }
-
-  /// `Not available for live streams`
-  String get notAvailableForLiveStreams {
-    return Intl.message(
-      'Not available for live streams',
-      name: 'notAvailableForLiveStreams',
-      desc: 'Notice: "End of video" is not available for live streams.',
-      args: [],
-    );
-  }
-
-  /// `This video's length is unknown`
-  String get videoLengthUnknown {
-    return Intl.message(
-      'This video\'s length is unknown',
-      name: 'videoLengthUnknown',
-      desc: 'Notice: "End of video" needs the video length.',
-      args: [],
-    );
-  }
-
   /// `Captions`
   String get captions {
     return Intl.message(
@@ -1473,16 +1401,6 @@ class S {
       'Full screen',
       name: 'fullScreen',
       desc: 'Accessibility label.',
-      args: [],
-    );
-  }
-
-  /// `Sleep timer`
-  String get sleepTimerLabel {
-    return Intl.message(
-      'Sleep timer',
-      name: 'sleepTimerLabel',
-      desc: 'Accessibility label of the sleep timer button.',
       args: [],
     );
   }

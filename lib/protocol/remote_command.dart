@@ -31,7 +31,7 @@ final class RemoteCommand {
   RemoteCommand.volumeDown([int step = 5]) : this._('volume_down', {'step': step});
   RemoteCommand.setMute(bool muted) : this._('set_mute', {'muted': muted});
 
-  // Speed, loop, A-B, sleep
+  // Speed, loop, A-B
   RemoteCommand.setSpeed(double rate, {int? trialSeconds})
       : this._('set_speed', {'rate': rate, 'trialSeconds': ?trialSeconds});
 
@@ -46,9 +46,6 @@ final class RemoteCommand {
       : this._('set_ab', {'point': point, 'on': on, 'count': count});
   const RemoteCommand.clearAb() : this._('clear_ab');
 
-  /// [minutes] 0 turns the timer off.
-  RemoteCommand.setSleepTimer(int minutes) : this._('set_sleep_timer', {'minutes': minutes});
-  RemoteCommand.sleepAtEndOfVideo() : this._('set_sleep_timer', {'minutes': 'end_of_video'});
 
   // View
   const RemoteCommand.setFullscreen() : this._('set_fullscreen');
@@ -117,7 +114,7 @@ final class RemoteCommand {
   static const functionNames = <String>{
     'play', 'pause', 'replay', 'seek_forward', 'seek_backward', 'seek_to', 'frame_step',
     'set_volume', 'volume_up', 'volume_down', 'set_mute',
-    'set_speed', 'hold_speed', 'set_loop', 'set_ab', 'clear_ab', 'set_sleep_timer',
+    'set_speed', 'hold_speed', 'set_loop', 'set_ab', 'clear_ab',
     'set_fullscreen', 'toggle_theater', 'toggle_chat', 'toggle_voice_boost',
     'toggle_cc', 'set_subtitle_track', 'set_subtitle_size',
     'skip_ad', 'skip_intro', 'next_episode', 'next_video', 'prev_video',

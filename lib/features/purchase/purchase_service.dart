@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -28,8 +27,16 @@ enum PurchaseOutcome { purchased, cancelled, pending, failed }
 @Riverpod(keepAlive: true)
 PurchaseService purchaseService(Ref ref) => PurchaseService();
 
-/// RevenueCat calls. The Firebase UID is the RevenueCat App User ID, so a
-/// subscription follows the account across phones and platforms.
+/// RevenueCat calls.
+///
+/// No `logIn`: every install has a RevenueCat anonymous App User ID, so the
+/// subscription belongs to the store account (Apple ID / Google account), not
+/// to the Zappit account. Installs on the same store account are aliased into
+/// one RevenueCat customer when one syncs the receipt (anonymous owners are
+/// aliased, not transferred: dashboard "Handling multiple app user IDs"), so
+/// each phone is Pro exactly when its own store account subscribes. Joining
+/// another account (QR) or a Reset doesn't change it. The Firebase uid and the
+/// phone id are only customer attributes, to find a customer in the dashboard.
 class PurchaseService {
   /// Called once from the app initializer, before any other RevenueCat call.
   /// Never throws: the app must start without the store.
@@ -37,41 +44,38 @@ class PurchaseService {
     try {
       if (await Purchases.isConfigured) return;
       await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.warn);
-      final configuration = PurchasesConfiguration(defaultTargetPlatform == TargetPlatform.iOS ? revenueCatAppleApiKey : revenueCatGoogleApiKey)
-        ..appUserID = FirebaseAuth.instance.currentUser?.uid;
-      await Purchases.configure(configuration);
+      await Purchases.configure(PurchasesConfiguration(defaultTargetPlatform == TargetPlatform.iOS ? revenueCatAppleApiKey : revenueCatGoogleApiKey));
+      // Before: the Firebase uid was the App User ID, and the SDK keeps the
+      // last one. Leave it once; the sync below brings the subscription over.
+      if (!await Purchases.isAnonymous) await Purchases.logOut();
+      // Not awaited: the loading screen must not wait for the store or the network.
+      unawaited(_syncIfNotPro());
     } catch (e) {
       debugPrint('RevenueCat configure failed: $e');
     }
   }
 
-  /// Links purchases to the signed-in Firebase user (or unlinks on sign-out)
-  /// so the next account does not inherit this one's entitlement.
-  /// Never throws: a failure must not block sign-in or sign-out.
-  Future<void> syncUser(String? uid) async {
+  /// A subscription bought on another install of this store account (another
+  /// phone, or before a reinstall) shows up here only once this install sends
+  /// the receipt. Only when not Pro yet, as RevenueCat suggests.
+  Future<void> _syncIfNotPro() async {
     try {
-      if (!await Purchases.isConfigured) return;
-      if (uid != null) {
-        if (await Purchases.appUserID != uid) await Purchases.logIn(uid);
-      } else if (!await Purchases.isAnonymous) {
-        await Purchases.logOut();
-      }
-    } on PlatformException catch (e) {
-      debugPrint('RevenueCat user sync failed: ${PurchasesErrorHelper.getErrorCode(e)}');
-    }
-  }
-
-  /// Resends this store account's receipt to RevenueCat for the current App
-  /// User ID, without the store sign-in prompt `restorePurchases` may show
-  /// (iOS). After joining the computer's account (pairing), a subscription
-  /// restored into the old account moves back (dashboard: transfer to new App
-  /// User ID). Never throws.
-  Future<void> syncPurchases() async {
-    try {
-      if (!await Purchases.isConfigured) return;
+      final info = await Purchases.getCustomerInfo();
+      if (hasPro(info)) return;
       await Purchases.syncPurchases();
     } on PlatformException catch (e) {
       debugPrint('RevenueCat sync failed: ${PurchasesErrorHelper.getErrorCode(e)}');
+    }
+  }
+
+  /// Dashboard search only: which Zappit account and phone this customer is.
+  /// Never throws.
+  Future<void> tagUser({String? uid, String? phoneId}) async {
+    try {
+      if (!await Purchases.isConfigured) return;
+      await Purchases.setAttributes({'firebase_uid': ?uid, 'phone_id': ?phoneId});
+    } on PlatformException catch (e) {
+      debugPrint('RevenueCat attributes failed: ${PurchasesErrorHelper.getErrorCode(e)}');
     }
   }
 

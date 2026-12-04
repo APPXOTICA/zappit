@@ -8,27 +8,33 @@ part of 'pro_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Whether the user has Zappit Pro: the RevenueCat `zappit_pro` entitlement.
+/// Whether this phone has Zappit Pro: the RevenueCat `zappit_pro` entitlement
+/// of this install's anonymous customer, i.e. this phone's store account
+/// (see [PurchaseService]).
 ///
-/// RevenueCat pushes every change (purchase, restore, renewal, expiry,
-/// logIn/logOut on account switch) through the customer info listener, so
-/// callers just watch this. Debug builds can force Pro from the Pro screen.
+/// RevenueCat pushes every change (purchase, restore, renewal, expiry) through
+/// the customer info listener, so callers just watch this. Debug builds can
+/// force Pro from the Pro screen.
 
 @ProviderFor(ProController)
 final proControllerProvider = ProControllerProvider._();
 
-/// Whether the user has Zappit Pro: the RevenueCat `zappit_pro` entitlement.
+/// Whether this phone has Zappit Pro: the RevenueCat `zappit_pro` entitlement
+/// of this install's anonymous customer, i.e. this phone's store account
+/// (see [PurchaseService]).
 ///
-/// RevenueCat pushes every change (purchase, restore, renewal, expiry,
-/// logIn/logOut on account switch) through the customer info listener, so
-/// callers just watch this. Debug builds can force Pro from the Pro screen.
+/// RevenueCat pushes every change (purchase, restore, renewal, expiry) through
+/// the customer info listener, so callers just watch this. Debug builds can
+/// force Pro from the Pro screen.
 final class ProControllerProvider
     extends $NotifierProvider<ProController, bool> {
-  /// Whether the user has Zappit Pro: the RevenueCat `zappit_pro` entitlement.
+  /// Whether this phone has Zappit Pro: the RevenueCat `zappit_pro` entitlement
+  /// of this install's anonymous customer, i.e. this phone's store account
+  /// (see [PurchaseService]).
   ///
-  /// RevenueCat pushes every change (purchase, restore, renewal, expiry,
-  /// logIn/logOut on account switch) through the customer info listener, so
-  /// callers just watch this. Debug builds can force Pro from the Pro screen.
+  /// RevenueCat pushes every change (purchase, restore, renewal, expiry) through
+  /// the customer info listener, so callers just watch this. Debug builds can
+  /// force Pro from the Pro screen.
   ProControllerProvider._()
     : super(
         from: null,
@@ -58,11 +64,13 @@ final class ProControllerProvider
 
 String _$proControllerHash() => r'88286d60da8bc17949058160c3a843dc6504a5aa';
 
-/// Whether the user has Zappit Pro: the RevenueCat `zappit_pro` entitlement.
+/// Whether this phone has Zappit Pro: the RevenueCat `zappit_pro` entitlement
+/// of this install's anonymous customer, i.e. this phone's store account
+/// (see [PurchaseService]).
 ///
-/// RevenueCat pushes every change (purchase, restore, renewal, expiry,
-/// logIn/logOut on account switch) through the customer info listener, so
-/// callers just watch this. Debug builds can force Pro from the Pro screen.
+/// RevenueCat pushes every change (purchase, restore, renewal, expiry) through
+/// the customer info listener, so callers just watch this. Debug builds can
+/// force Pro from the Pro screen.
 
 abstract class _$ProController extends $Notifier<bool> {
   bool build();

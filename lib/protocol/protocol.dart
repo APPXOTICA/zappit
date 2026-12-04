@@ -88,7 +88,6 @@ enum Capability {
   replay,
   loop,
   abLoop('ab_loop'),
-  sleepTimer('sleep_timer'),
   fullscreen,
   theater,
   voiceBoost('voice_boost'),

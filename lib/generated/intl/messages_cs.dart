@@ -47,85 +47,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Jen ${price}/měs.";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '1 minuta', few: '${count} minuty', many: '${count} minuty', other: '${count} minut')}";
+  static String m13(count) => "${count} min";
 
-  static String m14(count) => "${count} min";
+  static String m14(time) => "Nový kód za ${time}";
 
-  static String m15(time) => "Nový kód za ${time}";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Otevřete ${url} v prohlížeči v počítači a nainstalujte rozšíření Zappit.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Krok ${current} z ${total}";
+  static String m17(current, total) => "Krok ${current} z ${total}";
 
-  static String m19(site) => "Otevřít ${site}";
+  static String m18(site) => "Otevřít ${site}";
 
-  static String m20(browser) => "Otevřeno v ${browser}";
+  static String m19(browser) => "Otevřeno v ${browser}";
 
-  static String m21(browser) => "Otevírá se v ${browser}…";
+  static String m20(browser) => "Otevírá se v ${browser}…";
 
-  static String m22(price) => "${price} / měs.";
+  static String m21(price) => "${price} / měs.";
 
-  static String m23(price) => "${price} / rok";
+  static String m22(price) => "${price} / rok";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Období Pro zdarma trvá do ${date}. Když si Pro předplatíte ještě před jeho koncem, všechny funkce Pro vám zůstanou bez přerušení.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Období Pro zdarma skončilo. Předplaťte si ${proName} a všechny funkce Pro vám zůstanou.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Všechny funkce Zappit Pro teď máte ${days} dní zdarma. Po skončení se nic automaticky neplatí.";
 
-  static String m27(date) => "Pro zdarma do ${date}";
+  static String m26(date) => "Pro zdarma do ${date}";
 
-  static String m28(proName) => "${proName} obnoveno";
+  static String m27(proName) => "${proName} obnoveno";
 
-  static String m29(site) => "Odebrat ${site} z Oblíbených";
+  static String m28(site) => "Odebrat ${site} z Oblíbených";
 
-  static String m30(site) => "${site} odebráno z Oblíbených";
+  static String m29(site) => "${site} odebráno z Oblíbených";
 
-  static String m31(site) => "Přesunout ${site}";
+  static String m30(site) => "Přesunout ${site}";
 
-  static String m32(percent) => "Ušetříte ${percent} %";
+  static String m31(percent) => "Ušetříte ${percent} %";
 
-  static String m33(number) => "Série ${number}";
+  static String m32(number) => "Série ${number}";
 
-  static String m34(count) => "${count} s";
+  static String m33(count) => "${count} s";
 
-  static String m35(site) => "Nastavení ${site}";
+  static String m34(site) => "Nastavení ${site}";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "Zpět na 1x. Bez Pro můžete tuto rychlost používat ${count} s.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Vaše zkušební verze zdarma zítra končí. Dne ${date} vám bude účtováno ${price}. Pokud nechcete pokračovat, zrušte předplatné do té doby.";
 
-  static String m38(price) =>
+  static String m37(price) =>
       "Nejdřív zkušební verze zdarma, pak ${price}/rok.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "Nejdřív ${count} dní zdarma, pak ${price}/rok.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "Nejdřív ${count} měs. zdarma, pak ${price}/rok.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "Nejdřív ${count} r. zdarma, pak ${price}/rok.";
 
-  static String m42(count) => "Další · za ${count} s";
+  static String m41(count) => "Další · za ${count} s";
 
-  static String m43(count) => "Zkouška Voice Boost, zbývá ${count} s";
+  static String m42(count) => "Zkouška Voice Boost, zbývá ${count} s";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost je vypnutý. Bez Pro můžete Voice Boost používat ${count} s.";
 
-  static String m45(proName) => "${proName} je aktivní!";
+  static String m44(proName) => "${proName} je aktivní!";
 
-  static String m46(number) => "Okno ${number}";
+  static String m45(number) => "Okno ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -238,7 +235,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tento telefon přestane ovládat váš počítač. Chcete-li ho znovu připojit, naskenujte QR kód v počítači.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Dolů"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("Konec videa"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "Zadejte odkaz začínající http nebo https",
     ),
@@ -325,8 +321,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Spravovat předplatné",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Tento playlist donekonečna přidává nová videa, takže ho nejde opakovat",
     ),
@@ -384,12 +379,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Během reklamy nedostupné",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Není pro živé vysílání",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Nedostupné pro živé vysílání",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Nedostupné u příspěvků s fotkami",
     ),
@@ -414,7 +403,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Připojte telefon",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Ovladač připojen",
     ),
@@ -423,7 +412,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("Sbohem, myši."),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("Vaše telefony"),
-    "off": MessageLookupByLibrary.simpleMessage("Vypnuto"),
     "offline": MessageLookupByLibrary.simpleMessage("Offline"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "Zkontrolujte připojení k internetu. Zappit se znovu připojí sám.",
@@ -434,7 +422,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Zadání zappit.tv/get do prohlížeče a přidání rozšíření Zappit",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Nejdřív přidejte do prohlížeče rozšíření Zappit",
     ),
@@ -464,8 +452,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Poslat odkaz na instalaci",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Ovládejte jakékoli video v prohlížeči. Nastavení zabere jen dva rychlé kroky.",
     ),
@@ -479,9 +467,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Otevřít odkaz v prohlížeči",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Platnost kódu vypršela. Naskenujte nový kód v počítači.",
     ),
@@ -544,8 +532,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Předchozí snímek"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Předchozí karta"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Předchozí video"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Zásady ochrany soukromí",
     ),
@@ -567,20 +555,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Neomezený Voice Boost",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Děkujeme, že jste vyzkoušeli Zappit Pro! Předplaťte si ho a všechny funkce Pro vám zůstanou bez přerušení.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Období Pro zdarma skončilo",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Období Pro zdarma zítra končí",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Vaše předplatné Pro skončilo",
     ),
@@ -610,12 +598,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "Nastavení ovladače",
     ),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Podržte položku a přetažením změňte pořadí",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Opakování vypnuto"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage(
       "Opakování vypnuto",
@@ -631,12 +619,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "restorePurchases": MessageLookupByLibrary.simpleMessage("Obnovit nákupy"),
     "right": MessageLookupByLibrary.simpleMessage("Doprava"),
     "save": MessageLookupByLibrary.simpleMessage("Uložit"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage(
       "Hledat kategorie",
     ),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Délka skoku"),
     "select": MessageLookupByLibrary.simpleMessage("Vybrat"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -660,13 +648,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Playlist se přehrává náhodně",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Přeskočit reklamu"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Přeskočit úvod"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Přeskočit shrnutí"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Časovač vypnutí"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Časovač vypnutí"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Menší titulky"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "Klepněte a zjistěte, jak zapnout zvuk.",
@@ -675,7 +661,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Proč nic neslyším?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Zvuk"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage("Vyzkoušet zdarma"),
     "storeProblem": MessageLookupByLibrary.simpleMessage(
       "Při nákupu nastal problém. Zkuste to za chvíli znovu.",
@@ -699,7 +685,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("Doporučit známým"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("Podmínky služby"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Režim kina"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Připomenutí zkušební verze",
     ),
@@ -715,10 +701,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Připomenutí zkušební verze",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Zkusit znovu"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Nejdřív vypněte smyčku A-B",
@@ -730,11 +716,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Bez názvu"),
     "up": MessageLookupByLibrary.simpleMessage("Nahoru"),
     "upNext": MessageLookupByLibrary.simpleMessage("Další"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Přejít na Pro"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "Délka tohoto videa není známá",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Kvalita videa"),
     "view": MessageLookupByLibrary.simpleMessage("Zobrazit"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -742,8 +725,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost vypnut"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost zapnut"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost zapnut: hlasy jsou lépe slyšet",
     ),
@@ -757,8 +740,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Přehrát znovu"),
     "watching": MessageLookupByLibrary.simpleMessage("Sledujete"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("Roční"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("prohlížeči"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Připojeno!"),

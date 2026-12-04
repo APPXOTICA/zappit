@@ -21,7 +21,7 @@ void main() {
 
   group('command', () {
     test('every fixture fn is a known function and payload round-trips', () {
-      for (final name in ['command_seek_forward', 'command_set_ab', 'command_set_sleep_timer_eov', 'command_frame_step_no_ack']) {
+      for (final name in ['command_seek_forward', 'command_set_ab', 'command_frame_step_no_ack']) {
         final json = fixture(name)! as Map<String, dynamic>;
         expect(RemoteCommand.functionNames, contains(json['fn']), reason: name);
         expect(json['schema_version'], Protocol.schemaVersion);
@@ -41,7 +41,6 @@ void main() {
     test('named constructors produce the fixture payloads', () {
       expect(RemoteCommand.seekForward(10).args, {'seconds': 10});
       expect(RemoteCommand.setAb('a', true, count: 3).args, {'point': 'a', 'on': true, 'count': 3});
-      expect(RemoteCommand.sleepAtEndOfVideo().args, {'minutes': 'end_of_video'});
       expect(RemoteCommand.setSpeed(1.5).args, {'rate': 1.5});
       expect(RemoteCommand.setSpeed(2, trialSeconds: 5).args, {'rate': 2.0, 'trialSeconds': 5});
     });
@@ -137,7 +136,7 @@ void main() {
   });
 
   group('playback', () {
-    test('youtube with loop, A-B start and sleep timer', () {
+    test('youtube with loop and A-B start', () {
       final p = PlaybackSnapshot.fromJson(fixture('playback_youtube'));
       expect(p.source, 'inst-chrome-mac:12');
       expect(p.duration, 10800);
@@ -145,7 +144,6 @@ void main() {
       expect(p.volume, 0.64);
       expect(p.loopStart, 1500);
       expect(p.abActive, isTrue);
-      expect(p.sleepMode, SleepMode.timer);
       expect(p.isPhoto, isFalse);
     });
 

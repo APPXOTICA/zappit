@@ -19,7 +19,6 @@ import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/features/auth/presentation/controllers/auth_state_provider.dart';
 import 'package:zappit/core/realtime/realtime_service.dart';
 import 'package:zappit/features/pairing/phone_identity.dart';
-import 'package:zappit/features/purchase/purchase_service.dart';
 import 'package:zappit/protocol/messages.dart';
 import 'package:zappit/shared/providers/activity_indicator_provider.dart';
 
@@ -60,9 +59,8 @@ PairingService pairingService(Ref ref) => PairingService(ref);
 
 /// QR pairing (design doc 2-1, 3-1). The server decides who joins whom; this
 /// phone may have to sign in to the computer's account with the token it
-/// returns. A phone that joins another account resends its store receipt
-/// there (`syncPurchases`, no store sign-in prompt), so a "Restore Purchases"
-/// done before the scan follows it (design doc 4-1).
+/// returns. The subscription and the Pro preview are the phone's own
+/// (RevenueCat anonymous ID, `proPreviewClaims`), so nothing moves with it.
 class PairingService {
   PairingService(this._ref);
 
@@ -94,9 +92,6 @@ class PairingService {
       final uid = result.data['uid'];
       if (token is String && uid is String && uid != FirebaseAuth.instance.currentUser?.uid) {
         await _ref.read(authStateProvider.notifier).signInWithToken(token);
-        final purchases = _ref.read(purchaseServiceProvider);
-        await purchases.syncUser(uid);
-        await purchases.syncPurchases();
       }
       final label = result.data['label'];
       final instanceId = result.data['instanceId'];

@@ -8,7 +8,7 @@ part 'initializer_provider.g.dart';
 
 @riverpod
 Future<bool> initializer(Ref ref) async {
-  // The anonymous account first: RevenueCat starts with its uid.
+  // The anonymous account first: everything below needs a signed-in user.
   await AuthState.ensureSignedIn();
   await Future.wait([
     ref.read(remoteConfigInstanceProvider.future),

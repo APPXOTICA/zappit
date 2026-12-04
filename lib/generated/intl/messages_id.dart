@@ -47,83 +47,81 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "Hanya ${price}/bln";
 
-  static String m13(count) => "${Intl.plural(count, other: '${count} menit')}";
+  static String m13(count) => "${count} mnt";
 
-  static String m14(count) => "${count} mnt";
+  static String m14(time) => "Kode baru dalam ${time}";
 
-  static String m15(time) => "Kode baru dalam ${time}";
-
-  static String m16(url) =>
+  static String m15(url) =>
       "Buka ${url} di browser komputer Anda untuk memasang ekstensi Zappit.";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m18(current, total) => "Langkah ${current} dari ${total}";
+  static String m17(current, total) => "Langkah ${current} dari ${total}";
 
-  static String m19(site) => "Buka ${site}";
+  static String m18(site) => "Buka ${site}";
 
-  static String m20(browser) => "Dibuka di ${browser}";
+  static String m19(browser) => "Dibuka di ${browser}";
 
-  static String m21(browser) => "Membuka di ${browser}…";
+  static String m20(browser) => "Membuka di ${browser}…";
 
-  static String m22(price) => "${price} / bulan";
+  static String m21(price) => "${price} / bulan";
 
-  static String m23(price) => "${price} / tahun";
+  static String m22(price) => "${price} / tahun";
 
-  static String m24(date) =>
+  static String m23(date) =>
       "Akses Pro gratis Anda aktif hingga ${date}. Berlangganan sebelum berakhir agar semua fitur Pro tetap bisa digunakan tanpa terputus.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Akses Pro gratis Anda telah berakhir. Dengan ${proName}, Anda bisa terus menggunakan semua fitur Pro.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "Nikmati semua fitur Zappit Pro selama ${days} hari. Sepenuhnya gratis, tanpa tagihan otomatis.";
 
-  static String m27(date) => "Akses Pro gratis hingga ${date}";
+  static String m26(date) => "Akses Pro gratis hingga ${date}";
 
-  static String m28(proName) => "${proName} dipulihkan";
+  static String m27(proName) => "${proName} dipulihkan";
 
-  static String m29(site) => "Hapus ${site} dari Favorit";
+  static String m28(site) => "Hapus ${site} dari Favorit";
 
-  static String m30(site) => "${site} dihapus dari Favorit";
+  static String m29(site) => "${site} dihapus dari Favorit";
 
-  static String m31(site) => "Ubah urutan ${site}";
+  static String m30(site) => "Ubah urutan ${site}";
 
-  static String m32(percent) => "Hemat ${percent}%";
+  static String m31(percent) => "Hemat ${percent}%";
 
-  static String m33(number) => "Musim ${number}";
+  static String m32(number) => "Musim ${number}";
 
-  static String m34(count) => "${count} dtk";
+  static String m33(count) => "${count} dtk";
 
-  static String m35(site) => "Pengaturan ${site}";
+  static String m34(site) => "Pengaturan ${site}";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "Kembali ke 1x. Tanpa Pro, kecepatan ini bisa dipakai selama ${count} detik.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "Uji coba gratis Anda berakhir besok. Anda akan ditagih ${price} pada ${date}. Jika tidak ingin melanjutkan, batalkan langganan sebelum tanggal itu.";
 
-  static String m38(price) => "Diawali uji coba gratis, lalu ${price}/tahun.";
+  static String m37(price) => "Diawali uji coba gratis, lalu ${price}/tahun.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "Diawali uji coba gratis ${count} hari, lalu ${price}/tahun.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "Diawali uji coba gratis ${count} bulan, lalu ${price}/tahun.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "Diawali uji coba gratis ${count} tahun, lalu ${price}/tahun.";
 
-  static String m42(count) => "Berikutnya · diputar dalam ${count} dtk";
+  static String m41(count) => "Berikutnya · diputar dalam ${count} dtk";
 
-  static String m43(count) => "Uji coba Voice Boost, tersisa ${count} detik";
+  static String m42(count) => "Uji coba Voice Boost, tersisa ${count} detik";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost nonaktif. Tanpa Pro, Voice Boost bisa dipakai selama ${count} detik.";
 
-  static String m45(proName) => "${proName} sudah aktif!";
+  static String m44(proName) => "${proName} sudah aktif!";
 
-  static String m46(number) => "Jendela ${number}";
+  static String m45(number) => "Jendela ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -234,7 +232,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ponsel ini tidak akan lagi mengontrol komputer Anda. Untuk menghubungkannya lagi, pindai kode QR di komputer.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("Bawah"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("Akhir video"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "Masukkan link yang diawali http atau https",
     ),
@@ -321,8 +318,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "manageSubscription": MessageLookupByLibrary.simpleMessage(
       "Kelola langganan",
     ),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "Playlist ini terus memutar video baru tanpa henti, jadi tidak bisa diulang",
     ),
@@ -382,12 +378,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "Tidak tersedia saat iklan",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "Tidak tersedia untuk live",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "Tidak tersedia untuk siaran langsung",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "Tidak tersedia untuk postingan foto",
     ),
@@ -414,7 +404,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage(
       "Hubungkan ponsel Anda",
     ),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage(
       "Remote terhubung",
     ),
@@ -423,7 +413,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("Lupakan mouse."),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("Ponsel Anda"),
-    "off": MessageLookupByLibrary.simpleMessage("Nonaktif"),
     "offline": MessageLookupByLibrary.simpleMessage("Offline"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "Periksa koneksi internet Anda. Zappit akan terhubung lagi dengan sendirinya.",
@@ -434,7 +423,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Mengetik zappit.tv/get di browser dan menambahkan ekstensi Zappit",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "Pertama, tambahkan ekstensi Zappit ke browser Anda",
     ),
@@ -462,8 +451,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "Kirim link pemasangan",
     ),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Kontrol video apa pun di browser Anda. Penyiapannya cukup dua langkah singkat.",
     ),
@@ -477,9 +466,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Buka link di browser",
     ),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Kode ini sudah kedaluwarsa. Pindai kode baru di komputer Anda.",
     ),
@@ -538,8 +527,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Frame sebelumnya"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Tab sebelumnya"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Video sebelumnya"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan Privasi"),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Manfaatkan seluruh kemampuan remote Anda",
@@ -559,20 +548,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost tanpa batas",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Suka dengan Zappit Pro? Berlangganan agar bisa terus menikmati semua fitur Pro tanpa terputus.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Akses Pro gratis Anda telah berakhir",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Akses Pro gratis berakhir besok",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Langganan Pro Anda telah berakhir",
     ),
@@ -602,12 +591,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("Muat ulang"),
     "remindMe": MessageLookupByLibrary.simpleMessage("Ingatkan saya"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("Pengaturan remote"),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Sentuh lama item, lalu seret untuk mengubah urutan",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Ulangi nonaktif"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("Ulangi nonaktif"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("Ulangi aktif"),
@@ -621,10 +610,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Kanan"),
     "save": MessageLookupByLibrary.simpleMessage("Simpan"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Cari kategori"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Jarak Lompat"),
     "select": MessageLookupByLibrary.simpleMessage("Pilih"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -642,13 +631,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "Memutar playlist ini secara acak",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Lewati Iklan"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Lewati Intro"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("Lewati Rekap"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("Timer tidur"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("Timer tidur"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("Teks lebih kecil"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "Ketuk untuk melihat cara menyalakan suara.",
@@ -657,7 +644,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kenapa tidak ada suara?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Suara"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Mulai uji coba gratis",
     ),
@@ -685,7 +672,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("Beri tahu teman"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("Ketentuan Layanan"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Mode bioskop"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Pengingat uji coba gratis",
     ),
@@ -701,10 +688,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Pengingat uji coba",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Coba lagi"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Matikan A-B Loop terlebih dahulu",
@@ -716,11 +703,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Tanpa judul"),
     "up": MessageLookupByLibrary.simpleMessage("Atas"),
     "upNext": MessageLookupByLibrary.simpleMessage("Berikutnya"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("Upgrade"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "Durasi video ini tidak diketahui",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Kualitas Video"),
     "view": MessageLookupByLibrary.simpleMessage("Lihat"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -730,8 +714,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Voice Boost nonaktif",
     ),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost aktif"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost aktif: suara lebih mudah terdengar",
     ),
@@ -745,8 +729,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Tonton lagi"),
     "watching": MessageLookupByLibrary.simpleMessage("Sedang ditonton"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("Tahunan"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("browser Anda"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Terhubung!"),

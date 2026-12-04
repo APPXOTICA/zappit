@@ -560,39 +560,6 @@
   "@playing": {
     "description": "Marks the playlist video being played."
   },
-  "sleepTimer": "Sleep Timer",
-  "@sleepTimer": {
-    "description": "Sleep timer sheet title."
-  },
-  "off": "Off",
-  "@off": {
-    "description": "Sleep timer option: turned off."
-  },
-  "minutesCount": "{count, plural, one{1 minute} other{{count} minutes}}",
-  "@minutesCount": {
-    "description": "Sleep timer option.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "endOfVideo": "End of video",
-  "@endOfVideo": {
-    "description": "Sleep timer option: stop when the video ends."
-  },
-  "notAvailableForLive": "Not available for live",
-  "@notAvailableForLive": {
-    "description": "Sleep timer: \"End of video\" is not available for live streams (short)."
-  },
-  "notAvailableForLiveStreams": "Not available for live streams",
-  "@notAvailableForLiveStreams": {
-    "description": "Notice: \"End of video\" is not available for live streams."
-  },
-  "videoLengthUnknown": "This video's length is unknown",
-  "@videoLengthUnknown": {
-    "description": "Notice: \"End of video\" needs the video length."
-  },
   "captions": "Captions",
   "@captions": {
     "description": "Captions sheet title."
@@ -710,10 +677,6 @@
   "fullScreen": "Full screen",
   "@fullScreen": {
     "description": "Accessibility label."
-  },
-  "sleepTimerLabel": "Sleep timer",
-  "@sleepTimerLabel": {
-    "description": "Accessibility label of the sleep timer button."
   },
   "loopStart": "Loop start",
   "@loopStart": {

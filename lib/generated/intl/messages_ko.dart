@@ -46,82 +46,80 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(price) => "월 ${price}";
 
-  static String m13(count) => "${Intl.plural(count, other: '${count}분')}";
+  static String m13(count) => "${count}분";
 
-  static String m14(count) => "${count}분";
+  static String m14(time) => "${time} 후 새 코드";
 
-  static String m15(time) => "${time} 후 새 코드";
+  static String m15(url) => "컴퓨터 브라우저에서 ${url}을 열어 Zappit 확장 프로그램을 설치하세요.";
 
-  static String m16(url) => "컴퓨터 브라우저에서 ${url}을 열어 Zappit 확장 프로그램을 설치하세요.";
+  static String m16(current, total) => "${current} / ${total}";
 
-  static String m17(current, total) => "${current} / ${total}";
+  static String m17(current, total) => "${total}단계 중 ${current}단계";
 
-  static String m18(current, total) => "${total}단계 중 ${current}단계";
+  static String m18(site) => "${site} 열기";
 
-  static String m19(site) => "${site} 열기";
+  static String m19(browser) => "${browser}에서 열었어요";
 
-  static String m20(browser) => "${browser}에서 열었어요";
+  static String m20(browser) => "${browser}에서 여는 중…";
 
-  static String m21(browser) => "${browser}에서 여는 중…";
+  static String m21(price) => "${price} / 월";
 
-  static String m22(price) => "${price} / 월";
+  static String m22(price) => "${price} / 년";
 
-  static String m23(price) => "${price} / 년";
-
-  static String m24(date) =>
+  static String m23(date) =>
       "Pro 무료 체험기간은 ${date}까지예요. 끝나기 전에 구독하면 모든 Pro 기능을 끊김 없이 계속 쓸 수 있어요.";
 
-  static String m25(proName) =>
+  static String m24(proName) =>
       "Pro 무료 체험기간이 종료되었어요. ${proName}로 모든 Pro 기능을 계속 이용하실 수 있어요.";
 
-  static String m26(days) =>
+  static String m25(days) =>
       "${days}일 동안 Zappit Pro의 모든 기능을 무료로 써 보세요. 자동 결제되지 않는 완전 무료예요.";
 
-  static String m27(date) => "${date}까지 Pro 무료 체험";
+  static String m26(date) => "${date}까지 Pro 무료 체험";
 
-  static String m28(proName) => "${proName} 구매를 복원했어요";
+  static String m27(proName) => "${proName} 구매를 복원했어요";
 
-  static String m29(site) => "즐겨찾기에서 ${site} 빼기";
+  static String m28(site) => "즐겨찾기에서 ${site} 빼기";
 
-  static String m30(site) => "즐겨찾기에서 ${site}을(를) 뺐어요";
+  static String m29(site) => "즐겨찾기에서 ${site}을(를) 뺐어요";
 
-  static String m31(site) => "${site} 순서 바꾸기";
+  static String m30(site) => "${site} 순서 바꾸기";
 
-  static String m32(percent) => "${percent}% 할인";
+  static String m31(percent) => "${percent}% 할인";
 
-  static String m33(number) => "시즌 ${number}";
+  static String m32(number) => "시즌 ${number}";
 
-  static String m34(count) => "${count}초";
+  static String m33(count) => "${count}초";
 
-  static String m35(site) => "${site} 설정";
+  static String m34(site) => "${site} 설정";
 
-  static String m36(count) =>
+  static String m35(count) =>
       "1배속으로 돌아왔어요. 무료 사용자는 이 속도를 ${count}초 동안만 쓸 수 있어요.";
 
-  static String m37(price, date) =>
+  static String m36(price, date) =>
       "무료 체험이 내일 끝나요. ${date}에 ${price} 요금이 결제돼요. 계속 이용하지 않으시려면 그 전에 구독을 해지해 주세요.";
 
-  static String m38(price) => "무료 체험이 끝나면 연 ${price} 요금이 자동 결제돼요.";
+  static String m37(price) => "무료 체험이 끝나면 연 ${price} 요금이 자동 결제돼요.";
 
-  static String m39(count, price) =>
+  static String m38(count, price) =>
       "${count}일 무료 체험이 끝나면 연 ${price} 요금이 자동 결제돼요.";
 
-  static String m40(count, price) =>
+  static String m39(count, price) =>
       "${count}개월 무료 체험이 끝나면 연 ${price} 요금이 자동 결제돼요.";
 
-  static String m41(count, price) =>
+  static String m40(count, price) =>
       "${count}년 무료 체험이 끝나면 연 ${price} 요금이 자동 결제돼요.";
 
-  static String m42(count) => "다음 영상 · ${count}초 후 재생";
+  static String m41(count) => "다음 영상 · ${count}초 후 재생";
 
-  static String m43(count) => "Voice Boost 체험, ${count}초 남음";
+  static String m42(count) => "Voice Boost 체험, ${count}초 남음";
 
-  static String m44(count) =>
+  static String m43(count) =>
       "Voice Boost가 꺼졌어요. 무료 사용자는 Voice Boost를 ${count}초 동안만 쓸 수 있어요.";
 
-  static String m45(proName) => "${proName} 업그레이드 완료!";
+  static String m44(proName) => "${proName} 업그레이드 완료!";
 
-  static String m46(number) => "창 ${number}";
+  static String m45(number) => "창 ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -218,7 +216,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "이 폰으로 더 이상 컴퓨터를 제어하지 않아요. 다시 연결하려면 컴퓨터의 QR 코드를 스캔하세요.",
     ),
     "down": MessageLookupByLibrary.simpleMessage("아래"),
-    "endOfVideo": MessageLookupByLibrary.simpleMessage("영상이 끝날 때"),
     "enterValidLink": MessageLookupByLibrary.simpleMessage(
       "http 또는 https로 시작하는 링크를 입력하세요",
     ),
@@ -285,8 +282,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loopOn": MessageLookupByLibrary.simpleMessage("반복 켜짐"),
     "loopStart": MessageLookupByLibrary.simpleMessage("반복 시작 지점"),
     "manageSubscription": MessageLookupByLibrary.simpleMessage("구독 관리"),
-    "minutesCount": m13,
-    "minutesShort": m14,
+    "minutesShort": m13,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "이 재생목록은 새 영상이 끝없이 이어져서 반복할 수 없어요",
     ),
@@ -334,12 +330,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notAvailableDuringAd": MessageLookupByLibrary.simpleMessage(
       "광고 중에는 사용할 수 없어요",
     ),
-    "notAvailableForLive": MessageLookupByLibrary.simpleMessage(
-      "라이브에서는 사용할 수 없음",
-    ),
-    "notAvailableForLiveStreams": MessageLookupByLibrary.simpleMessage(
-      "라이브 방송에서는 사용할 수 없어요",
-    ),
     "notAvailableForPhotos": MessageLookupByLibrary.simpleMessage(
       "사진 게시물에서는 사용할 수 없어요",
     ),
@@ -356,14 +346,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimAdded": MessageLookupByLibrary.simpleMessage("추가됨"),
     "obAnimConnectComputer": MessageLookupByLibrary.simpleMessage("컴퓨터에 연결하세요"),
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage("폰 연결하기"),
-    "obAnimNewCode": m15,
+    "obAnimNewCode": m14,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage("리모컨 연결됨"),
     "obAnimScanCode": MessageLookupByLibrary.simpleMessage(
       "폰의 Zappit 앱으로 이 코드를 스캔하세요.",
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("마우스는 이제 그만."),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("내 폰"),
-    "off": MessageLookupByLibrary.simpleMessage("끄기"),
     "offline": MessageLookupByLibrary.simpleMessage("오프라인"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "인터넷 연결을 확인하세요. 연결되면 Zappit이 자동으로 다시 연결해요.",
@@ -374,7 +363,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "브라우저에 zappit.tv/get을 입력하고 Zappit 확장 프로그램을 추가하는 모습",
     ),
-    "onboarding1Body": m16,
+    "onboarding1Body": m15,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "먼저 브라우저에 Zappit 확장 프로그램을 추가하세요",
     ),
@@ -400,8 +389,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "QR 스캐너 열기",
     ),
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage("설치 링크 보내기"),
-    "onboardingStepCount": m17,
-    "onboardingStepLabel": m18,
+    "onboardingStepCount": m16,
+    "onboardingStepLabel": m17,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "브라우저에서 재생 중인 모든 영상을 조작하세요. 설정은 간단한 두 단계면 끝나요.",
     ),
@@ -413,9 +402,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "탭을 보려면 Zappit 확장 프로그램이 있는 브라우저를 여세요.",
     ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("브라우저에서 링크 열기"),
-    "openSite": m19,
-    "openedIn": m20,
-    "openingIn": m21,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "만료된 코드예요. 컴퓨터에 나온 새 코드를 스캔하세요.",
     ),
@@ -468,8 +457,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("이전 프레임"),
     "previousTab": MessageLookupByLibrary.simpleMessage("이전 탭"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("이전 영상"),
-    "pricePerMonth": m22,
-    "pricePerYear": m23,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("개인정보 처리방침"),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "리모컨의 모든 기능을 마음껏 쓰세요",
@@ -485,20 +474,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "무제한 Voice Boost",
     ),
-    "proPreviewActiveBanner": m24,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Zappit Pro 어떠셨나요? 구독하면 모든 Pro 기능을 끊김 없이 계속 쓸 수 있어요.",
     ),
-    "proPreviewEndedSubtitle": m25,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Pro 무료 체험이 끝났어요",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Pro 무료 체험이 내일 끝나요",
     ),
-    "proPreviewStarted": m26,
-    "proPreviewUntil": m27,
-    "proRestored": m28,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Pro 구독이 끝났어요",
     ),
@@ -522,12 +511,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("새로고침"),
     "remindMe": MessageLookupByLibrary.simpleMessage("알려 주세요"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("리모컨 설정"),
-    "removeFromFavorites": m29,
-    "removedFromFavorites": m30,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "항목을 길게 누른 채 끌어서 순서를 바꾸세요",
     ),
-    "reorderSite": m31,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("반복 꺼짐"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("반복 꺼짐"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("반복 켜짐"),
@@ -539,10 +528,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restorePurchases": MessageLookupByLibrary.simpleMessage("구매 복원"),
     "right": MessageLookupByLibrary.simpleMessage("오른쪽"),
     "save": MessageLookupByLibrary.simpleMessage("저장"),
-    "savePercent": m32,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("카테고리 검색"),
-    "seasonNumber": m33,
-    "secondsShort": m34,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("건너뛰기 간격"),
     "select": MessageLookupByLibrary.simpleMessage("선택"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage("재생 중인 영상 없음"),
@@ -558,20 +547,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "이 재생목록을 셔플 재생해요",
     ),
-    "siteSettings": m35,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("웹"),
     "skipAd": MessageLookupByLibrary.simpleMessage("광고 건너뛰기"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("오프닝 건너뛰기"),
     "skipRecap": MessageLookupByLibrary.simpleMessage("지난 줄거리 건너뛰기"),
-    "sleepTimer": MessageLookupByLibrary.simpleMessage("취침 타이머"),
-    "sleepTimerLabel": MessageLookupByLibrary.simpleMessage("취침 타이머"),
     "smallerCaptions": MessageLookupByLibrary.simpleMessage("자막 작게"),
     "soundBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "탭해서 소리를 켜는 방법을 확인하세요.",
     ),
     "soundBlockedTitle": MessageLookupByLibrary.simpleMessage("왜 소리가 안 나나요?"),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("소리"),
-    "speedTrialOver": m36,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage("무료 체험 시작"),
     "storeProblem": MessageLookupByLibrary.simpleMessage(
       "구매 중 문제가 발생했어요. 잠시 후 다시 시도해 주세요.",
@@ -595,7 +582,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("친구에게 알리기"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("이용약관"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("영화관 모드"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m36,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage("무료 체험 알림"),
     "trialReminderChannelDescription": MessageLookupByLibrary.simpleMessage(
       "무료 체험이 끝나기 전에 보내는 알림",
@@ -607,10 +594,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Zappit Pro 구독 무료 체험이 곧 끝나요",
     ),
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage("체험 종료 알림"),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m37,
+    "trialTermsDays": m38,
+    "trialTermsMonths": m39,
+    "trialTermsYears": m40,
     "tryAgain": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage("먼저 구간 반복을 끄세요"),
     "tutorial": MessageLookupByLibrary.simpleMessage("가이드"),
@@ -620,11 +607,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("제목 없음"),
     "up": MessageLookupByLibrary.simpleMessage("위"),
     "upNext": MessageLookupByLibrary.simpleMessage("다음 영상"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m41,
     "upgrade": MessageLookupByLibrary.simpleMessage("업그레이드"),
-    "videoLengthUnknown": MessageLookupByLibrary.simpleMessage(
-      "이 영상의 길이를 알 수 없어요",
-    ),
     "videoQuality": MessageLookupByLibrary.simpleMessage("화질"),
     "view": MessageLookupByLibrary.simpleMessage("보기"),
     "voiceBoostDuringAd": MessageLookupByLibrary.simpleMessage(
@@ -632,8 +616,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost 꺼짐"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost 켜짐"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m42,
+    "voiceBoostTrialOver": m43,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost 켜짐: 목소리가 더 잘 들려요",
     ),
@@ -645,8 +629,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "waitingForBrowser": MessageLookupByLibrary.simpleMessage("브라우저를 기다리는 중…"),
     "watchAgain": MessageLookupByLibrary.simpleMessage("다시 보기"),
     "watching": MessageLookupByLibrary.simpleMessage("시청 중"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m44,
+    "windowNumber": m45,
     "yearly": MessageLookupByLibrary.simpleMessage("연간"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("브라우저"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("연결되었어요!"),
