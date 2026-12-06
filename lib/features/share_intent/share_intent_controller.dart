@@ -60,7 +60,6 @@ class ShareIntentController extends _$ShareIntentController {
 
     // Retry a waiting URL when the connection becomes usable.
     ref.listen(connectionStatusProvider, (_, status) {
-      if (_giveUp != null) _log('status ${status.phase.name} browsers=${status.browsers.length} selected=${status.selected != null}');
       if (status.canSendCommands) unawaited(_flushPending());
     });
 
@@ -82,15 +81,7 @@ class ShareIntentController extends _$ShareIntentController {
     }
   }
 
-  // TEMP diagnostic (share delay on Android, 2026-10-30): remove after.
-  final _clock = Stopwatch();
-  void _log(String message) => debugPrint('[share] ${_clock.elapsedMilliseconds} ms $message');
-
   void _handleFiles(List<SharedMediaFile> files) {
-    _clock
-      ..reset()
-      ..start();
-    _log('received ${files.length} item(s) via plugin');
     for (final file in files) {
       if (_handleText([file.path, file.message].whereType<String>().join(' '))) return;
     }
@@ -99,8 +90,6 @@ class ShareIntentController extends _$ShareIntentController {
   /// True when [text] had a link.
   bool _handleText(String text) {
     final url = LinkUtils.firstUrlIn(text);
-    if (!_clock.isRunning) _clock.start();
-    _log('link ${url != null}');
     if (url == null) {
       if (text.trim().isNotEmpty) AppNotice.snack(getIt<S>().noLinkInShare);
       return false;
@@ -120,12 +109,10 @@ class ShareIntentController extends _$ShareIntentController {
     if (lifecycle == AppLifecycleState.paused || lifecycle == AppLifecycleState.hidden) return;
 
     final status = ref.read(connectionStatusProvider);
-    _log('flush: phase ${status.phase.name} canSend=${status.canSendCommands}');
     if (!status.canSendCommands) {
       if (_giveUp == null) AppNotice.snack(getIt<S>().waitingForBrowser);
       _giveUp ??= Timer(_waitForBrowser, () {
         _giveUp = null;
-        _log('gave up, pending=${_pending != null}');
         if (_pending == null) return;
         _pending = null;
         AppNotice.top(
@@ -140,9 +127,7 @@ class ShareIntentController extends _$ShareIntentController {
     _giveUp = null;
     _pending = null;
     AppNotice.snack(getIt<S>().openingIn(status.selectedLabel ?? getIt<S>().yourBrowser));
-    _log('sending open_url');
     final ack = await ref.read(commandBusProvider).send(RemoteCommand.openUrl(url));
-    _log('ack ok=${ack.ok} error=${ack.error}');
     if (ack.ok) AppNotice.snack(getIt<S>().openedIn(status.selectedLabel ?? getIt<S>().yourBrowser));
   }
 }

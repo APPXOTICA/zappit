@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/protocol/messages.dart';
 import 'package:zappit/protocol/protocol.dart';

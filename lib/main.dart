@@ -14,7 +14,7 @@ import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
 import 'package:zappit/core/constants/strings.dart';
 import 'package:zappit/core/firebase/session_repository.dart';
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/core/routes/router_provider.dart';
 import 'package:zappit/core/services/service_locator.dart';
 import 'package:zappit/core/storage/preferences.dart';

@@ -18,7 +18,7 @@ import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/firebase/browser_tabs_repository.dart';
 import 'package:zappit/core/firebase/session_repository.dart';
 import 'package:zappit/features/remote/controllers/playback_controller.dart';
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/routes/router_provider.dart';
 import 'package:zappit/core/storage/preferences.dart';
@@ -61,7 +61,6 @@ String _readScenario() {
 }
 
 const _chrome = BrowserInstance(instanceId: 'i1', browserName: 'Chrome', os: 'Mac', targetTitle: 'Lo-fi beats to study to — YouTube');
-const _edge = BrowserInstance(instanceId: 'i2', browserName: 'Edge', os: 'Windows', targetTitle: 'Netflix');
 
 const _ytCaps = {
   Capability.play, Capability.seek, Capability.frameStep, Capability.speed, Capability.volume, Capability.replay, Capability.loop,
@@ -104,7 +103,7 @@ TargetInfo? _target() {
     'netflix' || 'episodes' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.netflix, page: PageKind.watch, hasMedia: true, title: 'S2 · E4 — The Lighthouse Keeper', capabilities: _nfCaps, timestamp: now),
     'shorts' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.shorts, page: PageKind.watch, isShortForm: true, hasMedia: true, title: 'One-pan garlic noodles in 60 seconds', capabilities: _shortCaps, timestamp: now),
     'photo' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.tiktok, page: PageKind.watch, isShortForm: true, hasMedia: true, title: 'Autumn in Kyoto | TikTok', capabilities: _tiktokCaps, timestamp: now),
-    'web' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.generic, page: PageKind.other, hasMedia: true, title: 'Field recording: Jeju coastline at dawn', capabilities: _genericCaps, timestamp: now),
+    'web' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.generic, page: PageKind.other, host: 'vimeo.com', hasMedia: true, title: 'Field recording: Jeju coastline at dawn', capabilities: _genericCaps, timestamp: now),
     'nothing' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.generic, hasMedia: false, capabilities: _genericCaps, timestamp: now),
     _ => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.youtube, page: PageKind.watch, hasMedia: true, title: 'Lo-fi beats to study to — 3 hour mix, rainy café edition', capabilities: _ytCaps, timestamp: now),
   };
@@ -143,7 +142,7 @@ PlaybackSnapshot? _playback() {
 
 ConnectionStatus _connection() => switch (scenario) {
       'disconnected' => const ConnectionStatus(phase: ConnectionPhase.noBrowser),
-      'nobrowser' => const ConnectionStatus(phase: ConnectionPhase.notSelected, browsers: [_chrome, _edge]),
+      'nobrowser' => const ConnectionStatus(phase: ConnectionPhase.noBrowser),
       _ => const ConnectionStatus(phase: ConnectionPhase.connected, selected: _chrome, browsers: [_chrome]),
     };
 

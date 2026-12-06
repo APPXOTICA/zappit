@@ -90,21 +90,18 @@ final class PairingServiceProvider
 
 String _$pairingServiceHash() => r'3b7d2d35e3eee0b43ca005a13374368c69e0f0da';
 
-/// App-wide: watches this phone's entry (leaves when it is removed), shows the
-/// "disconnected from …" notice once, and claims codes from QR links opened
-/// by the phone's camera (Universal Links / App Links).
+/// App-wide: watches this phone's entry (leaves when it is removed) and claims
+/// codes from QR links opened by the phone's camera (Universal Links / App Links).
 
 @ProviderFor(PairingWatcher)
 final pairingWatcherProvider = PairingWatcherProvider._();
 
-/// App-wide: watches this phone's entry (leaves when it is removed), shows the
-/// "disconnected from …" notice once, and claims codes from QR links opened
-/// by the phone's camera (Universal Links / App Links).
+/// App-wide: watches this phone's entry (leaves when it is removed) and claims
+/// codes from QR links opened by the phone's camera (Universal Links / App Links).
 final class PairingWatcherProvider
     extends $NotifierProvider<PairingWatcher, void> {
-  /// App-wide: watches this phone's entry (leaves when it is removed), shows the
-  /// "disconnected from …" notice once, and claims codes from QR links opened
-  /// by the phone's camera (Universal Links / App Links).
+  /// App-wide: watches this phone's entry (leaves when it is removed) and claims
+  /// codes from QR links opened by the phone's camera (Universal Links / App Links).
   PairingWatcherProvider._()
     : super(
         from: null,
@@ -132,11 +129,10 @@ final class PairingWatcherProvider
   }
 }
 
-String _$pairingWatcherHash() => r'5e10d3a74431a92b132d3df214b5aba5f1affdf6';
+String _$pairingWatcherHash() => r'4df888db5650bf5402b0eb80bb1af84c632b3892';
 
-/// App-wide: watches this phone's entry (leaves when it is removed), shows the
-/// "disconnected from …" notice once, and claims codes from QR links opened
-/// by the phone's camera (Universal Links / App Links).
+/// App-wide: watches this phone's entry (leaves when it is removed) and claims
+/// codes from QR links opened by the phone's camera (Universal Links / App Links).
 
 abstract class _$PairingWatcher extends $Notifier<void> {
   void build();

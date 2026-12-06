@@ -2,41 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:zappit/core/extensions/context_extensions.dart';
 import 'package:zappit/core/theme/app_tokens.dart';
 import 'package:zappit/protocol/protocol.dart';
-import 'package:zappit/shared/widgets/ds/zp_pressable.dart';
 import 'package:zappit/shared/l10n/site_label.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
-/// Connection pill (`.zp-conn`): green / red dot, state, `Chrome · Mac`, chevron.
+/// Connection status line: dot · state | browser name. Not a button: no
+/// box, no ink, no focus. The browser name stays when disconnected; only the
+/// dot and the state turn red. Screen readers hear [semanticsLabel], again
+/// whenever it changes.
 class ZpConnectionStatus extends StatelessWidget {
   const ZpConnectionStatus({
     super.key,
     required this.connected,
     required this.stateLabel,
+    required this.semanticsLabel,
     this.deviceLabel,
-    this.onTap,
   });
 
   final bool connected;
   final String stateLabel;
   final String? deviceLabel;
-  final VoidCallback? onTap;
+  final String semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final dot = connected ? t.signalLive : t.signalOff;
+    final color = connected ? t.signalLive : t.signalOff;
+    final device = deviceLabel;
 
-    return ZpPressable(
-      onTap: onTap,
-      scale: 0.97,
-      builder: (context, pressed) => Container(
-        constraints: const BoxConstraints(minHeight: AppTokens.targetMin),
-        padding: const EdgeInsets.fromLTRB(AppTokens.space3, 6, AppTokens.space4, 6),
-        decoration: BoxDecoration(
-          color: pressed ? t.surface200 : t.surface100,
-          borderRadius: BorderRadius.circular(AppTokens.radiusFull),
-          border: Border.all(color: t.hairline),
-        ),
+    return Semantics(
+      container: true,
+      button: false,
+      liveRegion: true,
+      label: semanticsLabel,
+      child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -44,31 +42,30 @@ class ZpConnectionStatus extends StatelessWidget {
               width: 8,
               height: 8,
               decoration: BoxDecoration(
-                color: dot,
+                color: color,
                 shape: BoxShape.circle,
-                boxShadow: [BoxShadow(color: dot.withValues(alpha: 0.18), spreadRadius: 3)],
-              ),
-            ),
-            const SizedBox(width: AppTokens.space3),
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(stateLabel, style: AppText.label.copyWith(color: t.inkMuted)),
-                  if (deviceLabel != null)
-                    Text(
-                      deviceLabel!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body.copyWith(color: t.ink),
-                    ),
+                boxShadow: [
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.18),
+                    spreadRadius: 3,
+                  ),
                 ],
               ),
             ),
-            if (onTap != null) ...[
+            const SizedBox(width: AppTokens.space2),
+            Text(stateLabel, style: AppText.label.copyWith(color: color)),
+            if (device != null) ...[
               const SizedBox(width: AppTokens.space2),
-              Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: t.inkMuted),
+              Container(width: 1, height: 12, color: t.hairlineStrong),
+              const SizedBox(width: AppTokens.space2),
+              Flexible(
+                child: Text(
+                  device,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.label.copyWith(color: t.inkMuted),
+                ),
+              ),
             ],
           ],
         ),
@@ -78,29 +75,64 @@ class ZpConnectionStatus extends StatelessWidget {
 }
 
 /// Site badge (`.zp-site`): brand favicon or monogram + site name. No box
-/// around it, so it doesn't read as a button.
+/// around it, so it doesn't read as a button. A [Site.generic] page shows its
+/// domain ([host]) and the tab's favicon instead of "Web" when it has them.
 class ZpSiteBadge extends StatelessWidget {
-  const ZpSiteBadge({super.key, required this.site});
+  const ZpSiteBadge({
+    super.key,
+    required this.site,
+    this.host,
+    this.favIconUrl,
+  });
 
   final Site site;
+  final String? host;
+  final String? favIconUrl;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final asset = site.brandAsset;
+    final domain = site == Site.generic && host != null && host!.isNotEmpty
+        ? host
+        : null;
+    final name = domain ?? site.label(S.of(context));
+    // No favicon (or it fails to load): the "W" circle of "Web", as before.
+    final monogram = ZpMonogram(text: site.label(S.of(context)), size: 28);
+    final favicon = favIconUrl;
     return SizedBox(
       height: 36,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (asset != null)
-            ClipOval(child: Image.asset(asset, width: 28, height: 28, fit: BoxFit.cover))
+            ClipOval(
+              child: Image.asset(
+                asset,
+                width: 28,
+                height: 28,
+                fit: BoxFit.cover,
+              ),
+            )
+          else if (domain != null &&
+              favicon != null &&
+              favicon.startsWith('http'))
+            // The tab's favicon as is, no circle around it.
+            Image.network(
+              favicon,
+              key: ValueKey(favicon),
+              width: 22,
+              height: 22,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.medium,
+              errorBuilder: (_, _, _) => monogram,
+            )
           else
-            ZpMonogram(text: site.label(S.of(context)), size: 28),
+            monogram,
           const SizedBox(width: AppTokens.space2),
           Flexible(
             child: Text(
-              site.label(S.of(context)),
+              name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppText.bodyStrong.copyWith(color: t.ink),
@@ -127,8 +159,8 @@ class ZpMonogram extends StatelessWidget {
     final letters = trimmed.isEmpty
         ? '?'
         : (trimmed.length <= 3 && trimmed == trimmed.toUpperCase())
-            ? trimmed
-            : trimmed.characters.first.toUpperCase();
+        ? trimmed
+        : trimmed.characters.first.toUpperCase();
     return Container(
       width: size,
       height: size,
@@ -140,7 +172,11 @@ class ZpMonogram extends StatelessWidget {
       ),
       child: Text(
         letters,
-        style: TextStyle(fontSize: size * 0.38, fontWeight: FontWeight.w600, color: t.ink),
+        style: TextStyle(
+          fontSize: size * 0.38,
+          fontWeight: FontWeight.w600,
+          color: t.ink,
+        ),
       ),
     );
   }
@@ -157,7 +193,9 @@ class ZpSiteLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = site == Site.shorts ? 'assets/images/shorts_red.png' : site.brandAsset;
+    final asset = site == Site.shorts
+        ? 'assets/images/shorts_red.png'
+        : site.brandAsset;
     return Container(
       width: size,
       height: size,
@@ -185,6 +223,11 @@ class ZpAppIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset('assets/images/app_icon_low_glow_512.png', width: size, height: size, filterQuality: FilterQuality.medium);
+    return Image.asset(
+      'assets/images/app_icon_low_glow_512.png',
+      width: size,
+      height: size,
+      filterQuality: FilterQuality.medium,
+    );
   }
 }

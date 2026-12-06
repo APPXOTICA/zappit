@@ -12,9 +12,6 @@ enum RemoteMode {
   /// App offline or no browser online: "Can't reach a browser" glass.
   disconnected,
 
-  /// 2+ browsers, none selected: "Choose a browser" glass.
-  chooseBrowser,
-
   /// Connected, waiting for the first `target`.
   waiting,
 
@@ -35,8 +32,6 @@ RemoteMode remoteMode(Ref ref) {
     case ConnectionPhase.offline:
     case ConnectionPhase.noBrowser:
       return RemoteMode.disconnected;
-    case ConnectionPhase.notSelected:
-      return RemoteMode.chooseBrowser;
     case ConnectionPhase.connected:
       break;
   }

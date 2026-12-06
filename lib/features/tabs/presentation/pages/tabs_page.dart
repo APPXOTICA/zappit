@@ -8,7 +8,7 @@ import 'package:zappit/core/realtime/command_bus.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/utils/haptic_utils.dart';
 import 'package:zappit/features/connection/connection_controller.dart';
-import 'package:zappit/features/connection/presentation/browser_picker.dart';
+import 'package:zappit/features/connection/presentation/connection_status_line.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
 import 'package:zappit/features/remote/presentation/widgets/mode_views.dart';
 import 'package:zappit/protocol/messages.dart';
@@ -107,12 +107,7 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
             child: Column(
               children: [
                 const SizedBox(height: AppTokens.space2),
-                ZpConnectionStatus(
-                  connected: status.isGreen,
-                  stateLabel: status.isGreen ? S.of(context).connected : S.of(context).notConnected,
-                  deviceLabel: status.selectedLabel ?? S.of(context).noBrowserSelected,
-                  onTap: status.browsers.isEmpty ? null : () => showBrowserPicker(context, ref),
-                ),
+                const ConnectionStatusLine(),
                 if (instanceId != null && status.canSendCommands) ...[
                   // The supported sites, as under "Nothing playing", then the open tabs.
                   const SizedBox(height: AppTokens.space6),
@@ -201,10 +196,8 @@ class _NoBrowser extends StatelessWidget {
     return Center(
       child: ZpEmptyState(
         icon: Icons.desktop_windows_outlined,
-        title: phase == ConnectionPhase.notSelected ? S.of(context).chooseBrowser : S.of(context).noBrowser,
-        message: phase == ConnectionPhase.notSelected
-            ? S.of(context).pickBrowserForTabs
-            : S.of(context).openBrowserForTabs,
+        title: S.of(context).noBrowser,
+        message: S.of(context).openBrowserForTabs,
       ),
     );
   }

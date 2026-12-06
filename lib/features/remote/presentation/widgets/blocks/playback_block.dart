@@ -1,7 +1,7 @@
 import 'package:flutter/scheduler.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/features/remote/controllers/playback_controller.dart';
 import 'package:zappit/features/remote/controllers/playback_math.dart';

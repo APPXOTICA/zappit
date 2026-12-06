@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -9,6 +12,7 @@ import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:zappit/core/analytics/analytics.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/constants/config.dart';
+import 'package:zappit/core/constants/strings.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
 part 'purchase_service.g.dart';
@@ -142,6 +146,7 @@ class PurchaseService {
         return PurchaseOutcome.failed;
       }
       unawaited(Analytics.event('pro_purchased', {'product': package.storeProduct.identifier}));
+      unawaited(_publishSalesPush(package.storeProduct.identifier));
       return PurchaseOutcome.purchased;
     } on PlatformException catch (e) {
       onStoreDone?.call();
@@ -207,5 +212,40 @@ class PurchaseService {
   void _reportUnavailable(String code, String? message) {
     debugPrint('Paywall unavailable: $code $message');
     unawaited(Analytics.event('paywall_unavailable', {'code': code, 'message': ?message}));
+  }
+
+  /// Developer's own sales push (same endpoint as sssurf): a new purchase
+  /// only, not a restore. "KR | iOS 26.1 | iPhone17,1 | yearly". Never fails
+  /// the purchase.
+  static const _salesPushEndpoint = 'https://publishsalespush-j45bwg4s5q-uc.a.run.app';
+
+  Future<void> _publishSalesPush(String product) async {
+    try {
+      final country = Platform.localeName.split(RegExp('[_-]')).skip(1).firstOrNull;
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+      final request = await client.postUrl(Uri.parse(_salesPushEndpoint));
+      request.headers.contentType = ContentType.json;
+      request.write(jsonEncode({
+        'title': Strings.appTitle,
+        'content': '$country | ${await _deviceInfo()} | ${product.split(':').first}',
+      }));
+      await (await request.close()).drain<void>();
+      client.close();
+    } catch (e) {
+      debugPrint('sales push failed: $e');
+    }
+  }
+
+  static Future<String> _deviceInfo() async {
+    final info = DeviceInfoPlugin();
+    if (Platform.isIOS) {
+      final ios = await info.iosInfo;
+      return 'iOS ${ios.systemVersion} | ${ios.utsname.machine}';
+    }
+    if (Platform.isAndroid) {
+      final android = await info.androidInfo;
+      return 'AOS ${android.version.sdkInt} | ${android.model}';
+    }
+    return 'unknown';
   }
 }

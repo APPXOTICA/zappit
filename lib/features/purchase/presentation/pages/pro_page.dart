@@ -24,6 +24,9 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// Zappit Pro paywall (design screen), selling the monthly and yearly packages
 /// of the current RevenueCat offering; only the yearly one has a free trial.
 /// Pro users get Customer Center instead.
+/// "Debug: act as Pro" switch (debug builds only). Hidden until asked for.
+const _showDebugPro = false;
+
 class ProPage extends ConsumerStatefulWidget {
   const ProPage({super.key});
 
@@ -31,6 +34,7 @@ class ProPage extends ConsumerStatefulWidget {
   static List<String> features(S s) => [
         s.proFeatureDedicatedControllers,
         s.proFeatureAllSpeeds,
+        s.proFeatureFrameDial,
         s.proFeatureVoiceBoost,
         s.proFeatureFullLoop,
         s.proFeatureAbLoop,
@@ -272,7 +276,8 @@ class _ProPageState extends ConsumerState<ProPage> {
                           ),
                         ],
                       ],
-                      if (kDebugMode) ...[
+                      // Hidden for now (user, 2026-12-06): set _showDebugPro to true to bring it back.
+                      if (kDebugMode && _showDebugPro) ...[
                         const SizedBox(height: AppTokens.space4),
                         ZpCluster(
                           padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4, vertical: 4),

@@ -1,14 +1,16 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
-import 'package:zappit/core/firebase/firebase_paths.dart';
-import 'package:zappit/core/firebase/session_repository.dart';
+import 'package:zappit/core/storage/preferences.dart';
 import 'package:zappit/protocol/json_utils.dart';
 import 'package:zappit/protocol/protocol.dart';
 
 part 'user_settings_repository.g.dart';
 
-/// Per-user settings in Firestore `users/{uid}.settings`.
+/// Remote settings, stored on this phone (SharedPreferences), not in the
+/// account: each phone keeps its own, and they don't change when the phone
+/// connects to another browser. Removed with the app.
 @immutable
 class UserSettings {
   const UserSettings({
@@ -115,37 +117,26 @@ class UserSettings {
   );
 }
 
-/// Live settings with optimistic local updates.
+/// This phone's settings.
 @Riverpod(keepAlive: true)
 class UserSettingsController extends _$UserSettingsController {
+  static const _key = 'remoteSettings';
+
   @override
   UserSettings build() {
-    final uid = ref.watch(currentUidProvider);
-    if (uid == null) return const UserSettings();
-
-    final sub = _doc(uid).snapshots().listen((snapshot) {
-      final data = snapshot.data();
-      if (data == null) return;
-      state = UserSettings.fromJson(asJsonMap(data['settings']));
-    }, onError: (Object e) => debugPrint('settings listen failed: $e'));
-    ref.onDispose(sub.cancel);
-    return const UserSettings();
+    final raw = ref.read(preferencesProvider).instance.getString(_key);
+    if (raw == null) return const UserSettings();
+    try {
+      return UserSettings.fromJson(asJsonMap(jsonDecode(raw)));
+    } catch (e) {
+      debugPrint('settings read failed: $e');
+      return const UserSettings();
+    }
   }
 
-  DocumentReference<Map<String, dynamic>> _doc(String uid) =>
-      FirebaseFirestore.instance.collection(FirebasePaths.users).doc(uid);
-
   Future<void> update(UserSettings next) async {
-    final previous = state;
     state = next;
-    final uid = ref.read(currentUidProvider);
-    if (uid == null) return;
-    try {
-      await _doc(uid).set({'settings': next.toJson()}, SetOptions(merge: true));
-    } catch (e) {
-      debugPrint('settings save failed: $e');
-      state = previous;
-    }
+    await ref.read(preferencesProvider).instance.setString(_key, jsonEncode(next.toJson()));
   }
 
   Future<void> setSeekInterval(int seconds) => update(state.copyWith(seekInterval: seconds));

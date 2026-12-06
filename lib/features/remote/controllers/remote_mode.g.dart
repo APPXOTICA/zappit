@@ -48,7 +48,7 @@ final class RemoteModeProvider
   }
 }
 
-String _$remoteModeHash() => r'd381baee6f1f70aefb9e858edd0f82bd55fb7dc5';
+String _$remoteModeHash() => r'7ed13f64955b3ffe697eef83c316ca492687ef5d';
 
 /// End screen overlay on top of [RemoteMode.playing] (YouTube).
 

@@ -1,7 +1,6 @@
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
 import 'package:zappit/features/connection/connection_controller.dart';
-import 'package:zappit/features/connection/presentation/browser_picker.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/remote_mode.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
@@ -11,8 +10,8 @@ import 'package:zappit/protocol/remote_command.dart';
 import 'package:zappit/shared/widgets/ds/ds.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
-/// The four glass covers (UI Strategies): Not connected, No browser selected,
-/// YouTube Up next, and Choose next video. Covers the remote, not the nav.
+/// The glass covers (UI Strategies): Not connected, YouTube Up next, and
+/// Choose next video. Covers the remote, not the nav.
 class GlassOverlay extends ConsumerWidget {
   const GlassOverlay({super.key});
 
@@ -23,7 +22,6 @@ class GlassOverlay extends ConsumerWidget {
 
     final Widget? child = switch (mode) {
       RemoteMode.disconnected => const _DisconnectedCard(key: ValueKey('disconnected')),
-      RemoteMode.chooseBrowser => const _ChooseBrowserCard(key: ValueKey('choose')),
       RemoteMode.playing => switch (endScreen) {
           EndScreenMode.upNext => const _UpNext(key: ValueKey('upnext')),
           EndScreenMode.pick => const _PickNext(key: ValueKey('pick')),
@@ -62,24 +60,6 @@ class _DisconnectedCard extends ConsumerWidget {
         // the computer, so no buttons (a new browser: More > Connect a browser).
         message: offline ? S.of(context).offlineMessage : S.of(context).noBrowserMessage,
         messageAlign: offline ? TextAlign.center : TextAlign.start,
-      ),
-    );
-  }
-}
-
-class _ChooseBrowserCard extends StatelessWidget {
-  const _ChooseBrowserCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        child: ZpDialogCard(
-          icon: Icons.desktop_windows_outlined,
-          title: S.of(context).chooseBrowser,
-          message: S.of(context).multipleBrowsersMessage,
-          children: [BrowserList(color: context.tokens.surface200)],
-        ),
       ),
     );
   }

@@ -8,15 +8,15 @@ part of 'user_settings_repository.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Live settings with optimistic local updates.
+/// This phone's settings.
 
 @ProviderFor(UserSettingsController)
 final userSettingsControllerProvider = UserSettingsControllerProvider._();
 
-/// Live settings with optimistic local updates.
+/// This phone's settings.
 final class UserSettingsControllerProvider
     extends $NotifierProvider<UserSettingsController, UserSettings> {
-  /// Live settings with optimistic local updates.
+  /// This phone's settings.
   UserSettingsControllerProvider._()
     : super(
         from: null,
@@ -45,9 +45,9 @@ final class UserSettingsControllerProvider
 }
 
 String _$userSettingsControllerHash() =>
-    r'e28b6c1553e219e22036d3336a84ce753d018134';
+    r'd3a4a9f4aaa833842b423141bb8593ce80410d1b';
 
-/// Live settings with optimistic local updates.
+/// This phone's settings.
 
 abstract class _$UserSettingsController extends $Notifier<UserSettings> {
   UserSettings build();

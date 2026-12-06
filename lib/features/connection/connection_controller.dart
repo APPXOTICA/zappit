@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/firebase/session_repository.dart';
 import 'package:zappit/core/realtime/zappit_channel.dart';
+import 'package:zappit/core/storage/preferences.dart';
 import 'package:zappit/protocol/messages.dart';
 
 part 'connection_controller.g.dart';
@@ -13,9 +14,6 @@ enum ConnectionPhase {
 
   /// No browser online on the channel. Red, "Can't reach a browser" glass.
   noBrowser,
-
-  /// Browsers online but none selected (2+). Green, "Choose a browser" glass.
-  notSelected,
 
   /// A selected browser is online. Green.
   connected,
@@ -28,14 +26,15 @@ class ConnectionStatus {
   final BrowserInstance? selected;
   final List<BrowserInstance> browsers;
 
-  bool get isGreen => phase == ConnectionPhase.connected || phase == ConnectionPhase.notSelected;
+  bool get isGreen => phase == ConnectionPhase.connected;
   bool get canSendCommands => phase == ConnectionPhase.connected && selected != null;
   String? get selectedLabel => selected?.displayName;
 }
 
 /// Combines the app's Ably connection, browser presence and the selected
-/// instance into one status. When exactly one browser is online and nothing
-/// valid is selected, it selects that browser (same rule as the extension).
+/// instance into one status. An account has one browser (the phone joins the
+/// browser's account), so there is nothing to choose: when the selection is
+/// empty or stale, the online browser is selected (same rule as the extension).
 @Riverpod(keepAlive: true)
 ConnectionStatus connectionStatus(Ref ref) {
   final connected = ref.watch(ablyConnectedProvider).value ?? false;
@@ -50,18 +49,36 @@ ConnectionStatus connectionStatus(Ref ref) {
     return ConnectionStatus(phase: ConnectionPhase.connected, selected: selected, browsers: browsers);
   }
 
-  if (browsers.length == 1) {
-    final only = browsers.single;
-    unawaited(ref
-        .read(sessionRepositoryProvider)
-        .selectIfVacant(only.instanceId, {for (final b in browsers) b.instanceId}));
-    // Show it as selected right away; the transaction confirms it.
-    return ConnectionStatus(phase: ConnectionPhase.connected, selected: only, browsers: browsers);
-  }
-
-  return ConnectionStatus(phase: ConnectionPhase.notSelected, browsers: browsers);
+  final only = browsers.first;
+  unawaited(ref
+      .read(sessionRepositoryProvider)
+      .selectIfVacant(only.instanceId, {for (final b in browsers) b.instanceId}));
+  // Show it as selected right away; the transaction confirms it.
+  return ConnectionStatus(phase: ConnectionPhase.connected, selected: only, browsers: browsers);
 }
 
 /// Instance id commands go to, or null.
 @Riverpod(keepAlive: true)
 String? targetInstanceId(Ref ref) => ref.watch(connectionStatusProvider).selected?.instanceId;
+
+/// Name of the browser this phone is connected to, kept on the phone so the
+/// status line shows it while the browser is offline too. Set when a QR scan
+/// connects and whenever the browser is online.
+@Riverpod(keepAlive: true)
+class PairedBrowserLabel extends _$PairedBrowserLabel {
+  static const _key = 'pairedBrowserLabel';
+
+  @override
+  String? build() {
+    ref.listen(connectionStatusProvider.select((s) => s.selectedLabel), (_, label) {
+      if (label != null) set(label);
+    });
+    return ref.read(connectionStatusProvider).selectedLabel ?? ref.read(preferencesProvider).instance.getString(_key);
+  }
+
+  void set(String label) {
+    if (label.isEmpty || label == state) return;
+    state = label;
+    ref.read(preferencesProvider).instance.setString(_key, label);
+  }
+}

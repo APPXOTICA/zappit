@@ -6,7 +6,7 @@ import 'package:zappit/core/barrel_files/ui_core.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/features/connection/connection_controller.dart';
-import 'package:zappit/features/connection/presentation/browser_picker.dart';
+import 'package:zappit/features/connection/presentation/connection_status_line.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/remote_mode.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
@@ -16,10 +16,13 @@ import 'package:zappit/shared/widgets/ds/ds.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
 /// Fixed header: top bar (remote settings · ‹ site badge › · open in app ·
-/// open link) and the connection pill. The arrows switch to the tab left or
+/// open link; the middle stays empty without a site to show) and the connection pill. The arrows switch to the tab left or
 /// right of the target tab.
 class RemoteHeader extends ConsumerWidget {
   const RemoteHeader({super.key});
+
+  /// Width between (and including) the tab arrows on a tablet.
+  static const _tabletSiteWidth = 320.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,7 +32,10 @@ class RemoteHeader extends ConsumerWidget {
     final controller = ref.read(remoteControllerProvider);
 
     final connected = status.phase == ConnectionPhase.connected;
-    final showSite = connected && target != null && target.site != Site.none;
+    // A target tab whose address the extension can't read (new tab,
+    // chrome://, web store) is `none` but still a tab: shown as "Web". No
+    // target tab (minimised window) or not connected: the middle stays empty.
+    final showSite = connected && target != null && target.tabId != null;
     final canOpenInApp = connected &&
         mode == RemoteMode.playing &&
         (target?.has(Capability.openInApp) ?? false);
@@ -54,22 +60,32 @@ class RemoteHeader extends ConsumerWidget {
                   ),
                 ),
                 if (showSite)
-                  // Not a Flexible: it would share the free space with the two
-                  // Expanded sides and push the row off centre. Each side keeps
-                  // room for two buttons.
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: math.max(0, constraints.maxWidth - 4 * AppTokens.targetMin)),
+                  // A fixed width, so the arrows stay put whatever the site
+                  // name's length (repeated taps land on the same spot). Phone:
+                  // all the room between the side buttons (each side keeps
+                  // room for two). Tablet: [_tabletSiteWidth], as wide would
+                  // put the arrows too far apart.
+                  SizedBox(
+                    width: math.max(
+                      0,
+                      context.isTablet
+                          ? math.min(_tabletSiteWidth, constraints.maxWidth - 4 * AppTokens.targetMin)
+                          : constraints.maxWidth - 4 * AppTokens.targetMin,
+                    ),
                     child: Row(
-                      mainAxisSize: MainAxisSize.min,
                       children: [
                         _TabArrow(right: false, enabled: target.hasLeftTab, onPressed: () => controller.switchTab(right: false)),
-                        Flexible(child: ZpSiteBadge(site: target.site)),
+                        Expanded(
+                          child: Center(
+                            child: target.site == Site.none
+                                ? const ZpSiteBadge(site: Site.generic)
+                                : ZpSiteBadge(site: target.site, host: target.host, favIconUrl: target.favIconUrl),
+                          ),
+                        ),
                         _TabArrow(right: true, enabled: target.hasRightTab, onPressed: () => controller.switchTab(right: true)),
                       ],
                     ),
-                  )
-                else
-                  Text('Zappit', style: AppText.heading.copyWith(color: context.tokens.ink)),
+                  ),
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -102,17 +118,7 @@ class RemoteHeader extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 4),
-        ZpConnectionStatus(
-          connected: status.isGreen,
-          stateLabel: status.isGreen ? S.of(context).connected : S.of(context).notConnected,
-          deviceLabel: switch (status.phase) {
-            ConnectionPhase.connected => status.selectedLabel,
-            ConnectionPhase.notSelected => S.of(context).noBrowserSelected,
-            ConnectionPhase.noBrowser => S.of(context).noBrowserOnlineShort,
-            ConnectionPhase.offline => S.of(context).offline,
-          },
-          onTap: status.browsers.isEmpty ? null : () => showBrowserPicker(context, ref),
-        ),
+        const ConnectionStatusLine(),
       ],
     );
   }

@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/features/sites/supported_sites.dart';

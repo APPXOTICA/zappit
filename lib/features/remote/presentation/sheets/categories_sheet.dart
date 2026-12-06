@@ -1,4 +1,4 @@
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/core/utils/app_notice.dart';
 import 'package:zappit/features/purchase/pro_sheet.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';

@@ -226,7 +226,7 @@ class _RemoteStack extends ConsumerWidget {
       RemoteMode.nothing => const SizedBox.shrink(),
       RemoteMode.waiting => const _Waiting(),
       // Behind the glass: keep the shape of the remote.
-      RemoteMode.disconnected || RemoteMode.chooseBrowser => const _PlaceholderBlocks(),
+      RemoteMode.disconnected => const _PlaceholderBlocks(),
     };
 
     // Home: the card centered in the space above the d-pad, which stays at the

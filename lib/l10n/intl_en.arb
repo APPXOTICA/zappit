@@ -96,14 +96,6 @@
   "@privacyPolicy": {
     "description": "Link and page title."
   },
-  "noBrowserOnline": "No browser is online.",
-  "@noBrowserOnline": {
-    "description": "Browser list when no browser with the extension is online."
-  },
-  "browsers": "Browsers",
-  "@browsers": {
-    "description": "Title of the browser picker sheet."
-  },
   "proFeatureDedicatedControllers": "Unlock dedicated controllers",
   "@proFeatureDedicatedControllers": {
     "description": "Pro page feature list."
@@ -111,6 +103,10 @@
   "proFeatureAllSpeeds": "All playback speeds",
   "@proFeatureAllSpeeds": {
     "description": "Pro page feature list."
+  },
+  "proFeatureFrameDial": "Frame-by-frame dial",
+  "@proFeatureFrameDial": {
+    "description": "Pro page feature list: the frame dial on the playback block (turn it to step the paused video one frame at a time)."
   },
   "proFeatureVoiceBoost": "Unlimited Voice Boost",
   "@proFeatureVoiceBoost": {
@@ -128,7 +124,7 @@
   "@storeUnavailable": {
     "description": "Snackbar: the app store products could not be loaded."
   },
-  "welcomeToPro": "Welcome to {proName}",
+  "welcomeToPro": "🎉 Welcome to {proName} 🤗",
   "@welcomeToPro": {
     "description": "Snackbar after buying. proName: \"Zappit Pro\".",
     "placeholders": {
@@ -846,9 +842,9 @@
   "@cantReachBrowser": {
     "description": "Remote overlay title: no browser is connected."
   },
-  "connectBrowser": "Connect a browser",
+  "connectBrowser": "Connect a new browser",
   "@connectBrowser": {
-    "description": "More tab row: opens the camera to scan the QR code in a browser's Zappit popup (adds that browser; the remote switches to it)."
+    "description": "More tab row: opens the camera to scan the QR code in another browser's Zappit popup. The phone moves to that browser (it leaves the one it is connected to now)."
   },
   "offlineMessage": "Check your internet connection. Zappit reconnects on its own.",
   "@offlineMessage": {
@@ -857,14 +853,6 @@
   "noBrowserMessage": "1. Open your connected browser on your computer.\n2. If it doesn't connect, click the Zappit icon in the top toolbar of your browser.",
   "@noBrowserMessage": {
     "description": "Remote overlay message (two numbered steps, one per line) when none of this phone's connected browsers is online (closed or asleep). Clicking the icon also wakes a browser that rested after 60 days without the app."
-  },
-  "chooseBrowser": "Choose a browser",
-  "@chooseBrowser": {
-    "description": "Title: pick which browser the remote controls."
-  },
-  "multipleBrowsersMessage": "Multiple browsers are online. Pick the one this remote should control.",
-  "@multipleBrowsersMessage": {
-    "description": "Message under \"Choose a browser\"."
   },
   "upNextCountdown": "Up next · plays in {count} s",
   "@upNextCountdown": {
@@ -1012,17 +1000,25 @@
   "@notConnected": {
     "description": "Connection status."
   },
-  "noBrowserSelected": "No browser selected",
-  "@noBrowserSelected": {
-    "description": "Connection status detail."
+  "statusConnectedTo": "Connected to {browser}",
+  "@statusConnectedTo": {
+    "description": "Screen reader label of the connection status line at the top of Remote and Tabs: this phone can control the browser now.",
+    "placeholders": {
+      "browser": {
+        "type": "String",
+        "example": "Chrome · Mac"
+      }
+    }
   },
-  "noBrowserOnlineShort": "No browser online",
-  "@noBrowserOnlineShort": {
-    "description": "Connection status detail."
-  },
-  "offline": "Offline",
-  "@offline": {
-    "description": "Connection status detail."
+  "statusNotConnectedTo": "Not connected to {browser}",
+  "@statusNotConnectedTo": {
+    "description": "Screen reader label of the connection status line: the browser this phone is connected to is offline or unreachable right now.",
+    "placeholders": {
+      "browser": {
+        "type": "String",
+        "example": "Chrome · Mac"
+      }
+    }
   },
   "nextTab": "Next tab",
   "@nextTab": {
@@ -1291,10 +1287,6 @@
   "@noBrowser": {
     "description": "Tabs screen title when no browser is online."
   },
-  "pickBrowserForTabs": "Pick the browser this remote should control to see its tabs.",
-  "@pickBrowserForTabs": {
-    "description": "Tabs screen message."
-  },
   "openBrowserForTabs": "Open your browser with the Zappit extension to see its tabs.",
   "@openBrowserForTabs": {
     "description": "Tabs screen message."
@@ -1422,7 +1414,7 @@
   "@pairCodeInvalid": {
     "description": "Top notice: the scanned QR code is unknown (e.g. replaced by a newer one)."
   },
-  "pairPhoneLimit": "This computer already has 3 phones connected. Open Zappit on one of your other connected phones and tap 'Disconnect this phone' in 'More'. If you no longer have that phone, open the Zappit extension on your computer and click 'Settings' > 'Reset'.",
+  "pairPhoneLimit": "This computer already has 5 phones connected. Open Zappit on one of your other connected phones and tap 'Disconnect this phone' in 'More'. If you no longer have that phone, open the Zappit extension on your computer and click 'Settings' > 'Reset'.",
   "@pairPhoneLimit": {
     "description": "Top notice: the account already has the maximum number of phones."
   },
@@ -1452,19 +1444,13 @@
       }
     }
   },
-  "browsersDisconnected": "Disconnected from {browsers}",
-  "@browsersDisconnected": {
-    "description": "Dialog title, once: another phone scanned the QR of a browser this phone used. browsers: browser names joined by commas.",
-    "placeholders": {
-      "browsers": {
-        "type": "String",
-        "example": "Chrome · Mac"
-      }
-    }
+  "switchBrowserMessage": "Connecting to a new browser will disconnect this phone from its current browser.",
+  "@switchBrowserMessage": {
+    "description": "Dialog before a QR scan connects this phone to another browser: the phone leaves the browser it is connected to now."
   },
-  "browsersDisconnectedBody": "Another phone connected to it. To use it again, scan the QR code on that computer.",
-  "@browsersDisconnectedBody": {
-    "description": "Dialog message under browsersDisconnected: why it happened and how to get it back."
+  "switchBrowserConnect": "Connect",
+  "@switchBrowserConnect": {
+    "description": "Button of the switchBrowserMessage dialog: connect to the new browser."
   },
   "phoneName": "Phone name",
   "@phoneName": {

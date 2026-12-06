@@ -1,5 +1,5 @@
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
-import 'package:zappit/core/firebase/user_settings_repository.dart';
+import 'package:zappit/core/storage/user_settings_repository.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/protocol/protocol.dart';
 
@@ -15,7 +15,7 @@ extension SiteHome on Site {
       };
 }
 
-/// The user's favorite sites in their order (Firestore `users/{uid}.settings.favoriteSites`).
+/// The user's favorite sites in their order (this phone's settings, `UserSettings.favoriteSites`).
 List<Site> watchFavoriteSites(WidgetRef ref) => ref.watch(userSettingsControllerProvider.select((s) => s.favoriteSites));
 
 /// Opens the site's home in a new tab of the selected browser.

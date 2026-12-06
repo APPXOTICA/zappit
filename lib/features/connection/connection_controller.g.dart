@@ -9,15 +9,17 @@ part of 'connection_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Combines the app's Ably connection, browser presence and the selected
-/// instance into one status. When exactly one browser is online and nothing
-/// valid is selected, it selects that browser (same rule as the extension).
+/// instance into one status. An account has one browser (the phone joins the
+/// browser's account), so there is nothing to choose: when the selection is
+/// empty or stale, the online browser is selected (same rule as the extension).
 
 @ProviderFor(connectionStatus)
 final connectionStatusProvider = ConnectionStatusProvider._();
 
 /// Combines the app's Ably connection, browser presence and the selected
-/// instance into one status. When exactly one browser is online and nothing
-/// valid is selected, it selects that browser (same rule as the extension).
+/// instance into one status. An account has one browser (the phone joins the
+/// browser's account), so there is nothing to choose: when the selection is
+/// empty or stale, the online browser is selected (same rule as the extension).
 
 final class ConnectionStatusProvider
     extends
@@ -28,8 +30,9 @@ final class ConnectionStatusProvider
         >
     with $Provider<ConnectionStatus> {
   /// Combines the app's Ably connection, browser presence and the selected
-  /// instance into one status. When exactly one browser is online and nothing
-  /// valid is selected, it selects that browser (same rule as the extension).
+  /// instance into one status. An account has one browser (the phone joins the
+  /// browser's account), so there is nothing to choose: when the selection is
+  /// empty or stale, the online browser is selected (same rule as the extension).
   ConnectionStatusProvider._()
     : super(
         from: null,
@@ -63,7 +66,7 @@ final class ConnectionStatusProvider
   }
 }
 
-String _$connectionStatusHash() => r'620d4e1894c16e91e7e68dd824221dfb82450365';
+String _$connectionStatusHash() => r'73c4d1ee611ad24584d2f895ace1c6bd9f0a85f3';
 
 /// Instance id commands go to, or null.
 
@@ -110,3 +113,70 @@ final class TargetInstanceIdProvider
 }
 
 String _$targetInstanceIdHash() => r'1c6d31e0e9776af8b0ebeef396e74aae38baabf9';
+
+/// Name of the browser this phone is connected to, kept on the phone so the
+/// status line shows it while the browser is offline too. Set when a QR scan
+/// connects and whenever the browser is online.
+
+@ProviderFor(PairedBrowserLabel)
+final pairedBrowserLabelProvider = PairedBrowserLabelProvider._();
+
+/// Name of the browser this phone is connected to, kept on the phone so the
+/// status line shows it while the browser is offline too. Set when a QR scan
+/// connects and whenever the browser is online.
+final class PairedBrowserLabelProvider
+    extends $NotifierProvider<PairedBrowserLabel, String?> {
+  /// Name of the browser this phone is connected to, kept on the phone so the
+  /// status line shows it while the browser is offline too. Set when a QR scan
+  /// connects and whenever the browser is online.
+  PairedBrowserLabelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pairedBrowserLabelProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$pairedBrowserLabelHash();
+
+  @$internal
+  @override
+  PairedBrowserLabel create() => PairedBrowserLabel();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String?>(value),
+    );
+  }
+}
+
+String _$pairedBrowserLabelHash() =>
+    r'02e81475427c5d96f5dcfe88262c04b54a5587a7';
+
+/// Name of the browser this phone is connected to, kept on the phone so the
+/// status line shows it while the browser is offline too. Set when a QR scan
+/// connects and whenever the browser is online.
+
+abstract class _$PairedBrowserLabel extends $Notifier<String?> {
+  String? build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<String?, String?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<String?, String?>,
+              String?,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

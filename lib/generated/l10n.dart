@@ -285,26 +285,6 @@ class S {
     );
   }
 
-  /// `No browser is online.`
-  String get noBrowserOnline {
-    return Intl.message(
-      'No browser is online.',
-      name: 'noBrowserOnline',
-      desc: 'Browser list when no browser with the extension is online.',
-      args: [],
-    );
-  }
-
-  /// `Browsers`
-  String get browsers {
-    return Intl.message(
-      'Browsers',
-      name: 'browsers',
-      desc: 'Title of the browser picker sheet.',
-      args: [],
-    );
-  }
-
   /// `Unlock dedicated controllers`
   String get proFeatureDedicatedControllers {
     return Intl.message(
@@ -321,6 +301,16 @@ class S {
       'All playback speeds',
       name: 'proFeatureAllSpeeds',
       desc: 'Pro page feature list.',
+      args: [],
+    );
+  }
+
+  /// `Frame-by-frame dial`
+  String get proFeatureFrameDial {
+    return Intl.message(
+      'Frame-by-frame dial',
+      name: 'proFeatureFrameDial',
+      desc: 'Pro page feature list: the frame dial on the playback block (turn it to step the paused video one frame at a time).',
       args: [],
     );
   }
@@ -365,10 +355,10 @@ class S {
     );
   }
 
-  /// `Welcome to {proName}`
+  /// `🎉 Welcome to {proName} 🤗`
   String welcomeToPro(String proName) {
     return Intl.message(
-      'Welcome to $proName',
+      '🎉 Welcome to $proName 🤗',
       name: 'welcomeToPro',
       desc: 'Snackbar after buying. proName: "Zappit Pro".',
       args: [proName],
@@ -1770,12 +1760,12 @@ class S {
     );
   }
 
-  /// `Connect a browser`
+  /// `Connect a new browser`
   String get connectBrowser {
     return Intl.message(
-      'Connect a browser',
+      'Connect a new browser',
       name: 'connectBrowser',
-      desc: 'More tab row: opens the camera to scan the QR code in a browser\'s Zappit popup (adds that browser; the remote switches to it).',
+      desc: 'More tab row: opens the camera to scan the QR code in another browser\'s Zappit popup. The phone moves to that browser (it leaves the one it is connected to now).',
       args: [],
     );
   }
@@ -1796,26 +1786,6 @@ class S {
       '1. Open your connected browser on your computer.\n2. If it doesn\'t connect, click the Zappit icon in the top toolbar of your browser.',
       name: 'noBrowserMessage',
       desc: 'Remote overlay message (two numbered steps, one per line) when none of this phone\'s connected browsers is online (closed or asleep). Clicking the icon also wakes a browser that rested after 60 days without the app.',
-      args: [],
-    );
-  }
-
-  /// `Choose a browser`
-  String get chooseBrowser {
-    return Intl.message(
-      'Choose a browser',
-      name: 'chooseBrowser',
-      desc: 'Title: pick which browser the remote controls.',
-      args: [],
-    );
-  }
-
-  /// `Multiple browsers are online. Pick the one this remote should control.`
-  String get multipleBrowsersMessage {
-    return Intl.message(
-      'Multiple browsers are online. Pick the one this remote should control.',
-      name: 'multipleBrowsersMessage',
-      desc: 'Message under "Choose a browser".',
       args: [],
     );
   }
@@ -2160,33 +2130,23 @@ class S {
     );
   }
 
-  /// `No browser selected`
-  String get noBrowserSelected {
+  /// `Connected to {browser}`
+  String statusConnectedTo(String browser) {
     return Intl.message(
-      'No browser selected',
-      name: 'noBrowserSelected',
-      desc: 'Connection status detail.',
-      args: [],
+      'Connected to $browser',
+      name: 'statusConnectedTo',
+      desc: 'Screen reader label of the connection status line at the top of Remote and Tabs: this phone can control the browser now.',
+      args: [browser],
     );
   }
 
-  /// `No browser online`
-  String get noBrowserOnlineShort {
+  /// `Not connected to {browser}`
+  String statusNotConnectedTo(String browser) {
     return Intl.message(
-      'No browser online',
-      name: 'noBrowserOnlineShort',
-      desc: 'Connection status detail.',
-      args: [],
-    );
-  }
-
-  /// `Offline`
-  String get offline {
-    return Intl.message(
-      'Offline',
-      name: 'offline',
-      desc: 'Connection status detail.',
-      args: [],
+      'Not connected to $browser',
+      name: 'statusNotConnectedTo',
+      desc: 'Screen reader label of the connection status line: the browser this phone is connected to is offline or unreachable right now.',
+      args: [browser],
     );
   }
 
@@ -2767,16 +2727,6 @@ class S {
     );
   }
 
-  /// `Pick the browser this remote should control to see its tabs.`
-  String get pickBrowserForTabs {
-    return Intl.message(
-      'Pick the browser this remote should control to see its tabs.',
-      name: 'pickBrowserForTabs',
-      desc: 'Tabs screen message.',
-      args: [],
-    );
-  }
-
   /// `Open your browser with the Zappit extension to see its tabs.`
   String get openBrowserForTabs {
     return Intl.message(
@@ -3058,10 +3008,10 @@ class S {
     );
   }
 
-  /// `This computer already has 3 phones connected. Open Zappit on one of your other connected phones and tap 'Disconnect this phone' in 'More'. If you no longer have that phone, open the Zappit extension on your computer and click 'Settings' > 'Reset'.`
+  /// `This computer already has 5 phones connected. Open Zappit on one of your other connected phones and tap 'Disconnect this phone' in 'More'. If you no longer have that phone, open the Zappit extension on your computer and click 'Settings' > 'Reset'.`
   String get pairPhoneLimit {
     return Intl.message(
-      'This computer already has 3 phones connected. Open Zappit on one of your other connected phones and tap \'Disconnect this phone\' in \'More\'. If you no longer have that phone, open the Zappit extension on your computer and click \'Settings\' > \'Reset\'.',
+      'This computer already has 5 phones connected. Open Zappit on one of your other connected phones and tap \'Disconnect this phone\' in \'More\'. If you no longer have that phone, open the Zappit extension on your computer and click \'Settings\' > \'Reset\'.',
       name: 'pairPhoneLimit',
       desc: 'Top notice: the account already has the maximum number of phones.',
       args: [],
@@ -3118,22 +3068,22 @@ class S {
     );
   }
 
-  /// `Disconnected from {browsers}`
-  String browsersDisconnected(String browsers) {
+  /// `Connecting to a new browser will disconnect this phone from its current browser.`
+  String get switchBrowserMessage {
     return Intl.message(
-      'Disconnected from $browsers',
-      name: 'browsersDisconnected',
-      desc: 'Dialog title, once: another phone scanned the QR of a browser this phone used. browsers: browser names joined by commas.',
-      args: [browsers],
+      'Connecting to a new browser will disconnect this phone from its current browser.',
+      name: 'switchBrowserMessage',
+      desc: 'Dialog before a QR scan connects this phone to another browser: the phone leaves the browser it is connected to now.',
+      args: [],
     );
   }
 
-  /// `Another phone connected to it. To use it again, scan the QR code on that computer.`
-  String get browsersDisconnectedBody {
+  /// `Connect`
+  String get switchBrowserConnect {
     return Intl.message(
-      'Another phone connected to it. To use it again, scan the QR code on that computer.',
-      name: 'browsersDisconnectedBody',
-      desc: 'Dialog message under browsersDisconnected: why it happened and how to get it back.',
+      'Connect',
+      name: 'switchBrowserConnect',
+      desc: 'Button of the switchBrowserMessage dialog: connect to the new browser.',
       args: [],
     );
   }

@@ -10,6 +10,8 @@ final class TargetInfo {
     this.page = PageKind.other,
     this.isShortForm = false,
     this.title,
+    this.host,
+    this.favIconUrl,
     this.hasMedia = false,
     this.capabilities = const {},
     this.hasLeftTab = false,
@@ -23,6 +25,11 @@ final class TargetInfo {
   final PageKind page;
   final bool isShortForm;
   final String? title;
+
+  /// Domain without `www.` (`tving.com`) and the tab's favicon: the header
+  /// shows them for a [Site.generic] page. Missing from older extensions.
+  final String? host;
+  final String? favIconUrl;
   final bool hasMedia;
   final Set<Capability> capabilities;
 
@@ -40,6 +47,8 @@ final class TargetInfo {
     page: page,
     isShortForm: isShortForm,
     title: title,
+    host: host,
+    favIconUrl: favIconUrl,
     hasMedia: hasMedia,
     capabilities: capabilities,
     hasLeftTab: hasLeftTab,
@@ -59,6 +68,8 @@ final class TargetInfo {
       page: PageKind.fromName(asString(json['page'])),
       isShortForm: asBool(json['isShortForm']),
       title: asString(json['title']),
+      host: asString(json['host']),
+      favIconUrl: asString(json['favIconUrl']),
       hasMedia: asBool(json['hasMedia']),
       capabilities: asJsonList(json['capabilities'])
           .map((c) => Capability.fromWire(asString(c)))

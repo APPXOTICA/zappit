@@ -26,96 +26,98 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(browser) => "${browser} から応答がありません。ブラウザが開いているか確認してください。";
 
-  static String m3(browsers) => "${browsers} との接続が解除されました";
+  static String m3(name) => "チャンネル：${name}";
 
-  static String m4(name) => "チャンネル：${name}";
+  static String m4(current, total) => "チャプター ${current}/${total}";
 
-  static String m5(current, total) => "チャプター ${current}/${total}";
+  static String m5(browser) => "${browser} に接続しました";
 
-  static String m6(browser) => "${browser} に接続しました";
+  static String m6(count) => "${count}秒進む";
 
-  static String m7(count) => "${count}秒進む";
+  static String m7(count) => "${count}日間の無料トライアル";
 
-  static String m8(count) => "${count}日間の無料トライアル";
+  static String m8(count) => "${count}か月間の無料トライアル";
 
-  static String m9(count) => "${count}か月間の無料トライアル";
+  static String m9(count) => "${count}週間の無料トライアル";
 
-  static String m10(count) => "${count}週間の無料トライアル";
+  static String m10(count) => "${count}年間の無料トライアル";
 
-  static String m11(count) => "${count}年間の無料トライアル";
+  static String m11(price) => "月あたりわずか ${price}";
 
-  static String m12(price) => "月あたりわずか ${price}";
+  static String m12(count) => "${count}分";
 
-  static String m13(count) => "${count}分";
+  static String m13(time) => "${time} 後にコードを更新";
 
-  static String m14(time) => "${time} 後にコードを更新";
+  static String m14(url) => "パソコンのブラウザで ${url} を開いて、Zappit 拡張機能をインストールしてください。";
 
-  static String m15(url) => "パソコンのブラウザで ${url} を開いて、Zappit 拡張機能をインストールしてください。";
+  static String m15(current, total) => "${current} / ${total}";
 
-  static String m16(current, total) => "${current} / ${total}";
+  static String m16(current, total) => "ステップ ${current}/${total}";
 
-  static String m17(current, total) => "ステップ ${current}/${total}";
+  static String m17(site) => "${site} を開く";
 
-  static String m18(site) => "${site} を開く";
+  static String m18(browser) => "${browser} で開きました";
 
-  static String m19(browser) => "${browser} で開きました";
+  static String m19(browser) => "${browser} で開いています…";
 
-  static String m20(browser) => "${browser} で開いています…";
+  static String m20(price) => "${price} / 月";
 
-  static String m21(price) => "${price} / 月";
+  static String m21(price) => "${price} / 年";
 
-  static String m22(price) => "${price} / 年";
-
-  static String m23(date) =>
+  static String m22(date) =>
       "Pro の無料お試しは ${date} までです。終了前に登録すると、すべての Pro 機能をそのまま使い続けられます。";
 
-  static String m24(proName) =>
+  static String m23(proName) =>
       "Pro のお試し期間が終了しました。${proName} ですべての Pro 機能を使い続けましょう。";
 
-  static String m25(days) =>
+  static String m24(days) =>
       "Zappit Pro のすべての機能を ${days} 日間無料でお試しいただけます。自動で課金されることはなく、完全無料です。";
 
-  static String m26(date) => "${date} まで Pro お試し中";
+  static String m25(date) => "${date} まで Pro お試し中";
 
-  static String m27(proName) => "${proName} を復元しました";
+  static String m26(proName) => "${proName} を復元しました";
 
-  static String m28(site) => "${site} をお気に入りから外す";
+  static String m27(site) => "${site} をお気に入りから外す";
 
-  static String m29(site) => "${site} をお気に入りから外しました";
+  static String m28(site) => "${site} をお気に入りから外しました";
 
-  static String m30(site) => "${site} を並べ替え";
+  static String m29(site) => "${site} を並べ替え";
 
-  static String m31(percent) => "${percent}% お得";
+  static String m30(percent) => "${percent}% お得";
 
-  static String m32(number) => "シーズン ${number}";
+  static String m31(number) => "シーズン ${number}";
 
-  static String m33(count) => "${count}秒";
+  static String m32(count) => "${count}秒";
 
-  static String m34(site) => "${site} の設定";
+  static String m33(site) => "${site} の設定";
 
-  static String m35(count) => "1倍速に戻りました。無料ユーザーはこの速度を ${count} 秒間使えます。";
+  static String m34(count) => "1倍速に戻りました。無料ユーザーはこの速度を ${count} 秒間使えます。";
 
-  static String m36(price, date) =>
+  static String m35(browser) => "${browser} に接続中";
+
+  static String m36(browser) => "${browser} に未接続";
+
+  static String m37(price, date) =>
       "無料トライアルは明日終了します。${date} に ${price} が請求されます。続ける予定がない場合は、それまでにサブスクリプションを解約してください。";
 
-  static String m37(price) => "無料トライアル後、年額 ${price} です。";
+  static String m38(price) => "無料トライアル後、年額 ${price} です。";
 
-  static String m38(count, price) => "${count}日間の無料トライアル後、年額 ${price} です。";
+  static String m39(count, price) => "${count}日間の無料トライアル後、年額 ${price} です。";
 
-  static String m39(count, price) => "${count}か月間の無料トライアル後、年額 ${price} です。";
+  static String m40(count, price) => "${count}か月間の無料トライアル後、年額 ${price} です。";
 
-  static String m40(count, price) => "${count}年間の無料トライアル後、年額 ${price} です。";
+  static String m41(count, price) => "${count}年間の無料トライアル後、年額 ${price} です。";
 
-  static String m41(count) => "次の動画 · ${count} 秒後に再生";
+  static String m42(count) => "次の動画 · ${count} 秒後に再生";
 
-  static String m42(count) => "Voice Boost お試し中、残り ${count} 秒";
+  static String m43(count) => "Voice Boost お試し中、残り ${count} 秒";
 
-  static String m43(count) =>
+  static String m44(count) =>
       "Voice Boost がオフになりました。無料ユーザーは Voice Boost を ${count} 秒間使えます。";
 
-  static String m44(proName) => "${proName} にアップグレードしました";
+  static String m45(proName) => "🎉 ${proName} にアップグレードしました 🤗";
 
-  static String m45(number) => "ウィンドウ ${number}";
+  static String m46(number) => "ウィンドウ ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -135,11 +137,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "backSeconds": m1,
     "browserDidNotAnswer": m2,
     "browserNotResponding": MessageLookupByLibrary.simpleMessage("ブラウザが応答しません"),
-    "browsers": MessageLookupByLibrary.simpleMessage("ブラウザ"),
-    "browsersDisconnected": m3,
-    "browsersDisconnectedBody": MessageLookupByLibrary.simpleMessage(
-      "別のスマホがそのブラウザに接続しました。再接続するには、そのパソコンの QR コードを読み取ってください。",
-    ),
     "cameraDenied": MessageLookupByLibrary.simpleMessage(
       "コードを読み取るには、設定でカメラへのアクセスを許可してください。",
     ),
@@ -160,8 +157,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "categoryFavoritesEmptyHint": MessageLookupByLibrary.simpleMessage(
       "カテゴリの星をタップするとここに追加されます。",
     ),
-    "channelLabel": m4,
-    "chapterPosition": m5,
+    "channelLabel": m3,
+    "chapterPosition": m4,
     "chapters": MessageLookupByLibrary.simpleMessage("チャプター"),
     "chaptersDuringAd": MessageLookupByLibrary.simpleMessage(
       "広告中はチャプターを移動できません",
@@ -172,16 +169,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "checkConnectionShort": MessageLookupByLibrary.simpleMessage(
       "接続を確認して、もう一度お試しください。",
     ),
-    "chooseBrowser": MessageLookupByLibrary.simpleMessage("ブラウザを選択"),
     "chooseNextVideo": MessageLookupByLibrary.simpleMessage("次の動画を選ぶ"),
     "clear": MessageLookupByLibrary.simpleMessage("消去"),
     "close": MessageLookupByLibrary.simpleMessage("閉じる"),
-    "connectBrowser": MessageLookupByLibrary.simpleMessage("ブラウザを接続"),
+    "connectBrowser": MessageLookupByLibrary.simpleMessage("新しいブラウザを接続"),
     "connectBrowserFirst": MessageLookupByLibrary.simpleMessage(
       "先にブラウザに接続してください",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("接続済み"),
-    "connectedTo": m6,
+    "connectedTo": m5,
     "contactUs": MessageLookupByLibrary.simpleMessage("お問い合わせ"),
     "contactUsKeepInfo": MessageLookupByLibrary.simpleMessage(
       "以下の情報は削除しないでください。",
@@ -239,13 +235,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "favoritesEmptyHint": MessageLookupByLibrary.simpleMessage(
       "サイトの星をタップするとここに追加されます。",
     ),
-    "forwardSeconds": m7,
+    "forwardSeconds": m6,
     "frameByFrame": MessageLookupByLibrary.simpleMessage("コマ送り"),
     "freeTrial": MessageLookupByLibrary.simpleMessage("無料トライアル"),
-    "freeTrialDays": m8,
-    "freeTrialMonths": m9,
-    "freeTrialWeeks": m10,
-    "freeTrialYears": m11,
+    "freeTrialDays": m7,
+    "freeTrialMonths": m8,
+    "freeTrialWeeks": m9,
+    "freeTrialYears": m10,
     "fullPowerUnlocked": MessageLookupByLibrary.simpleMessage(
       "すべての機能が解放されています",
     ),
@@ -254,7 +250,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gotIt": MessageLookupByLibrary.simpleMessage("OK"),
     "hideChat": MessageLookupByLibrary.simpleMessage("チャットを非表示"),
     "home": MessageLookupByLibrary.simpleMessage("ホーム"),
-    "justPerMonth": m12,
+    "justPerMonth": m11,
     "largerCaptions": MessageLookupByLibrary.simpleMessage("字幕を大きく"),
     "lastVideoInPlaylist": MessageLookupByLibrary.simpleMessage(
       "再生リストの最後の動画です",
@@ -272,7 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loopOn": MessageLookupByLibrary.simpleMessage("リピート オン"),
     "loopStart": MessageLookupByLibrary.simpleMessage("リピート開始位置"),
     "manageSubscription": MessageLookupByLibrary.simpleMessage("サブスクリプションを管理"),
-    "minutesShort": m13,
+    "minutesShort": m12,
     "mixCantRepeat": MessageLookupByLibrary.simpleMessage(
       "この再生リストは新しい動画が次々と再生されるため、リピートできません",
     ),
@@ -280,9 +276,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "この再生リストは新しい動画が次々と再生されるため、シャッフルできません",
     ),
     "monthly": MessageLookupByLibrary.simpleMessage("月額"),
-    "multipleBrowsersMessage": MessageLookupByLibrary.simpleMessage(
-      "複数のブラウザがオンラインです。このリモコンで操作するブラウザを選んでください。",
-    ),
     "mute": MessageLookupByLibrary.simpleMessage("ミュート"),
     "nextChapter": MessageLookupByLibrary.simpleMessage("次のチャプター"),
     "nextEpisode": MessageLookupByLibrary.simpleMessage("次のエピソード"),
@@ -296,13 +289,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "noBrowserMessage": MessageLookupByLibrary.simpleMessage(
       "1. パソコンで接続済みのブラウザを開いてください。\n2. 接続されない場合は、ブラウザ上部のツールバーにある Zappit アイコンをクリックしてください。",
     ),
-    "noBrowserOnline": MessageLookupByLibrary.simpleMessage(
-      "オンラインのブラウザがありません。",
-    ),
-    "noBrowserOnlineShort": MessageLookupByLibrary.simpleMessage(
-      "オンラインのブラウザなし",
-    ),
-    "noBrowserSelected": MessageLookupByLibrary.simpleMessage("ブラウザ未選択"),
     "noCategoriesFound": MessageLookupByLibrary.simpleMessage("カテゴリが見つかりません"),
     "noLinkInShare": MessageLookupByLibrary.simpleMessage(
       "共有された内容にリンクが見つかりません",
@@ -332,14 +318,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "obAnimAdded": MessageLookupByLibrary.simpleMessage("追加済み"),
     "obAnimConnectComputer": MessageLookupByLibrary.simpleMessage("パソコンに接続"),
     "obAnimConnectPhone": MessageLookupByLibrary.simpleMessage("スマホを接続"),
-    "obAnimNewCode": m14,
+    "obAnimNewCode": m13,
     "obAnimRemoteConnected": MessageLookupByLibrary.simpleMessage("リモコン接続済み"),
     "obAnimScanCode": MessageLookupByLibrary.simpleMessage(
       "スマホの Zappit アプリでこのコードを読み取ってください。",
     ),
     "obAnimTagline": MessageLookupByLibrary.simpleMessage("マウスはもういらない。"),
     "obAnimYourPhones": MessageLookupByLibrary.simpleMessage("接続済みのスマホ"),
-    "offline": MessageLookupByLibrary.simpleMessage("オフライン"),
     "offlineMessage": MessageLookupByLibrary.simpleMessage(
       "インターネット接続を確認してください。Zappit は自動で再接続します。",
     ),
@@ -349,7 +334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding1AnimLabel": MessageLookupByLibrary.simpleMessage(
       "ブラウザに zappit.tv/get と入力し、Zappit 拡張機能を追加する様子",
     ),
-    "onboarding1Body": m15,
+    "onboarding1Body": m14,
     "onboarding1Title": MessageLookupByLibrary.simpleMessage(
       "まず、ブラウザに Zappit 拡張機能を追加しましょう",
     ),
@@ -377,8 +362,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingShareLink": MessageLookupByLibrary.simpleMessage(
       "インストール用リンクを送る",
     ),
-    "onboardingStepCount": m16,
-    "onboardingStepLabel": m17,
+    "onboardingStepCount": m15,
+    "onboardingStepLabel": m16,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "ブラウザで再生中のどんな動画も操作できます。設定はかんたんな 2 ステップだけ。",
     ),
@@ -390,9 +375,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "タブを表示するには、Zappit 拡張機能の入ったブラウザを開いてください。",
     ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("ブラウザでリンクを開く"),
-    "openSite": m18,
-    "openedIn": m19,
-    "openingIn": m20,
+    "openSite": m17,
+    "openedIn": m18,
+    "openingIn": m19,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "このコードは期限切れです。パソコンに表示された新しいコードを読み取ってください。",
     ),
@@ -407,7 +392,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pairHowToInstall": MessageLookupByLibrary.simpleMessage("拡張機能のインストール方法"),
     "pairPhoneLimit": MessageLookupByLibrary.simpleMessage(
-      "このパソコンにはすでに 3 台のスマホが接続されています。接続済みの別のスマホで Zappit を開き、「その他」の「このスマホの接続を解除」をタップしてください。ほかのスマホが手元にない場合は、パソコンの Zappit 拡張機能の「設定」で「リセット」を実行してください。",
+      "このパソコンにはすでに 5 台のスマホが接続されています。接続済みの別のスマホで Zappit を開き、「その他」の「このスマホの接続を解除」をタップしてください。ほかのスマホが手元にない場合は、パソコンの Zappit 拡張機能の「設定」で「リセット」を実行してください。",
     ),
     "pairTitle": MessageLookupByLibrary.simpleMessage("ブラウザ拡張機能に接続"),
     "paste": MessageLookupByLibrary.simpleMessage("貼り付け"),
@@ -424,9 +409,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "パソコンの Zappit 拡張機能に表示されます。",
     ),
     "pickATab": MessageLookupByLibrary.simpleMessage("タブを選ぶ"),
-    "pickBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "タブを表示するには、このリモコンで操作するブラウザを選んでください。",
-    ),
     "play": MessageLookupByLibrary.simpleMessage("再生"),
     "playInApp": MessageLookupByLibrary.simpleMessage("スマホで続きを見る"),
     "playNow": MessageLookupByLibrary.simpleMessage("今すぐ再生"),
@@ -445,8 +427,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("前のフレーム"),
     "previousTab": MessageLookupByLibrary.simpleMessage("前のタブ"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("前の動画"),
-    "pricePerMonth": m21,
-    "pricePerYear": m22,
+    "pricePerMonth": m20,
+    "pricePerYear": m21,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("プライバシーポリシー"),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "リモコンの力を最大限に引き出しましょう",
@@ -456,24 +438,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "サイトごとの専用リモコンが使える",
     ),
+    "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage("コマ送りダイヤル"),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage("全体リピート使い放題"),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost 使い放題",
     ),
-    "proPreviewActiveBanner": m23,
+    "proPreviewActiveBanner": m22,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Zappit Pro をお試しいただきありがとうございます！登録すると、すべての Pro 機能をそのまま使い続けられます。",
     ),
-    "proPreviewEndedSubtitle": m24,
+    "proPreviewEndedSubtitle": m23,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Pro のお試し期間が終了しました",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Pro のお試しは明日終了します",
     ),
-    "proPreviewStarted": m25,
-    "proPreviewUntil": m26,
-    "proRestored": m27,
+    "proPreviewStarted": m24,
+    "proPreviewUntil": m25,
+    "proRestored": m26,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "Pro のサブスクリプションが終了しました",
     ),
@@ -497,12 +480,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("再読み込み"),
     "remindMe": MessageLookupByLibrary.simpleMessage("通知を受け取る"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("リモコン設定"),
-    "removeFromFavorites": m28,
-    "removedFromFavorites": m29,
+    "removeFromFavorites": m27,
+    "removedFromFavorites": m28,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "項目を長押ししてドラッグすると並べ替えられます",
     ),
-    "reorderSite": m30,
+    "reorderSite": m29,
     "repeatOff": MessageLookupByLibrary.simpleMessage("リピート オフ"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("リピートをオフにしました"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("リピート オン"),
@@ -514,10 +497,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restorePurchases": MessageLookupByLibrary.simpleMessage("購入を復元"),
     "right": MessageLookupByLibrary.simpleMessage("右"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
-    "savePercent": m31,
+    "savePercent": m30,
     "searchCategories": MessageLookupByLibrary.simpleMessage("カテゴリを検索"),
-    "seasonNumber": m32,
-    "secondsShort": m33,
+    "seasonNumber": m31,
+    "secondsShort": m32,
     "seekInterval": MessageLookupByLibrary.simpleMessage("スキップ間隔"),
     "select": MessageLookupByLibrary.simpleMessage("選択"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -535,7 +518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "この再生リストをシャッフル再生します",
     ),
-    "siteSettings": m34,
+    "siteSettings": m33,
     "siteWeb": MessageLookupByLibrary.simpleMessage("ウェブ"),
     "skipAd": MessageLookupByLibrary.simpleMessage("広告をスキップ"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("イントロをスキップ"),
@@ -546,8 +529,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "soundBlockedTitle": MessageLookupByLibrary.simpleMessage("音が出ないのはなぜ？"),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("サウンド"),
-    "speedTrialOver": m35,
+    "speedTrialOver": m34,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage("無料トライアルを開始"),
+    "statusConnectedTo": m35,
+    "statusNotConnectedTo": m36,
     "storeProblem": MessageLookupByLibrary.simpleMessage(
       "購入処理中に問題が発生しました。しばらくしてからもう一度お試しください。",
     ),
@@ -561,6 +546,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "supportedSitesIntro": MessageLookupByLibrary.simpleMessage(
       "これらのサイトでは、専用に作られたリモコンが使えます。ほかのサイトでは、Zappit は標準のリモコンとして動作します。",
     ),
+    "switchBrowserConnect": MessageLookupByLibrary.simpleMessage("接続"),
+    "switchBrowserMessage": MessageLookupByLibrary.simpleMessage(
+      "新しいブラウザに接続すると、今のブラウザとの接続は解除されます。",
+    ),
     "tabMore": MessageLookupByLibrary.simpleMessage("その他"),
     "tabRemote": MessageLookupByLibrary.simpleMessage("リモコン"),
     "tabTabs": MessageLookupByLibrary.simpleMessage("タブ"),
@@ -570,7 +559,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("友だちに教える"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("利用規約"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("シアターモード"),
-    "trialReminderBody": m36,
+    "trialReminderBody": m37,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "無料トライアルのお知らせ",
     ),
@@ -586,10 +575,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "無料トライアルのリマインダー",
     ),
-    "trialTerms": m37,
-    "trialTermsDays": m38,
-    "trialTermsMonths": m39,
-    "trialTermsYears": m40,
+    "trialTerms": m38,
+    "trialTermsDays": m39,
+    "trialTermsMonths": m40,
+    "trialTermsYears": m41,
     "tryAgain": MessageLookupByLibrary.simpleMessage("再試行"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "先に区間リピートをオフにしてください",
@@ -601,7 +590,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("無題"),
     "up": MessageLookupByLibrary.simpleMessage("上"),
     "upNext": MessageLookupByLibrary.simpleMessage("次の動画"),
-    "upNextCountdown": m41,
+    "upNextCountdown": m42,
     "upgrade": MessageLookupByLibrary.simpleMessage("アップグレード"),
     "videoQuality": MessageLookupByLibrary.simpleMessage("画質"),
     "view": MessageLookupByLibrary.simpleMessage("表示"),
@@ -610,8 +599,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost オフ"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost オン"),
-    "voiceBoostTrialLeft": m42,
-    "voiceBoostTrialOver": m43,
+    "voiceBoostTrialLeft": m43,
+    "voiceBoostTrialOver": m44,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost オン：声が聞き取りやすくなります",
     ),
@@ -625,8 +614,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("もう一度見る"),
     "watching": MessageLookupByLibrary.simpleMessage("視聴中"),
-    "welcomeToPro": m44,
-    "windowNumber": m45,
+    "welcomeToPro": m45,
+    "windowNumber": m46,
     "yearly": MessageLookupByLibrary.simpleMessage("年額"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("ブラウザ"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("接続しました！"),

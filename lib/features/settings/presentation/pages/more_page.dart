@@ -111,14 +111,17 @@ class MorePage extends ConsumerWidget {
     context.push(AppRoutes.webPage, extra: WebViewArgs(title: title, url: url));
   }
 
-  /// Same as sssurf: mail client with app version and device in the body.
+  /// Same as sssurf: mail client with app name, version and device in the body.
   Future<void> _contactUs(WidgetRef ref) async {
     final info = await PackageInfo.fromPlatform();
     final config = await ref.read(remoteConfigInstanceProvider.future);
     final email = config.getString(Strings.supportEmailKey);
     final device = await DeviceUtils.deviceInfo();
+    // "Zappit" for a subscriber, "zappit" otherwise (a Pro preview is not
+    // paid), so support can tell them apart at a glance.
+    final appName = ref.read(proControllerProvider) ? Strings.appTitle : Strings.appTitle.toLowerCase();
     final body = '\n\n\n\n\n\n\n\n\n\n${getIt<S>().contactUsKeepInfo}\n'
-        '(${Strings.appTitle} v${info.version}  |  $device)';
+        '($appName v${info.version}  |  $device)';
     final uri = Uri.parse('mailto:$email?body=${Uri.encodeComponent(body)}');
     try {
       await launchUrl(uri);
