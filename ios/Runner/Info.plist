@@ -83,6 +83,10 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+	<!-- iPad stays portrait (the tablet layout is portrait only). Full screen opts out of
+	     multitasking, which App Store validation otherwise requires all four orientations for. -->
+	<key>UIRequiresFullScreen</key>
+	<true/>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -106,5 +110,7 @@
     </array>
 	<key>NSCameraUsageDescription</key>
 	<string>Zappit uses the camera to scan the QR code shown by the Zappit extension on your computer.</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
 </dict>
 </plist>
