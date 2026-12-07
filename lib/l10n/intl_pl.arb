@@ -268,8 +268,6 @@
   "noOpenTabs": "Brak otwartych kart",
   "windowNumber": "Okno {number}",
   "untitled": "Bez tytułu",
-  "noBrowser": "Brak przeglądarki",
-  "openBrowserForTabs": "Otwórz przeglądarkę z rozszerzeniem Zappit, aby zobaczyć jej karty.",
   "cantLoadPage": "Nie można wczytać tej strony",
   "checkConnectionShort": "Sprawdź połączenie i spróbuj ponownie.",
   "tryAgain": "Spróbuj ponownie",

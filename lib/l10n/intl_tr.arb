@@ -268,8 +268,6 @@
   "noOpenTabs": "Açık sekme yok",
   "windowNumber": "Pencere {number}",
   "untitled": "Başlıksız",
-  "noBrowser": "Tarayıcı yok",
-  "openBrowserForTabs": "Sekmelerini görmek için Zappit uzantısının yüklü olduğu tarayıcıyı açın.",
   "cantLoadPage": "Bu sayfa yüklenemiyor",
   "checkConnectionShort": "Bağlantınızı kontrol edip tekrar deneyin.",
   "tryAgain": "Tekrar dene",

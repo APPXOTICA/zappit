@@ -328,7 +328,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("अगला फ़्रेम"),
     "nextTab": MessageLookupByLibrary.simpleMessage("अगला टैब"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("अगला वीडियो"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("कोई ब्राउज़र नहीं"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "कोई ब्राउज़र कनेक्ट नहीं है। Zappit एक्सटेंशन वाला ब्राउज़र खोलें और फिर से कोशिश करें।",
     ),
@@ -445,9 +444,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "अब आपका फ़ोन ही रिमोट है",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("लिंक खोलें"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "टैब देखने के लिए Zappit एक्सटेंशन वाला ब्राउज़र खोलें।",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "ब्राउज़र में लिंक खोलें",
     ),

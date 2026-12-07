@@ -268,8 +268,6 @@
   "noOpenTabs": "Keine offenen Tabs",
   "windowNumber": "Fenster {number}",
   "untitled": "Ohne Titel",
-  "noBrowser": "Kein Browser",
-  "openBrowserForTabs": "Öffne deinen Browser mit der Zappit-Erweiterung, um seine Tabs zu sehen.",
   "cantLoadPage": "Seite kann nicht geladen werden",
   "checkConnectionShort": "Prüfe deine Verbindung und versuch es noch einmal.",
   "tryAgain": "Erneut versuchen",

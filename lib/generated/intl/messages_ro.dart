@@ -337,7 +337,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Cadrul următor"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Fila următoare"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Videoclipul următor"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Niciun browser"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Niciun browser nu este conectat. Deschide browserul cu extensia Zappit și încearcă din nou.",
     ),
@@ -456,9 +455,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Telefonul tău devine telecomandă",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Deschide un link"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Deschide browserul cu extensia Zappit ca să-i vezi filele.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Deschide un link în browser",
     ),

@@ -282,7 +282,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("次のフレーム"),
     "nextTab": MessageLookupByLibrary.simpleMessage("次のタブ"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("次の動画"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("ブラウザなし"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "接続中のブラウザがありません。Zappit 拡張機能の入ったブラウザを開いて、もう一度お試しください。",
     ),
@@ -371,9 +370,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "スマホがリモコンになります",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("リンクを開く"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "タブを表示するには、Zappit 拡張機能の入ったブラウザを開いてください。",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("ブラウザでリンクを開く"),
     "openSite": m17,
     "openedIn": m18,

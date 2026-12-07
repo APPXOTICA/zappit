@@ -343,7 +343,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Image suivante"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Onglet suivant"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Vidéo suivante"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Aucun navigateur"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Aucun navigateur n’est connecté. Ouvrez votre navigateur avec l’extension Zappit et réessayez.",
     ),
@@ -460,9 +459,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Votre téléphone devient votre télécommande",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Ouvrir un lien"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Ouvrez votre navigateur avec l’extension Zappit pour voir ses onglets.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Ouvrir un lien dans le navigateur",
     ),

@@ -43,7 +43,8 @@ class _SpeedBlockState extends ConsumerState<SpeedBlock> {
 
   @override
   Widget build(BuildContext context) {
-    final rate = ref.watch(playbackControllerProvider.select((v) => v.rate));
+    // As labelled: the browser plays 0.75× at 0.7 and 0.5× at 0.4.
+    final rate = PlaybackMath.shownRate(ref.watch(playbackControllerProvider.select((v) => v.rate)));
     final trialEndsAt = ref.watch(playbackControllerProvider.select((v) => v.snapshot?.speedTrialEndsAt));
     final isPro = ref.watch(proAccessProvider);
     final hasData = ref.watch(playbackControllerProvider.select((v) => v.hasData));

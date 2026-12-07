@@ -331,7 +331,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Következő képkocka"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Következő lap"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Következő videó"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Nincs böngésző"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Nincs csatlakoztatott böngésző. Nyisd meg a böngészőt a Zappit bővítménnyel, és próbáld újra.",
     ),
@@ -446,9 +445,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "A telefonod mostantól távirányító",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Link megnyitása"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Nyisd meg a böngészőt a Zappit bővítménnyel, és látni fogod a lapjait.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Link megnyitása a böngészőben",
     ),

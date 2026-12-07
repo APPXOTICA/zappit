@@ -268,8 +268,6 @@
   "noOpenTabs": "Aucun onglet ouvert",
   "windowNumber": "Fenêtre {number}",
   "untitled": "Sans titre",
-  "noBrowser": "Aucun navigateur",
-  "openBrowserForTabs": "Ouvrez votre navigateur avec l’extension Zappit pour voir ses onglets.",
   "cantLoadPage": "Impossible de charger cette page",
   "checkConnectionShort": "Vérifiez votre connexion et réessayez.",
   "tryAgain": "Réessayer",

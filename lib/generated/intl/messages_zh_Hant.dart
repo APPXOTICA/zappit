@@ -248,7 +248,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("下一幀"),
     "nextTab": MessageLookupByLibrary.simpleMessage("下一個分頁"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("下一部影片"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("沒有瀏覽器"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "沒有已連接的瀏覽器。請開啟安裝了 Zappit 擴充功能的瀏覽器後再試一次。",
     ),
@@ -329,9 +328,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage("你的手機就是遙控器"),
     "openALink": MessageLookupByLibrary.simpleMessage("開啟連結"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "請開啟安裝了 Zappit 擴充功能的瀏覽器，以查看它的分頁。",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("在瀏覽器中開啟連結"),
     "openSite": m17,
     "openedIn": m18,

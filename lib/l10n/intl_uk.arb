@@ -268,8 +268,6 @@
   "noOpenTabs": "Немає відкритих вкладок",
   "windowNumber": "Вікно {number}",
   "untitled": "Без назви",
-  "noBrowser": "Немає браузера",
-  "openBrowserForTabs": "Відкрийте браузер із розширенням Zappit, щоб побачити його вкладки.",
   "cantLoadPage": "Не вдалося завантажити сторінку",
   "checkConnectionShort": "Перевірте підключення й спробуйте ще раз.",
   "tryAgain": "Повторити",

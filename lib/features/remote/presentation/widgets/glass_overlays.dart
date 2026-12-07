@@ -1,6 +1,7 @@
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
-import 'package:zappit/features/connection/connection_controller.dart';
+import 'package:zappit/features/connection/presentation/browser_unreachable_card.dart';
+import 'package:zappit/features/connection/presentation/connection_status_line.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/remote_mode.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
@@ -12,6 +13,11 @@ import 'package:zappit/core/barrel_files/localization.dart';
 
 /// The glass covers (UI Strategies): Not connected, YouTube Up next, and
 /// Choose next video. Covers the remote, not the nav.
+/// Whether a glass cover is up. The header's status line is then hidden: the
+/// Not connected cover draws its own (where Tabs has it), the others get one
+/// on top of the glass at the header's place (`RemotePage`).
+bool glassShown(RemoteMode mode, EndScreenMode endScreen) => mode == RemoteMode.disconnected || (mode == RemoteMode.playing && endScreen != EndScreenMode.none);
+
 class GlassOverlay extends ConsumerWidget {
   const GlassOverlay({super.key});
 
@@ -21,12 +27,12 @@ class GlassOverlay extends ConsumerWidget {
     final endScreen = ref.watch(endScreenModeProvider);
 
     final Widget? child = switch (mode) {
-      RemoteMode.disconnected => const _DisconnectedCard(key: ValueKey('disconnected')),
+      RemoteMode.disconnected => const BrowserUnreachableCard(key: ValueKey('disconnected')),
       RemoteMode.playing => switch (endScreen) {
-          EndScreenMode.upNext => const _UpNext(key: ValueKey('upnext')),
-          EndScreenMode.pick => const _PickNext(key: ValueKey('pick')),
-          EndScreenMode.none => null,
-        },
+        EndScreenMode.upNext => const _UpNext(key: ValueKey('upnext')),
+        EndScreenMode.pick => const _PickNext(key: ValueKey('pick')),
+        EndScreenMode.none => null,
+      },
       _ => null,
     };
 
@@ -36,30 +42,27 @@ class GlassOverlay extends ConsumerWidget {
         duration: const Duration(milliseconds: 220),
         child: child == null
             ? const SizedBox.expand(key: ValueKey('none'))
+            : mode == RemoteMode.disconnected
+            // Laid out as the Tabs page's (status line at the top, the card
+            // centred below it), so the two tabs look the same.
+            ? ZpGlass(
+                key: child.key,
+                padding: EdgeInsets.zero,
+                child: SafeArea(
+                  bottom: false,
+                  child: Column(
+                    children: [
+                      const SizedBox(height: AppTokens.space2),
+                      const ConnectionStatusLine(),
+                      Expanded(child: child),
+                    ],
+                  ),
+                ),
+              )
             : ZpGlass(
                 key: child.key,
                 child: SafeArea(bottom: false, child: child),
               ),
-      ),
-    );
-  }
-}
-
-class _DisconnectedCard extends ConsumerWidget {
-  const _DisconnectedCard({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final offline = ref.watch(connectionStatusProvider.select((s) => s.phase == ConnectionPhase.offline));
-    return Center(
-      child: ZpDialogCard(
-        icon: Icons.link_off_rounded,
-        iconColor: context.tokens.signalOff,
-        title: offline ? S.of(context).youreOffline : S.of(context).cantReachBrowser,
-        // Already-connected browsers that are closed or asleep: the fix is on
-        // the computer, so no buttons (a new browser: More > Connect a browser).
-        message: offline ? S.of(context).offlineMessage : S.of(context).noBrowserMessage,
-        messageAlign: offline ? TextAlign.center : TextAlign.start,
       ),
     );
   }
@@ -94,7 +97,13 @@ class _UpNext extends ConsumerWidget {
                       style: AppText.body.copyWith(color: t.accentText),
                     ),
                     const SizedBox(height: AppTokens.space4),
-                    Flexible(child: VideoCardView(card: state.endScreenCard, flexible: true, titleStyle: AppText.heading.copyWith(color: t.ink))),
+                    Flexible(
+                      child: VideoCardView(
+                        card: state.endScreenCard,
+                        flexible: true,
+                        titleStyle: AppText.heading.copyWith(color: t.ink),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -164,7 +173,13 @@ class _PickNext extends ConsumerWidget {
             ),
             // The card takes the space left; its thumbnail shrinks when it is short.
             Expanded(
-              child: Center(child: VideoCardView(card: card, flexible: true, titleStyle: AppText.heading.copyWith(color: t.ink))),
+              child: Center(
+                child: VideoCardView(
+                  card: card,
+                  flexible: true,
+                  titleStyle: AppText.heading.copyWith(color: t.ink),
+                ),
+              ),
             ),
             // Back to YouTube home, or watch the video that just ended again.
             Row(

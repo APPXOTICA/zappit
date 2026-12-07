@@ -330,7 +330,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("الإطار التالي"),
     "nextTab": MessageLookupByLibrary.simpleMessage("علامة التبويب التالية"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("الفيديو التالي"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("لا يوجد متصفح"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "لا يوجد متصفح متصل. افتح متصفحك الذي يحتوي على إضافة Zappit وحاول مرة أخرى.",
     ),
@@ -443,9 +442,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "أصبح هاتفك جهاز التحكم",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("فتح رابط"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "افتح متصفحك الذي يحتوي على إضافة Zappit لرؤية علامات التبويب فيه.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "فتح رابط في المتصفح",
     ),

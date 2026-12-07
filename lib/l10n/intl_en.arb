@@ -1283,14 +1283,6 @@
   "@untitled": {
     "description": "A browser tab with no title."
   },
-  "noBrowser": "No browser",
-  "@noBrowser": {
-    "description": "Tabs screen title when no browser is online."
-  },
-  "openBrowserForTabs": "Open your browser with the Zappit extension to see its tabs.",
-  "@openBrowserForTabs": {
-    "description": "Tabs screen message."
-  },
   "cantLoadPage": "Can't load this page",
   "@cantLoadPage": {
     "description": "Web page error title."
@@ -1536,7 +1528,7 @@
   },
   "onboardingIconHelp": "Don't see the Zappit icon?",
   "@onboardingIconHelp": {
-    "description": "Onboarding step 2: row under the animation; opens the FAQ answer (how to show the Zappit icon in Chrome and Safari)."
+    "description": "Onboarding step 2: row under the animation; opens the FAQ answer (how to show the Zappit icon in Chrome, Edge and Safari)."
   },
   "onboarding1AnimLabel": "Typing zappit.tv/get in the browser and adding the Zappit extension",
   "@onboarding1AnimLabel": {

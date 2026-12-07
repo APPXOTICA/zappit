@@ -89,8 +89,9 @@ final class RemoteCommand {
   RemoteCommand.goPage(YtPage page) : this._('go_page', {'page': page.wire});
   /// Netflix genre page `/browse/genre/<code>`.
   RemoteCommand.goGenre(int code) : this._('go_genre', {'code': code});
-  /// The YouTube video's channel, on [tab].
-  RemoteCommand.goChannel(ChannelTab tab) : this._('go_channel', {'tab': tab.wire});
+  /// The YouTube video's channel, on [tab]; [index]: which of a
+  /// collaboration's channels (`state.channels`).
+  RemoteCommand.goChannel(ChannelTab tab, {int? index}) : this._('go_channel', {'tab': tab.wire, 'index': ?index});
   RemoteCommand.nav(NavDirection direction) : this._('nav', {'direction': direction.name});
   const RemoteCommand.navSelect() : this._('nav_select');
   const RemoteCommand.closeDetails() : this._('close_details');

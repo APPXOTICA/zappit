@@ -96,4 +96,13 @@ void main() {
       expect(Chapter.previousTarget(chapters, 1), 0);
     });
   });
+
+  test('0.75x and 0.5x play at 0.7 and 0.4, shown as labelled', () {
+    expect(PlaybackMath.actualRate(0.75), 0.7);
+    expect(PlaybackMath.actualRate(0.5), 0.4);
+    expect(PlaybackMath.actualRate(1.25), 1.25);
+    expect(PlaybackMath.shownRate(0.7), 0.75);
+    expect(PlaybackMath.shownRate(0.4), 0.5);
+    expect(PlaybackMath.shownRate(1.2), 1.2);
+  });
 }

@@ -10,6 +10,7 @@ import 'package:zappit/features/connection/presentation/connection_status_line.d
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/remote_mode.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
+import 'package:zappit/features/remote/presentation/widgets/glass_overlays.dart';
 import 'package:zappit/features/remote/presentation/widgets/link_panel.dart';
 import 'package:zappit/protocol/protocol.dart';
 import 'package:zappit/shared/widgets/ds/ds.dart';
@@ -36,9 +37,7 @@ class RemoteHeader extends ConsumerWidget {
     // chrome://, web store) is `none` but still a tab: shown as "Web". No
     // target tab (minimised window) or not connected: the middle stays empty.
     final showSite = connected && target != null && target.tabId != null;
-    final canOpenInApp = connected &&
-        mode == RemoteMode.playing &&
-        (target?.has(Capability.openInApp) ?? false);
+    final canOpenInApp = connected && mode == RemoteMode.playing && (target?.has(Capability.openInApp) ?? false);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -98,8 +97,8 @@ class RemoteHeader extends ConsumerWidget {
                           !connected
                               ? S.of(context).connectBrowserFirst
                               : mode != RemoteMode.playing
-                                  ? S.of(context).playVideoFirst
-                                  : S.of(context).cantOpenOnPhone,
+                              ? S.of(context).playVideoFirst
+                              : S.of(context).cantOpenOnPhone,
                         ),
                         child: const ZpImageIcon('assets/images/import.svg', size: 28),
                       ),
@@ -118,7 +117,15 @@ class RemoteHeader extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 4),
-        const ConnectionStatusLine(),
+        // Under a glass cover the page draws it on top of the glass instead
+        // (`RemotePage`), so it stays sharp; this one keeps the space.
+        Visibility(
+          visible: !glassShown(mode, ref.watch(endScreenModeProvider)),
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: const ConnectionStatusLine(),
+        ),
       ],
     );
   }

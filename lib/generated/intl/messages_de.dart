@@ -335,7 +335,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Nächstes Einzelbild"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Nächster Tab"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Nächstes Video"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Kein Browser"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Kein Browser ist verbunden. Öffne deinen Browser mit der Zappit-Erweiterung und versuch es noch einmal.",
     ),
@@ -452,9 +451,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Dein Handy ist jetzt deine Fernbedienung",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Link öffnen"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Öffne deinen Browser mit der Zappit-Erweiterung, um seine Tabs zu sehen.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Link im Browser öffnen",
     ),

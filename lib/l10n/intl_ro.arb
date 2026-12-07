@@ -268,8 +268,6 @@
   "noOpenTabs": "Nicio filă deschisă",
   "windowNumber": "Fereastra {number}",
   "untitled": "Fără titlu",
-  "noBrowser": "Niciun browser",
-  "openBrowserForTabs": "Deschide browserul cu extensia Zappit ca să-i vezi filele.",
   "cantLoadPage": "Pagina nu poate fi încărcată",
   "checkConnectionShort": "Verifică conexiunea și încearcă din nou.",
   "tryAgain": "Încearcă din nou",

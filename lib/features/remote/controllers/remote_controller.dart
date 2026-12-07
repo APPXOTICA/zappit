@@ -136,11 +136,14 @@ class RemoteController {
   // ------------------------------------------------------------------- speed
 
   /// Free users get 1x and 1.25x; other presets play for 5 s (trial).
+  /// [rate] is the button's label; 0.75× and 0.5× play a little slower
+  /// ([PlaybackMath.actualRate]).
   void setSpeed(double rate) {
     _tap();
     final free = _isPro || PlaybackMath.isFreeSpeed(rate);
-    _playback.holdRate(rate);
-    _bus.fire(RemoteCommand.setSpeed(rate, trialSeconds: free ? null : proTrialSeconds));
+    final actual = PlaybackMath.actualRate(rate);
+    _playback.holdRate(actual);
+    _bus.fire(RemoteCommand.setSpeed(actual, trialSeconds: free ? null : proTrialSeconds));
   }
 
   // ------------------------------------------------------------------ volume
@@ -403,9 +406,9 @@ class RemoteController {
 
   /// The YouTube video's channel, on [tab] (channel sheet). The channel
   /// page is a browse page: the remote turns into the d-pad.
-  void goChannel(ChannelTab tab) {
+  void goChannel(ChannelTab tab, {int? index}) {
     _tap();
-    _bus.fire(RemoteCommand.goChannel(tab));
+    _bus.fire(RemoteCommand.goChannel(tab, index: index));
   }
 
   /// A Netflix genre page (Categories sheet).

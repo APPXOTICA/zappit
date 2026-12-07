@@ -251,6 +251,7 @@ final class SiteState {
     this.profilePicker = false,
     this.detailsOpen = false,
     this.channel,
+    this.channels = const [],
     this.fullscreen = false,
     this.playlist = const PlaylistState(),
     this.needsReload = false,
@@ -295,6 +296,10 @@ final class SiteState {
   /// The YouTube video's channel (watch page).
   final ChannelInfo? channel;
 
+  /// A collaboration video's channels ("A and B"), 2 or more; empty for one
+  /// channel. [channel] is then the first.
+  final List<ChannelInfo> channels;
+
   /// The video is full screen (the page's own, or the browser window).
   final bool fullscreen;
   final PlaylistState playlist;
@@ -334,6 +339,7 @@ final class SiteState {
       profilePicker: asBool(json['profilePicker']),
       detailsOpen: asBool(json['detailsOpen']),
       channel: ChannelInfo.fromJson(json['channel']),
+      channels: [for (final c in asJsonList(json['channels'])) ?ChannelInfo.fromJson(c)],
       fullscreen: asBool(json['fullscreen']),
       playlist: PlaylistState.fromJson(json['playlist']),
       needsReload: asBool(json['needsReload']),

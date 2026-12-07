@@ -292,7 +292,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("다음 프레임"),
     "nextTab": MessageLookupByLibrary.simpleMessage("다음 탭"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("다음 영상"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("브라우저 없음"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "연결된 브라우저가 없어요. Zappit 확장 프로그램이 있는 브라우저를 열고 다시 시도하세요.",
     ),
@@ -385,9 +384,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "이제 폰이 리모컨이 돼요",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("링크 열기"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "탭을 보려면 Zappit 확장 프로그램이 있는 브라우저를 여세요.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("브라우저에서 링크 열기"),
     "openSite": m17,
     "openedIn": m18,

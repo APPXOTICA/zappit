@@ -327,7 +327,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Khung hình tiếp theo"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Thẻ tiếp theo"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Video tiếp theo"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Không có trình duyệt"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Chưa có trình duyệt nào được kết nối. Hãy mở trình duyệt có tiện ích Zappit rồi thử lại.",
     ),
@@ -444,9 +443,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Điện thoại giờ là điều khiển của bạn",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Mở liên kết"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Hãy mở trình duyệt có tiện ích Zappit để xem các thẻ đang mở.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Mở liên kết trong trình duyệt",
     ),

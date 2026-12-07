@@ -410,7 +410,7 @@ class _Step2 extends StatelessWidget {
         _Header(title: s.onboarding2Title, body: s.onboarding2Body),
         const Ob2Animation(),
         const SizedBox(height: 20 - ZpTextLink.slop),
-        // The Chrome / Safari fix lives in the FAQ (web view, rises from the bottom).
+        // The Chrome / Edge / Safari fix lives in the FAQ (web view, rises from the bottom).
         ZpTextLink(
           label: s.onboardingIconHelp,
           semanticsLabel: s.onboardingIconHelpLabel,

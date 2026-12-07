@@ -335,7 +335,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Następna klatka"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Następna karta"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Następne wideo"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Brak przeglądarki"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Żadna przeglądarka nie jest połączona. Otwórz przeglądarkę z rozszerzeniem Zappit i spróbuj ponownie.",
     ),
@@ -450,9 +449,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Twój telefon to teraz pilot",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Otwórz link"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Otwórz przeglądarkę z rozszerzeniem Zappit, aby zobaczyć jej karty.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Otwórz link w przeglądarce",
     ),

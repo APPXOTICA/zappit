@@ -1,5 +1,6 @@
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
+import 'package:zappit/features/connection/presentation/connection_status_line.dart';
 import 'package:zappit/features/remote/controllers/chapters_controller.dart';
 import 'package:zappit/features/remote/controllers/playback_controller.dart';
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
@@ -56,25 +57,25 @@ class RemotePage extends ConsumerWidget {
                     Expanded(
                       child: _TopFade(
                         child: LayoutBuilder(
-                        builder: (context, constraints) => nothing
-                            // Fills the height (sites along the bottom); scrolls
-                            // only when the phone is too short for it.
-                            ? SingleChildScrollView(
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                                  child: const IntrinsicHeight(child: NothingPlayingView()),
+                          builder: (context, constraints) => nothing
+                              // Fills the height (sites along the bottom); scrolls
+                              // only when the phone is too short for it.
+                              ? SingleChildScrollView(
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                                    child: const IntrinsicHeight(child: NothingPlayingView()),
+                                  ),
+                                )
+                              : SingleChildScrollView(
+                                  reverse: true,
+                                  // Tablets: more room above the tab bar.
+                                  padding: EdgeInsets.fromLTRB(side, AppTokens.space2, side, bottomGap),
+                                  child: ConstrainedBox(
+                                    // The scroll padding is not part of the minimum: subtract it.
+                                    constraints: BoxConstraints(minHeight: constraints.maxHeight - AppTokens.space2 - bottomGap),
+                                    child: const _RemoteStack(),
+                                  ),
                                 ),
-                              )
-                            : SingleChildScrollView(
-                                reverse: true,
-                                // Tablets: more room above the tab bar.
-                                padding: EdgeInsets.fromLTRB(side, AppTokens.space2, side, bottomGap),
-                                child: ConstrainedBox(
-                                  // The scroll padding is not part of the minimum: subtract it.
-                                  constraints: BoxConstraints(minHeight: constraints.maxHeight - AppTokens.space2 - bottomGap),
-                                  child: const _RemoteStack(),
-                                ),
-                              ),
                         ),
                       ),
                     ),
@@ -84,6 +85,28 @@ class RemotePage extends ConsumerWidget {
             ),
           ),
           const Positioned.fill(child: GlassOverlay()),
+          // The status line stays outside the glass: same place as the
+          // header's (top row, 4 px, line), drawn above the cover.
+          if (ref.watch(remoteModeProvider) != RemoteMode.disconnected && glassShown(ref.watch(remoteModeProvider), ref.watch(endScreenModeProvider)))
+            SafeArea(
+              bottom: false,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: tablet ? AppTokens.contentMaxWidth + side * 2 : double.infinity),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(side, AppTokens.space2, side, 0),
+                    child: const Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(height: AppTokens.targetMin + 4),
+                        ConnectionStatusLine(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -125,10 +148,7 @@ class _TopFadeState extends State<_TopFade> {
       children: [
         NotificationListener<ScrollMetricsNotification>(
           onNotification: (n) => n.depth == 0 && _onMetrics(n.metrics),
-          child: NotificationListener<ScrollUpdateNotification>(
-            onNotification: (n) => n.depth == 0 && _onMetrics(n.metrics),
-            child: widget.child,
-          ),
+          child: NotificationListener<ScrollUpdateNotification>(onNotification: (n) => n.depth == 0 && _onMetrics(n.metrics), child: widget.child),
         ),
         Positioned(
           top: 0,
@@ -138,18 +158,10 @@ class _TopFadeState extends State<_TopFade> {
           child: IgnorePointer(
             child: ValueListenableBuilder<bool>(
               valueListenable: _hiddenAbove,
-              builder: (context, shown, child) => AnimatedOpacity(
-                opacity: shown ? 1 : 0,
-                duration: const Duration(milliseconds: 150),
-                child: child,
-              ),
+              builder: (context, shown, child) => AnimatedOpacity(opacity: shown ? 1 : 0, duration: const Duration(milliseconds: 150), child: child),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [bg, bg.withValues(alpha: 0)],
-                  ),
+                  gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [bg, bg.withValues(alpha: 0)]),
                 ),
               ),
             ),
@@ -180,7 +192,9 @@ class _ReloadBanner extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space2, AppTokens.space2, AppTokens.space2),
         child: Row(
           children: [
-            Expanded(child: Text(S.of(context).extensionUpdatedReload, style: AppText.body.copyWith(color: t.ink))),
+            Expanded(
+              child: Text(S.of(context).extensionUpdatedReload, style: AppText.body.copyWith(color: t.ink)),
+            ),
             const SizedBox(width: AppTokens.space3),
             ZpButton(
               label: S.of(context).reload,
@@ -238,7 +252,10 @@ class _RemoteStack extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Expanded(child: Center(child: HomePadCard())),
-            Padding(padding: const EdgeInsets.only(top: AppTokens.space6), child: content),
+            Padding(
+              padding: const EdgeInsets.only(top: AppTokens.space6),
+              child: content,
+            ),
           ],
         ),
       );
@@ -281,7 +298,10 @@ class _PlayingBlocks extends ConsumerWidget {
       const SpeedBlock(),
       const VolumeBlock(),
       // The up / down rail is Pro (`prev_next`); free short-form gets the plain player.
-      if (shortForm && (target?.has(Capability.prevNext) ?? false)) const MatchHeightRow(main: PlaybackBlock(), side: ShortFormRail()) else const PlaybackBlock(),
+      if (shortForm && (target?.has(Capability.prevNext) ?? false))
+        const MatchHeightRow(main: PlaybackBlock(), side: ShortFormRail())
+      else
+        const PlaybackBlock(),
     ];
 
     return Column(

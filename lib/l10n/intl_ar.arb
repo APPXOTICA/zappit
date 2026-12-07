@@ -268,8 +268,6 @@
   "noOpenTabs": "لا توجد علامات تبويب مفتوحة",
   "windowNumber": "النافذة {number}",
   "untitled": "بلا عنوان",
-  "noBrowser": "لا يوجد متصفح",
-  "openBrowserForTabs": "افتح متصفحك الذي يحتوي على إضافة Zappit لرؤية علامات التبويب فيه.",
   "cantLoadPage": "تعذّر تحميل هذه الصفحة",
   "checkConnectionShort": "تحقق من الاتصال وحاول مرة أخرى.",
   "tryAgain": "إعادة المحاولة",

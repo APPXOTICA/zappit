@@ -268,8 +268,6 @@
   "noOpenTabs": "没有打开的标签页",
   "windowNumber": "窗口 {number}",
   "untitled": "无标题",
-  "noBrowser": "没有浏览器",
-  "openBrowserForTabs": "请打开安装了 Zappit 扩展程序的浏览器，以查看其标签页。",
   "cantLoadPage": "无法加载此页面",
   "checkConnectionShort": "请检查连接后重试。",
   "tryAgain": "重试",

@@ -331,7 +331,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Další snímek"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Další karta"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Další video"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Žádný prohlížeč"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Není připojený žádný prohlížeč. Otevřete prohlížeč s rozšířením Zappit a zkuste to znovu.",
     ),
@@ -444,9 +443,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Z telefonu je teď ovladač",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Otevřít odkaz"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Otevřete prohlížeč s rozšířením Zappit a uvidíte jeho karty.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Otevřít odkaz v prohlížeči",
     ),

@@ -330,7 +330,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Frame berikutnya"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Tab berikutnya"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Video berikutnya"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Tidak ada browser"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Tidak ada browser yang terhubung. Buka browser yang memiliki ekstensi Zappit, lalu coba lagi.",
     ),
@@ -445,9 +444,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ponsel Anda kini jadi remote",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Buka link"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Buka browser yang memiliki ekstensi Zappit untuk melihat tab-tabnya.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Buka link di browser",
     ),

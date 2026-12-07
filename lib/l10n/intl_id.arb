@@ -268,8 +268,6 @@
   "noOpenTabs": "Tidak ada tab terbuka",
   "windowNumber": "Jendela {number}",
   "untitled": "Tanpa judul",
-  "noBrowser": "Tidak ada browser",
-  "openBrowserForTabs": "Buka browser yang memiliki ekstensi Zappit untuk melihat tab-tabnya.",
   "cantLoadPage": "Halaman ini tidak dapat dimuat",
   "checkConnectionShort": "Periksa koneksi Anda, lalu coba lagi.",
   "tryAgain": "Coba lagi",

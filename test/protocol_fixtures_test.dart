@@ -123,6 +123,21 @@ void main() {
       expect(state.playlist.infinite, isFalse);
     });
 
+    test('collaboration channels', () {
+      final json = Map<String, Object?>.from(fixture('state_youtube') as Map)
+        ..['channels'] = [
+          {'name': 'A', 'subscribers': '17.3K subscribers', 'avatar': null, 'handle': null, 'tabs': ['home', 'videos']},
+          {'name': 'B', 'subscribers': null, 'avatar': null, 'handle': null, 'tabs': null},
+        ];
+      final state = SiteState.fromJson(json);
+      expect(state.channels.map((c) => c.name), ['A', 'B']);
+      expect(state.channels.first.tabs, [ChannelTab.home, ChannelTab.videos]);
+      expect(state.channels.last.tabs, isNull);
+      expect(SiteState.fromJson(fixture('state_youtube')).channels, isEmpty);
+      expect(RemoteCommand.goChannel(ChannelTab.videos, index: 1).args, {'tab': 'videos', 'index': 1});
+      expect(RemoteCommand.goChannel(ChannelTab.home).args, {'tab': 'home'});
+    });
+
     test('missing fields fall back to defaults', () {
       final state = SiteState.fromJson(fixture('state_minimal'));
       expect(state.skipAd, isFalse);

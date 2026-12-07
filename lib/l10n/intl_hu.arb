@@ -268,8 +268,6 @@
   "noOpenTabs": "Nincs nyitott lap",
   "windowNumber": "{number}. ablak",
   "untitled": "Névtelen",
-  "noBrowser": "Nincs böngésző",
-  "openBrowserForTabs": "Nyisd meg a böngészőt a Zappit bővítménnyel, és látni fogod a lapjait.",
   "cantLoadPage": "Az oldal nem tölthető be",
   "checkConnectionShort": "Ellenőrizd a kapcsolatot, és próbáld újra.",
   "tryAgain": "Újra",

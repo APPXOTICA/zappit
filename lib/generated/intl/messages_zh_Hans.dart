@@ -246,7 +246,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("下一帧"),
     "nextTab": MessageLookupByLibrary.simpleMessage("下一个标签页"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("下一个视频"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("没有浏览器"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "没有已连接的浏览器。请打开安装了 Zappit 扩展程序的浏览器后重试。",
     ),
@@ -325,9 +324,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage("你的手机就是遥控器"),
     "openALink": MessageLookupByLibrary.simpleMessage("打开链接"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "请打开安装了 Zappit 扩展程序的浏览器，以查看其标签页。",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage("在浏览器中打开链接"),
     "openSite": m17,
     "openedIn": m18,

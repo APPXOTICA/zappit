@@ -268,8 +268,6 @@
   "noOpenTabs": "No hay pestañas abiertas",
   "windowNumber": "Ventana {number}",
   "untitled": "Sin título",
-  "noBrowser": "Sin navegador",
-  "openBrowserForTabs": "Abre tu navegador con la extensión de Zappit para ver sus pestañas.",
   "cantLoadPage": "No se puede cargar esta página",
   "checkConnectionShort": "Comprueba tu conexión e inténtalo de nuevo.",
   "tryAgain": "Reintentar",

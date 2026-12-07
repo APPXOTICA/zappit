@@ -322,7 +322,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("เฟรมถัดไป"),
     "nextTab": MessageLookupByLibrary.simpleMessage("แท็บถัดไป"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("วิดีโอถัดไป"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("ไม่มีเบราว์เซอร์"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "ไม่มีเบราว์เซอร์ที่เชื่อมต่ออยู่ เปิดเบราว์เซอร์ที่มีส่วนขยาย Zappit แล้วลองอีกครั้ง",
     ),
@@ -429,9 +428,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "มือถือของคุณกลายเป็นรีโมตแล้ว",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("เปิดลิงก์"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "เปิดเบราว์เซอร์ที่มีส่วนขยาย Zappit เพื่อดูแท็บ",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "เปิดลิงก์ในเบราว์เซอร์",
     ),

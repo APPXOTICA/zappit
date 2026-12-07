@@ -343,7 +343,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Fotogramma successivo"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Scheda successiva"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Video successivo"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Nessun browser"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Nessun browser è collegato. Apri il browser con l’estensione Zappit e riprova.",
     ),
@@ -462,9 +461,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Il tuo telefono ora è un telecomando",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Apri un link"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Apri il browser con l’estensione Zappit per vederne le schede.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Apri un link nel browser",
     ),

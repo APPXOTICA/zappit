@@ -8,6 +8,7 @@ import 'package:zappit/core/realtime/command_bus.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/utils/haptic_utils.dart';
 import 'package:zappit/features/connection/connection_controller.dart';
+import 'package:zappit/features/connection/presentation/browser_unreachable_card.dart';
 import 'package:zappit/features/connection/presentation/connection_status_line.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
 import 'package:zappit/features/remote/presentation/widgets/mode_views.dart';
@@ -74,9 +75,7 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
 
   Future<void> _activate(BrowserTab tab) async {
     HapticUtils.hapticFeedback(HapticType.light);
-    await ref
-        .read(commandBusProvider)
-        .send(RemoteCommand.activateTab(tabId: tab.tabId, windowId: tab.windowId));
+    await ref.read(commandBusProvider).send(RemoteCommand.activateTab(tabId: tab.tabId, windowId: tab.windowId));
   }
 
   @override
@@ -118,9 +117,7 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
                   ),
                 ],
                 Expanded(
-                  child: instanceId == null || !status.canSendCommands
-                      ? _NoBrowser(phase: status.phase)
-                      : _TabList(instanceId: instanceId, onTap: _activate),
+                  child: instanceId == null || !status.canSendCommands ? const BrowserUnreachableCard() : _TabList(instanceId: instanceId, onTap: _activate),
                 ),
               ],
             ),
@@ -178,27 +175,10 @@ class _TabList extends ConsumerWidget {
   }
 
   String _monogram(BrowserTab tab) => switch (tab.site) {
-        Site.youtube || Site.shorts => 'YT',
-        Site.netflix => 'N',
-        Site.tiktok => 'T',
-        Site.reels => 'IG',
-        _ => (tab.host ?? tab.title),
-      };
-}
-
-class _NoBrowser extends StatelessWidget {
-  const _NoBrowser({required this.phase});
-
-  final ConnectionPhase phase;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ZpEmptyState(
-        icon: Icons.desktop_windows_outlined,
-        title: S.of(context).noBrowser,
-        message: S.of(context).openBrowserForTabs,
-      ),
-    );
-  }
+    Site.youtube || Site.shorts => 'YT',
+    Site.netflix => 'N',
+    Site.tiktok => 'T',
+    Site.reels => 'IG',
+    _ => (tab.host ?? tab.title),
+  };
 }

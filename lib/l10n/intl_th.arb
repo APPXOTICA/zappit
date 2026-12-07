@@ -268,8 +268,6 @@
   "noOpenTabs": "ไม่มีแท็บที่เปิดอยู่",
   "windowNumber": "หน้าต่าง {number}",
   "untitled": "ไม่มีชื่อ",
-  "noBrowser": "ไม่มีเบราว์เซอร์",
-  "openBrowserForTabs": "เปิดเบราว์เซอร์ที่มีส่วนขยาย Zappit เพื่อดูแท็บ",
   "cantLoadPage": "โหลดหน้านี้ไม่ได้",
   "checkConnectionShort": "ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "tryAgain": "ลองอีกครั้ง",

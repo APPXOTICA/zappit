@@ -268,8 +268,6 @@
   "noOpenTabs": "沒有開啟的分頁",
   "windowNumber": "視窗 {number}",
   "untitled": "未命名",
-  "noBrowser": "沒有瀏覽器",
-  "openBrowserForTabs": "請開啟安裝了 Zappit 擴充功能的瀏覽器，以查看它的分頁。",
   "cantLoadPage": "無法載入此頁面",
   "checkConnectionShort": "請檢查連線後再試一次。",
   "tryAgain": "再試一次",

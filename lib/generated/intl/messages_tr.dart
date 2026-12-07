@@ -329,7 +329,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Sonraki kare"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Sonraki sekme"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Sonraki video"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Tarayıcı yok"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Bağlı tarayıcı yok. Zappit uzantısının yüklü olduğu tarayıcıyı açıp tekrar deneyin.",
     ),
@@ -440,9 +439,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Telefonunuz artık bir kumanda",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Bağlantı aç"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Sekmelerini görmek için Zappit uzantısının yüklü olduğu tarayıcıyı açın.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Tarayıcıda bağlantı aç",
     ),

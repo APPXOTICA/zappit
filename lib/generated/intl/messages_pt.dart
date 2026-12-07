@@ -341,7 +341,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Próximo quadro"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Próxima aba"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Próximo vídeo"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Nenhum navegador"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Nenhum navegador está conectado. Abra seu navegador com a extensão do Zappit e tente de novo.",
     ),
@@ -458,9 +457,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Seu celular agora é o controle remoto",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Abrir um link"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Abra seu navegador com a extensão do Zappit para ver as abas dele.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Abrir um link no navegador",
     ),

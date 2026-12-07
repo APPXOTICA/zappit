@@ -346,7 +346,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Fotograma siguiente"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Pestaña siguiente"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Vídeo siguiente"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Sin navegador"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "No hay ningún navegador conectado. Abre tu navegador con la extensión de Zappit e inténtalo de nuevo.",
     ),
@@ -467,9 +466,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tu móvil ya es tu mando",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Abrir un enlace"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Abre tu navegador con la extensión de Zappit para ver sus pestañas.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Abrir un enlace en el navegador",
     ),

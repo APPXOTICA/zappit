@@ -268,8 +268,6 @@
   "noOpenTabs": "Không có thẻ nào đang mở",
   "windowNumber": "Cửa sổ {number}",
   "untitled": "Không có tiêu đề",
-  "noBrowser": "Không có trình duyệt",
-  "openBrowserForTabs": "Hãy mở trình duyệt có tiện ích Zappit để xem các thẻ đang mở.",
   "cantLoadPage": "Không tải được trang này",
   "checkConnectionShort": "Hãy kiểm tra kết nối rồi thử lại.",
   "tryAgain": "Thử lại",

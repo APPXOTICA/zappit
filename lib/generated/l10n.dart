@@ -2717,26 +2717,6 @@ class S {
     );
   }
 
-  /// `No browser`
-  String get noBrowser {
-    return Intl.message(
-      'No browser',
-      name: 'noBrowser',
-      desc: 'Tabs screen title when no browser is online.',
-      args: [],
-    );
-  }
-
-  /// `Open your browser with the Zappit extension to see its tabs.`
-  String get openBrowserForTabs {
-    return Intl.message(
-      'Open your browser with the Zappit extension to see its tabs.',
-      name: 'openBrowserForTabs',
-      desc: 'Tabs screen message.',
-      args: [],
-    );
-  }
-
   /// `Can't load this page`
   String get cantLoadPage {
     return Intl.message(
@@ -3233,7 +3213,7 @@ class S {
     return Intl.message(
       'Don\'t see the Zappit icon?',
       name: 'onboardingIconHelp',
-      desc: 'Onboarding step 2: row under the animation; opens the FAQ answer (how to show the Zappit icon in Chrome and Safari).',
+      desc: 'Onboarding step 2: row under the animation; opens the FAQ answer (how to show the Zappit icon in Chrome, Edge and Safari).',
       args: [],
     );
   }

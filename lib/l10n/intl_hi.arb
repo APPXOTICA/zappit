@@ -268,8 +268,6 @@
   "noOpenTabs": "कोई टैब खुला नहीं है",
   "windowNumber": "विंडो {number}",
   "untitled": "बिना शीर्षक",
-  "noBrowser": "कोई ब्राउज़र नहीं",
-  "openBrowserForTabs": "टैब देखने के लिए Zappit एक्सटेंशन वाला ब्राउज़र खोलें।",
   "cantLoadPage": "यह पेज लोड नहीं हो सकता",
   "checkConnectionShort": "कनेक्शन देखें और फिर से कोशिश करें।",
   "tryAgain": "फिर से कोशिश करें",

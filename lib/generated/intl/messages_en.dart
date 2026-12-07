@@ -324,7 +324,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Next frame"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Next tab"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Next video"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("No browser"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "No browser is connected. Open your browser with the Zappit extension and try again.",
     ),
@@ -435,9 +434,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your phone is now your remote",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Open a link"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Open your browser with the Zappit extension to see its tabs.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Open a link in the browser",
     ),

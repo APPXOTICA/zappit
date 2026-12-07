@@ -268,8 +268,6 @@
   "noOpenTabs": "Nessuna scheda aperta",
   "windowNumber": "Finestra {number}",
   "untitled": "Senza titolo",
-  "noBrowser": "Nessun browser",
-  "openBrowserForTabs": "Apri il browser con l’estensione Zappit per vederne le schede.",
   "cantLoadPage": "Impossibile caricare questa pagina",
   "checkConnectionShort": "Controlla la connessione e riprova.",
   "tryAgain": "Riprova",

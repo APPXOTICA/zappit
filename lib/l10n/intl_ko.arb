@@ -268,8 +268,6 @@
   "noOpenTabs": "열린 탭이 없어요",
   "windowNumber": "창 {number}",
   "untitled": "제목 없음",
-  "noBrowser": "브라우저 없음",
-  "openBrowserForTabs": "탭을 보려면 Zappit 확장 프로그램이 있는 브라우저를 여세요.",
   "cantLoadPage": "페이지를 불러올 수 없어요",
   "checkConnectionShort": "연결을 확인하고 다시 시도하세요.",
   "tryAgain": "다시 시도",

@@ -268,8 +268,6 @@
   "noOpenTabs": "Žádné otevřené karty",
   "windowNumber": "Okno {number}",
   "untitled": "Bez názvu",
-  "noBrowser": "Žádný prohlížeč",
-  "openBrowserForTabs": "Otevřete prohlížeč s rozšířením Zappit a uvidíte jeho karty.",
   "cantLoadPage": "Stránku nejde načíst",
   "checkConnectionShort": "Zkontrolujte připojení a zkuste to znovu.",
   "tryAgain": "Zkusit znovu",

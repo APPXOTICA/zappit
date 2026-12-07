@@ -268,8 +268,6 @@
   "noOpenTabs": "Nenhuma aba aberta",
   "windowNumber": "Janela {number}",
   "untitled": "Sem título",
-  "noBrowser": "Nenhum navegador",
-  "openBrowserForTabs": "Abra seu navegador com a extensão do Zappit para ver as abas dele.",
   "cantLoadPage": "Não foi possível carregar esta página",
   "checkConnectionShort": "Verifique sua conexão e tente de novo.",
   "tryAgain": "Tentar de novo",

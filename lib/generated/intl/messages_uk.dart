@@ -333,7 +333,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextFrame": MessageLookupByLibrary.simpleMessage("Наступний кадр"),
     "nextTab": MessageLookupByLibrary.simpleMessage("Наступна вкладка"),
     "nextVideo": MessageLookupByLibrary.simpleMessage("Наступне відео"),
-    "noBrowser": MessageLookupByLibrary.simpleMessage("Немає браузера"),
     "noBrowserConnectedShare": MessageLookupByLibrary.simpleMessage(
       "Немає підключеного браузера. Відкрийте браузер із розширенням Zappit і спробуйте ще раз.",
     ),
@@ -450,9 +449,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Тепер ваш телефон — це пульт",
     ),
     "openALink": MessageLookupByLibrary.simpleMessage("Відкрити посилання"),
-    "openBrowserForTabs": MessageLookupByLibrary.simpleMessage(
-      "Відкрийте браузер із розширенням Zappit, щоб побачити його вкладки.",
-    ),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Відкрити посилання в браузері",
     ),

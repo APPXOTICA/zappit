@@ -38,6 +38,26 @@ abstract final class PlaybackMath {
     return '$text×';
   }
 
+  /// Presets that play slower than their label: 0.75× plays at 0.7, 0.5× at
+  /// 0.4 (the label stays). Label → rate sent to the browser.
+  static const _slowerRates = [(0.75, 0.7), (0.5, 0.4)];
+
+  /// The rate to play for a speed button's [shown] value.
+  static double actualRate(double shown) {
+    for (final (label, rate) in _slowerRates) {
+      if ((label - shown).abs() < 0.005) return rate;
+    }
+    return shown;
+  }
+
+  /// The speed button for the browser's [actual] rate (0.7 → 0.75×, 0.4 → 0.5×).
+  static double shownRate(double actual) {
+    for (final (label, rate) in _slowerRates) {
+      if ((rate - actual).abs() < 0.005) return label;
+    }
+    return actual;
+  }
+
   static bool isFreeSpeed(double rate) => freeSpeeds.any((f) => (f - rate).abs() < 0.005);
 
   /// `23:40`, `3:00:00`

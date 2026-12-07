@@ -268,8 +268,6 @@
   "noOpenTabs": "開いているタブはありません",
   "windowNumber": "ウィンドウ {number}",
   "untitled": "無題",
-  "noBrowser": "ブラウザなし",
-  "openBrowserForTabs": "タブを表示するには、Zappit 拡張機能の入ったブラウザを開いてください。",
   "cantLoadPage": "ページを読み込めません",
   "checkConnectionShort": "接続を確認して、もう一度お試しください。",
   "tryAgain": "再試行",
