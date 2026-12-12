@@ -24,6 +24,13 @@ class _QrScanBoxState extends ConsumerState<QrScanBox> {
   final _scanner = MobileScannerController(formats: const [BarcodeFormat.qrCode]);
   bool _claiming = false;
   String? _lastCode;
+  DateTime? _lastSeenAt;
+
+  /// A code that was answered (a notice or dialog, errors too) is claimed again
+  /// once the QR has left the camera view for this long and shown up again.
+  /// While it stays in view it is ignored, so a failure (no network, a refused
+  /// App Check token) doesn't repeat as long as the QR is in front of the camera.
+  static const _rescanGap = Duration(milliseconds: 1000);
 
   @override
   void dispose() {
@@ -32,16 +39,18 @@ class _QrScanBoxState extends ConsumerState<QrScanBox> {
   }
 
   Future<void> _onDetect(BarcodeCapture capture) async {
-    if (_claiming) return;
     final code = capture.barcodes.map((b) => pairingCodeFrom(b.rawValue)).nonNulls.firstOrNull;
-    // The same failed code stays in view: wait for a new one.
-    if (code == null || code == _lastCode) return;
+    if (code == null) return;
+    final now = DateTime.now();
+    final lastSeenAt = _lastSeenAt;
+    final stillInView = code == _lastCode && lastSeenAt != null && now.difference(lastSeenAt) < _rescanGap;
+    _lastSeenAt = now;
+    if (_claiming || stillInView) return;
     _lastCode = code;
     setState(() => _claiming = true);
     final result = await ref.read(pairingServiceProvider).claimWithFeedback(code, overlay: false);
     if (!mounted) return;
     setState(() => _claiming = false);
-    if (result == PairResult.failed) _lastCode = null; // network: the same code may work now
     if (result == PairResult.connected) widget.onConnected?.call();
   }
 

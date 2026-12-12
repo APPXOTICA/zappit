@@ -3349,22 +3349,62 @@ class S {
     );
   }
 
-  /// `Your phone is now your remote`
-  String get onboardingWelcomeTitle {
+  /// `Control {platforms} from your phone`
+  String onboardingWelcomeTitle(String platforms) {
     return Intl.message(
-      'Your phone is now your remote',
+      'Control $platforms from your phone',
       name: 'onboardingWelcomeTitle',
-      desc: 'Onboarding welcome screen (before step 1): title. Shown on two balanced lines.',
+      desc: 'Onboarding welcome screen (before step 1): title. {platforms} is the sites named in accent color (YouTube & Netflix, brand names, not translated); it is kept on one line. Shown on two balanced lines.',
+      args: [platforms],
+    );
+  }
+
+  /// `Pause, seek, and skip ads from your bed.`
+  String get onboardingWelcomeBody {
+    return Intl.message(
+      'Pause, seek, and skip ads from your bed.',
+      name: 'onboardingWelcomeBody',
+      desc: 'Onboarding welcome screen: text under the title. In English the second sentence is kept on one line.',
       args: [],
     );
   }
 
-  /// `Control any video in your browser. Setup takes just two quick steps.`
-  String get onboardingWelcomeBody {
+  /// `Speed Control`
+  String get onboardingBenefitSpeed {
     return Intl.message(
-      'Control any video in your browser. Setup takes just two quick steps.',
-      name: 'onboardingWelcomeBody',
-      desc: 'Onboarding welcome screen: text under the title.',
+      'Speed Control',
+      name: 'onboardingBenefitSpeed',
+      desc: 'Onboarding welcome screen: benefit chip, playback speed control.',
+      args: [],
+    );
+  }
+
+  /// `A-B Loop`
+  String get onboardingBenefitAbLoop {
+    return Intl.message(
+      'A-B Loop',
+      name: 'onboardingBenefitAbLoop',
+      desc: 'Onboarding welcome screen: benefit chip, A-B loop of a section.',
+      args: [],
+    );
+  }
+
+  /// `Frame Seek`
+  String get onboardingBenefitFrameSeek {
+    return Intl.message(
+      'Frame Seek',
+      name: 'onboardingBenefitFrameSeek',
+      desc: 'Onboarding welcome screen: benefit chip, frame-by-frame seeking.',
+      args: [],
+    );
+  }
+
+  /// `Skip Ads`
+  String get onboardingBenefitSkipAds {
+    return Intl.message(
+      'Skip Ads',
+      name: 'onboardingBenefitSkipAds',
+      desc: 'Onboarding welcome screen: benefit chip, skipping ads.',
       args: [],
     );
   }

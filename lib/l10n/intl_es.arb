@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Tus móviles",
   "obAnimConnectComputer": "Conecta con tu ordenador",
   "onboardingIconHelpLabel": "¿No ves el icono de Zappit? Abre la respuesta en las preguntas frecuentes",
-  "onboardingWelcomeTitle": "Tu móvil ya es tu mando",
-  "onboardingWelcomeBody": "Controla cualquier vídeo de tu navegador. Se configura en solo dos pasos.",
+  "onboardingWelcomeTitle": "Controla {platforms} desde tu teléfono",
+  "onboardingWelcomeBody": "Pausa, busca y salta anuncios desde la cama.",
+  "onboardingBenefitSpeed": "Velocidad",
+  "onboardingBenefitAbLoop": "Bucle A-B",
+  "onboardingBenefitFrameSeek": "Fotograma a fotograma",
+  "onboardingBenefitSkipAds": "Saltar anuncios",
   "onboardingGetStarted": "Empezar",
   "onboarding0AnimLabel": "Al tocar reproducir/pausa en la app de Zappit, el vídeo del portátil se pausa y se reanuda"
 }

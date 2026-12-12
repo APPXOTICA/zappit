@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Vaše telefony",
   "obAnimConnectComputer": "Připojte se k počítači",
   "onboardingIconHelpLabel": "Nevidíte ikonu Zappit? Otevře odpověď v častých dotazech",
-  "onboardingWelcomeTitle": "Z telefonu je teď ovladač",
-  "onboardingWelcomeBody": "Ovládejte jakékoli video v prohlížeči. Nastavení zabere jen dva rychlé kroky.",
+  "onboardingWelcomeTitle": "Ovládejte {platforms} z telefonu",
+  "onboardingWelcomeBody": "Pozastavte, přetáčejte a přeskakujte reklamy z postele.",
+  "onboardingBenefitSpeed": "Rychlost přehrávání",
+  "onboardingBenefitAbLoop": "Smyčka A-B",
+  "onboardingBenefitFrameSeek": "Po snímcích",
+  "onboardingBenefitSkipAds": "Přeskočit reklamy",
   "onboardingGetStarted": "Začít",
   "onboarding0AnimLabel": "Klepnutí na přehrát/pozastavit v aplikaci Zappit pozastaví a znovu spustí video v notebooku"
 }

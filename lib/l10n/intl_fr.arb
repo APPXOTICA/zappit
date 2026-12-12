@@ -178,7 +178,7 @@
   "upNextCountdown": "À suivre · lecture dans {count} s",
   "upNext": "À suivre",
   "playNow": "Lire maintenant",
-  "chooseNextVideo": "Choisissez la vidéo suivante",
+  "chooseNextVideo": "Choisir la vidéo suivante",
   "close": "Fermer",
   "youtubeHome": "Accueil YouTube",
   "watchAgain": "Revoir",
@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Vos téléphones",
   "obAnimConnectComputer": "Connectez-vous à votre ordinateur",
   "onboardingIconHelpLabel": "Vous ne voyez pas l’icône Zappit ? Ouvre la réponse dans la FAQ",
-  "onboardingWelcomeTitle": "Votre téléphone devient votre télécommande",
-  "onboardingWelcomeBody": "Contrôlez n’importe quelle vidéo dans votre navigateur. La configuration se fait en deux étapes rapides.",
+  "onboardingWelcomeTitle": "Contrôlez {platforms} depuis votre téléphone",
+  "onboardingWelcomeBody": "Mettez en pause, naviguez et passez les pubs depuis votre lit.",
+  "onboardingBenefitSpeed": "Vitesse de lecture",
+  "onboardingBenefitAbLoop": "Boucle A-B",
+  "onboardingBenefitFrameSeek": "Image par image",
+  "onboardingBenefitSkipAds": "Passer les pubs",
   "onboardingGetStarted": "Commencer",
   "onboarding0AnimLabel": "Toucher lecture/pause dans l’app Zappit met en pause puis relance la vidéo sur l’ordinateur portable"
 }

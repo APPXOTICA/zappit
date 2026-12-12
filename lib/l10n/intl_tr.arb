@@ -178,7 +178,7 @@
   "upNextCountdown": "Sıradaki · {count} sn sonra başlıyor",
   "upNext": "Sıradaki",
   "playNow": "Şimdi oynat",
-  "chooseNextVideo": "Sonraki videoyu seçin",
+  "chooseNextVideo": "Sonraki videoyu seç",
   "close": "Kapat",
   "youtubeHome": "YouTube ana sayfası",
   "watchAgain": "Tekrar izle",
@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Telefonlarınız",
   "obAnimConnectComputer": "Bilgisayarınıza bağlanın",
   "onboardingIconHelpLabel": "Zappit simgesini göremiyor musunuz? Yanıtı SSS’de açar",
-  "onboardingWelcomeTitle": "Telefonunuz artık bir kumanda",
-  "onboardingWelcomeBody": "Tarayıcınızdaki her videoyu kontrol edin. Kurulum yalnızca iki kısa adımda tamamlanır.",
+  "onboardingWelcomeTitle": "{platforms} oynatımını telefonunuzdan kontrol edin",
+  "onboardingWelcomeBody": "Yatağınızdan duraklatın, ileri geri sarın ve reklamları atlayın.",
+  "onboardingBenefitSpeed": "Hız kontrolü",
+  "onboardingBenefitAbLoop": "A-B döngüsü",
+  "onboardingBenefitFrameSeek": "Kare kare",
+  "onboardingBenefitSkipAds": "Reklamları atla",
   "onboardingGetStarted": "Başlayalım",
   "onboarding0AnimLabel": "Zappit uygulamasında oynat/duraklat düğmesine dokunmak, dizüstü bilgisayardaki videoyu duraklatıp yeniden başlatır"
 }

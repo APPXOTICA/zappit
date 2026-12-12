@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Telefonjaid",
   "obAnimConnectComputer": "Csatlakozz a számítógépedhez",
   "onboardingIconHelpLabel": "Nem látod a Zappit ikont? Megnyitja a választ a GYIK-ben",
-  "onboardingWelcomeTitle": "A telefonod mostantól távirányító",
-  "onboardingWelcomeBody": "Irányíts bármilyen videót a böngésződben. A beállítás csak két gyors lépés.",
+  "onboardingWelcomeTitle": "Irányítsd a {platforms} lejátszását telefonról",
+  "onboardingWelcomeBody": "Szüneteltess, tekerj és ugord át a reklámokat az ágyból.",
+  "onboardingBenefitSpeed": "Sebesség",
+  "onboardingBenefitAbLoop": "A-B ismétlés",
+  "onboardingBenefitFrameSeek": "Képkockánként",
+  "onboardingBenefitSkipAds": "Reklám átugrása",
   "onboardingGetStarted": "Kezdjük",
   "onboarding0AnimLabel": "A Zappit alkalmazás lejátszás/szünet gombjára koppintva a laptopon szünetel, majd folytatódik a videó"
 }

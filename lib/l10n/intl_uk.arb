@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Ваші телефони",
   "obAnimConnectComputer": "Підключіться до комп’ютера",
   "onboardingIconHelpLabel": "Не бачите значка Zappit? Відкриває відповідь у розділі «Запитання й відповіді»",
-  "onboardingWelcomeTitle": "Тепер ваш телефон — це пульт",
-  "onboardingWelcomeBody": "Керуйте будь-яким відео в браузері. Налаштування займе лише два короткі кроки.",
+  "onboardingWelcomeTitle": "Керуйте {platforms} зі смартфона",
+  "onboardingWelcomeBody": "Пауза, перемотування й пропуск реклами просто з ліжка.",
+  "onboardingBenefitSpeed": "Швидкість",
+  "onboardingBenefitAbLoop": "Повтор A-B",
+  "onboardingBenefitFrameSeek": "Покадрово",
+  "onboardingBenefitSkipAds": "Пропуск реклами",
   "onboardingGetStarted": "Почати",
   "onboarding0AnimLabel": "Натискання кнопки відтворення/паузи в застосунку Zappit ставить відео на ноутбуці на паузу й знову запускає його"
 }

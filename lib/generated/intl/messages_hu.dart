@@ -56,75 +56,78 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m16(current, total) => "${current}/${total}. lépés";
 
-  static String m17(site) => "${site} megnyitása";
+  static String m17(platforms) =>
+      "Irányítsd a ${platforms} lejátszását telefonról";
 
-  static String m18(browser) => "Megnyitva: ${browser}";
+  static String m18(site) => "${site} megnyitása";
 
-  static String m19(browser) => "Megnyitás: ${browser}…";
+  static String m19(browser) => "Megnyitva: ${browser}";
 
-  static String m20(price) => "${price} / hó";
+  static String m20(browser) => "Megnyitás: ${browser}…";
 
-  static String m21(price) => "${price} / év";
+  static String m21(price) => "${price} / hó";
 
-  static String m22(date) =>
+  static String m22(price) => "${price} / év";
+
+  static String m23(date) =>
       "Az ingyenes Pro-próbaidőszakod lejárata: ${date}. Fizess elő, mielőtt lejár, és minden Pro funkció megszakítás nélkül megmarad.";
 
-  static String m23(proName) =>
+  static String m24(proName) =>
       "Az ingyenes Pro-próbaidőszakod véget ért. A ${proName} előfizetéssel minden Pro funkció megmarad.";
 
-  static String m24(days) =>
+  static String m25(days) =>
       "Használd ingyen a Zappit Pro összes funkcióját ${days} napig. Teljesen ingyenes, a végén sincs automatikus fizetés.";
 
-  static String m25(date) => "Pro-próbaidőszak vége: ${date}";
+  static String m26(date) => "Pro-próbaidőszak vége: ${date}";
 
-  static String m26(proName) => "${proName} visszaállítva";
+  static String m27(proName) => "${proName} visszaállítva";
 
-  static String m27(site) => "${site} eltávolítása a Kedvencekből";
+  static String m28(site) => "${site} eltávolítása a Kedvencekből";
 
-  static String m28(site) => "${site} eltávolítva a Kedvencekből";
+  static String m29(site) => "${site} eltávolítva a Kedvencekből";
 
-  static String m29(site) => "${site} áthelyezése";
+  static String m30(site) => "${site} áthelyezése";
 
-  static String m30(percent) => "${percent}% megtakarítás";
+  static String m31(percent) => "${percent}% megtakarítás";
 
-  static String m31(number) => "${number}. évad";
+  static String m32(number) => "${number}. évad";
 
-  static String m32(count) => "${count} mp";
+  static String m33(count) => "${count} mp";
 
-  static String m33(site) => "${site} beállításai";
+  static String m34(site) => "${site} beállításai";
 
-  static String m34(count) =>
+  static String m35(count) =>
       "Visszaállt 1x-es sebességre. Pro nélkül ezt a sebességet ${count} másodpercig használhatod.";
 
-  static String m35(browser) => "Csatlakoztatva: ${browser}";
+  static String m36(browser) => "Csatlakoztatva: ${browser}";
 
-  static String m36(browser) => "Nincs csatlakoztatva: ${browser}";
+  static String m37(browser) => "Nincs csatlakoztatva: ${browser}";
 
-  static String m37(price, date) =>
+  static String m38(price, date) =>
       "Az ingyenes próbád holnap lejár. ${date} napon ${price} terhelés történik. Ha nem szeretnéd folytatni, mondd le előtte az előfizetést.";
 
-  static String m38(price) =>
+  static String m39(price) =>
       "Ingyenes próbaidőszakkal indul, utána ${price}/év.";
 
-  static String m39(count, price) =>
+  static String m40(count, price) =>
       "${count} napos ingyenes próbaidőszakkal indul, utána ${price}/év.";
 
-  static String m40(count, price) =>
+  static String m41(count, price) =>
       "${count} hónapos ingyenes próbaidőszakkal indul, utána ${price}/év.";
 
-  static String m41(count, price) =>
+  static String m42(count, price) =>
       "${count} éves ingyenes próbaidőszakkal indul, utána ${price}/év.";
 
-  static String m42(count) => "Következik · ${count} mp múlva";
+  static String m43(count) => "Következik · ${count} mp múlva";
 
-  static String m43(count) => "Voice Boost próba, még ${count} másodperc";
+  static String m44(count) => "Voice Boost próba, még ${count} másodperc";
 
-  static String m44(count) =>
+  static String m45(count) =>
       "A Voice Boost kikapcsolt. Pro nélkül a Voice Boostot ${count} másodpercig használhatod.";
 
-  static String m45(proName) => "🎉 ${proName} aktiválva! 🤗";
+  static String m46(proName) => "🎉 ${proName} aktiválva! 🤗";
 
-  static String m46(number) => "${number}. ablak";
+  static String m47(number) => "${number}. ablak";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -422,6 +425,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
       "Kattintás a Zappit ikonra a böngésző eszköztárán",
     ),
+    "onboardingBenefitAbLoop": MessageLookupByLibrary.simpleMessage(
+      "A-B ismétlés",
+    ),
+    "onboardingBenefitFrameSeek": MessageLookupByLibrary.simpleMessage(
+      "Képkockánként",
+    ),
+    "onboardingBenefitSkipAds": MessageLookupByLibrary.simpleMessage(
+      "Reklám átugrása",
+    ),
+    "onboardingBenefitSpeed": MessageLookupByLibrary.simpleMessage("Sebesség"),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Kezdjük"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "Nem látod a Zappit ikont?",
@@ -439,18 +452,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingStepCount": m15,
     "onboardingStepLabel": m16,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
-      "Irányíts bármilyen videót a böngésződben. A beállítás csak két gyors lépés.",
+      "Szüneteltess, tekerj és ugord át a reklámokat az ágyból.",
     ),
-    "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage(
-      "A telefonod mostantól távirányító",
-    ),
+    "onboardingWelcomeTitle": m17,
     "openALink": MessageLookupByLibrary.simpleMessage("Link megnyitása"),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "Link megnyitása a böngészőben",
     ),
-    "openSite": m17,
-    "openedIn": m18,
-    "openingIn": m19,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "Ez a kód lejárt. Olvasd be az új kódot a számítógépen.",
     ),
@@ -510,8 +521,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("Előző képkocka"),
     "previousTab": MessageLookupByLibrary.simpleMessage("Előző lap"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("Előző videó"),
-    "pricePerMonth": m20,
-    "pricePerYear": m21,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Adatvédelmi irányelvek",
     ),
@@ -536,20 +547,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Korlátlan Voice Boost",
     ),
-    "proPreviewActiveBanner": m22,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Köszönjük, hogy kipróbáltad a Zappit Pro-t! Fizess elő, és minden Pro funkció megszakítás nélkül megmarad.",
     ),
-    "proPreviewEndedSubtitle": m23,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "Véget ért az ingyenes Pro-próbaidőszakod",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "Holnap lejár az ingyenes Pro-próbaidőszakod",
     ),
-    "proPreviewStarted": m24,
-    "proPreviewUntil": m25,
-    "proRestored": m26,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "A Pro előfizetésed lejárt",
     ),
@@ -583,12 +594,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "Távirányító beállításai",
     ),
-    "removeFromFavorites": m27,
-    "removedFromFavorites": m28,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "Tarts lenyomva egy elemet, majd húzd a sorrend módosításához",
     ),
-    "reorderSite": m29,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("Ismétlés ki"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage(
       "Ismétlés kikapcsolva",
@@ -606,12 +617,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("Jobbra"),
     "save": MessageLookupByLibrary.simpleMessage("Mentés"),
-    "savePercent": m30,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage(
       "Kategóriák keresése",
     ),
-    "seasonNumber": m31,
-    "secondsShort": m32,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("Ugrás hossza"),
     "select": MessageLookupByLibrary.simpleMessage("Kiválasztás"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -631,7 +642,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "A lejátszási lista véletlen sorrendben megy",
     ),
-    "siteSettings": m33,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("Web"),
     "skipAd": MessageLookupByLibrary.simpleMessage("Hirdetés átugrása"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("Intró átugrása"),
@@ -644,12 +655,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Miért nincs hang?",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("Hang"),
-    "speedTrialOver": m34,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "Ingyenes próba indítása",
     ),
-    "statusConnectedTo": m35,
-    "statusNotConnectedTo": m36,
+    "statusConnectedTo": m36,
+    "statusNotConnectedTo": m37,
     "storeProblem": MessageLookupByLibrary.simpleMessage(
       "Hiba történt a vásárlás során. Próbáld újra egy kicsit később.",
     ),
@@ -682,7 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Felhasználási feltételek",
     ),
     "theaterMode": MessageLookupByLibrary.simpleMessage("Moziüzemmód"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m38,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Ingyenes próba emlékeztető",
     ),
@@ -698,10 +709,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Próbaidőszak-emlékeztető",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m39,
+    "trialTermsDays": m40,
+    "trialTermsMonths": m41,
+    "trialTermsYears": m42,
     "tryAgain": MessageLookupByLibrary.simpleMessage("Újra"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "Előbb kapcsold ki az A-B Loopot",
@@ -713,7 +724,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("Névtelen"),
     "up": MessageLookupByLibrary.simpleMessage("Fel"),
     "upNext": MessageLookupByLibrary.simpleMessage("Következik"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m43,
     "upgrade": MessageLookupByLibrary.simpleMessage("Váltás Pro-ra"),
     "videoQuality": MessageLookupByLibrary.simpleMessage("Videóminőség"),
     "view": MessageLookupByLibrary.simpleMessage("Megtekintés"),
@@ -722,8 +733,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost ki"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost be"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m44,
+    "voiceBoostTrialOver": m45,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost be: a beszéd jobban érthető",
     ),
@@ -737,8 +748,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("Újranézés"),
     "watching": MessageLookupByLibrary.simpleMessage("Ezt nézed"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m46,
+    "windowNumber": m47,
     "yearly": MessageLookupByLibrary.simpleMessage("Éves"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("a böngésződ"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("Csatlakoztatva!"),

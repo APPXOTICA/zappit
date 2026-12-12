@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Seus celulares",
   "obAnimConnectComputer": "Conecte-se ao computador",
   "onboardingIconHelpLabel": "Não está vendo o ícone do Zappit? Abre a resposta nas perguntas frequentes",
-  "onboardingWelcomeTitle": "Seu celular agora é o controle remoto",
-  "onboardingWelcomeBody": "Controle qualquer vídeo no navegador. A configuração leva só duas etapas rápidas.",
+  "onboardingWelcomeTitle": "Controle {platforms} pelo celular",
+  "onboardingWelcomeBody": "Pause, navegue e pule anúncios direto da cama.",
+  "onboardingBenefitSpeed": "Velocidade",
+  "onboardingBenefitAbLoop": "Loop A-B",
+  "onboardingBenefitFrameSeek": "Quadro a quadro",
+  "onboardingBenefitSkipAds": "Pular anúncios",
   "onboardingGetStarted": "Começar",
   "onboarding0AnimLabel": "Tocar em reproduzir/pausar no app Zappit pausa e retoma o vídeo no notebook"
 }

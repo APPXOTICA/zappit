@@ -331,8 +331,12 @@
   "obAnimYourPhones": "你的手机",
   "obAnimConnectComputer": "连接到你的电脑",
   "onboardingIconHelpLabel": "看不到 Zappit 图标？在常见问题中打开答案",
-  "onboardingWelcomeTitle": "你的手机就是遥控器",
-  "onboardingWelcomeBody": "控制浏览器中的任何视频。只需两个简单步骤即可完成设置。",
+  "onboardingWelcomeTitle": "用手机控制 {platforms}",
+  "onboardingWelcomeBody": "躺在床上就能暂停、快进快退、跳过广告。",
+  "onboardingBenefitSpeed": "倍速控制",
+  "onboardingBenefitAbLoop": "A-B 循环",
+  "onboardingBenefitFrameSeek": "逐帧定位",
+  "onboardingBenefitSkipAds": "跳过广告",
   "onboardingGetStarted": "开始",
   "onboarding0AnimLabel": "在 Zappit 应用中点按播放/暂停按钮，笔记本电脑上的视频随之暂停和继续播放"
 }

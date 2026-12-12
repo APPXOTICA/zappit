@@ -1588,13 +1588,35 @@
   "@onboardingIconHelpLabel": {
     "description": "Onboarding step 2: accessibility label of the help row."
   },
-  "onboardingWelcomeTitle": "Your phone is now your remote",
+  "onboardingWelcomeTitle": "Control {platforms} from your phone",
   "@onboardingWelcomeTitle": {
-    "description": "Onboarding welcome screen (before step 1): title. Shown on two balanced lines."
+    "description": "Onboarding welcome screen (before step 1): title. {platforms} is the sites named in accent color (YouTube & Netflix, brand names, not translated); it is kept on one line. Shown on two balanced lines.",
+    "placeholders": {
+      "platforms": {
+        "type": "String",
+        "example": "YouTube & Netflix"
+      }
+    }
   },
-  "onboardingWelcomeBody": "Control any video in your browser. Setup takes just two quick steps.",
+  "onboardingWelcomeBody": "Pause, seek, and skip ads from your bed.",
   "@onboardingWelcomeBody": {
-    "description": "Onboarding welcome screen: text under the title."
+    "description": "Onboarding welcome screen: text under the title. In English the second sentence is kept on one line."
+  },
+  "onboardingBenefitSpeed": "Speed Control",
+  "@onboardingBenefitSpeed": {
+    "description": "Onboarding welcome screen: benefit chip, playback speed control."
+  },
+  "onboardingBenefitAbLoop": "A-B Loop",
+  "@onboardingBenefitAbLoop": {
+    "description": "Onboarding welcome screen: benefit chip, A-B loop of a section."
+  },
+  "onboardingBenefitFrameSeek": "Frame Seek",
+  "@onboardingBenefitFrameSeek": {
+    "description": "Onboarding welcome screen: benefit chip, frame-by-frame seeking."
+  },
+  "onboardingBenefitSkipAds": "Skip Ads",
+  "@onboardingBenefitSkipAds": {
+    "description": "Onboarding welcome screen: benefit chip, skipping ads."
   },
   "onboardingGetStarted": "Get started",
   "@onboardingGetStarted": {

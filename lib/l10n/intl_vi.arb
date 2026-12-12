@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Điện thoại của bạn",
   "obAnimConnectComputer": "Kết nối với máy tính",
   "onboardingIconHelpLabel": "Không thấy biểu tượng Zappit? Mở câu trả lời trong Câu hỏi thường gặp",
-  "onboardingWelcomeTitle": "Điện thoại giờ là điều khiển của bạn",
-  "onboardingWelcomeBody": "Điều khiển mọi video trong trình duyệt. Chỉ cần hai bước nhanh chóng để thiết lập.",
+  "onboardingWelcomeTitle": "Điều khiển {platforms} từ điện thoại",
+  "onboardingWelcomeBody": "Tạm dừng, tua và bỏ qua quảng cáo ngay từ giường.",
+  "onboardingBenefitSpeed": "Tốc độ phát",
+  "onboardingBenefitAbLoop": "Lặp A-B",
+  "onboardingBenefitFrameSeek": "Từng khung hình",
+  "onboardingBenefitSkipAds": "Bỏ qua quảng cáo",
   "onboardingGetStarted": "Bắt đầu",
   "onboarding0AnimLabel": "Chạm nút phát/tạm dừng trong ứng dụng Zappit sẽ tạm dừng rồi phát tiếp video trên máy tính xách tay"
 }

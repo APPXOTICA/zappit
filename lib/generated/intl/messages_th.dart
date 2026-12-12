@@ -56,74 +56,76 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m16(current, total) => "ขั้นตอนที่ ${current} จาก ${total}";
 
-  static String m17(site) => "เปิด ${site}";
+  static String m17(platforms) => "ควบคุม ${platforms} จากโทรศัพท์ของคุณ";
 
-  static String m18(browser) => "เปิดใน ${browser} แล้ว";
+  static String m18(site) => "เปิด ${site}";
 
-  static String m19(browser) => "กำลังเปิดใน ${browser}…";
+  static String m19(browser) => "เปิดใน ${browser} แล้ว";
 
-  static String m20(price) => "${price} / เดือน";
+  static String m20(browser) => "กำลังเปิดใน ${browser}…";
 
-  static String m21(price) => "${price} / ปี";
+  static String m21(price) => "${price} / เดือน";
 
-  static String m22(date) =>
+  static String m22(price) => "${price} / ปี";
+
+  static String m23(date) =>
       "ทดลองใช้ Pro ฟรีได้ถึง ${date} สมัครสมาชิกก่อนวันดังกล่าวเพื่อใช้ฟีเจอร์ Pro ทั้งหมดต่อได้โดยไม่สะดุด";
 
-  static String m23(proName) =>
+  static String m24(proName) =>
       "ช่วงทดลองใช้ Pro ฟรีสิ้นสุดแล้ว ใช้ฟีเจอร์ Pro ทั้งหมดต่อได้ด้วย ${proName}";
 
-  static String m24(days) =>
+  static String m25(days) =>
       "ใช้ฟีเจอร์ทั้งหมดของ Zappit Pro ได้ฟรี ${days} วัน ไม่มีการเรียกเก็บเงินใดๆ ทั้งสิ้น";
 
-  static String m25(date) => "ทดลองใช้ Pro ฟรีถึง ${date}";
+  static String m26(date) => "ทดลองใช้ Pro ฟรีถึง ${date}";
 
-  static String m26(proName) => "กู้คืน ${proName} แล้ว";
+  static String m27(proName) => "กู้คืน ${proName} แล้ว";
 
-  static String m27(site) => "นำ ${site} ออกจากรายการโปรด";
+  static String m28(site) => "นำ ${site} ออกจากรายการโปรด";
 
-  static String m28(site) => "นำ ${site} ออกจากรายการโปรดแล้ว";
+  static String m29(site) => "นำ ${site} ออกจากรายการโปรดแล้ว";
 
-  static String m29(site) => "จัดลำดับ ${site}";
+  static String m30(site) => "จัดลำดับ ${site}";
 
-  static String m30(percent) => "ประหยัด ${percent}%";
+  static String m31(percent) => "ประหยัด ${percent}%";
 
-  static String m31(number) => "ซีซัน ${number}";
+  static String m32(number) => "ซีซัน ${number}";
 
-  static String m32(count) => "${count} วิ";
+  static String m33(count) => "${count} วิ";
 
-  static String m33(site) => "การตั้งค่า ${site}";
+  static String m34(site) => "การตั้งค่า ${site}";
 
-  static String m34(count) =>
+  static String m35(count) =>
       "กลับเป็น 1x แล้ว หากไม่มี Pro จะใช้ความเร็วนี้ได้ ${count} วินาที";
 
-  static String m35(browser) => "เชื่อมต่อกับ ${browser} อยู่";
+  static String m36(browser) => "เชื่อมต่อกับ ${browser} อยู่";
 
-  static String m36(browser) => "ไม่ได้เชื่อมต่อกับ ${browser}";
+  static String m37(browser) => "ไม่ได้เชื่อมต่อกับ ${browser}";
 
-  static String m37(price, date) =>
+  static String m38(price, date) =>
       "การทดลองใช้ฟรีของคุณจะสิ้นสุดพรุ่งนี้ ระบบจะเรียกเก็บเงิน ${price} ในวันที่ ${date} หากไม่ต้องการใช้ต่อ โปรดยกเลิกการสมัครสมาชิกก่อนวันดังกล่าว";
 
-  static String m38(price) => "เริ่มด้วยการทดลองใช้ฟรี จากนั้นชำระ ${price}/ปี";
-
-  static String m39(count, price) =>
-      "เริ่มด้วยการทดลองใช้ฟรี ${count} วัน จากนั้นชำระ ${price}/ปี";
+  static String m39(price) => "เริ่มด้วยการทดลองใช้ฟรี จากนั้นชำระ ${price}/ปี";
 
   static String m40(count, price) =>
-      "เริ่มด้วยการทดลองใช้ฟรี ${count} เดือน จากนั้นชำระ ${price}/ปี";
+      "เริ่มด้วยการทดลองใช้ฟรี ${count} วัน จากนั้นชำระ ${price}/ปี";
 
   static String m41(count, price) =>
+      "เริ่มด้วยการทดลองใช้ฟรี ${count} เดือน จากนั้นชำระ ${price}/ปี";
+
+  static String m42(count, price) =>
       "เริ่มด้วยการทดลองใช้ฟรี ${count} ปี จากนั้นชำระ ${price}/ปี";
 
-  static String m42(count) => "ถัดไป · เล่นใน ${count} วิ";
+  static String m43(count) => "ถัดไป · เล่นใน ${count} วิ";
 
-  static String m43(count) => "ทดลองใช้ Voice Boost เหลืออีก ${count} วินาที";
+  static String m44(count) => "ทดลองใช้ Voice Boost เหลืออีก ${count} วินาที";
 
-  static String m44(count) =>
+  static String m45(count) =>
       "ปิด Voice Boost แล้ว หากไม่มี Pro จะใช้ Voice Boost ได้ ${count} วินาที";
 
-  static String m45(proName) => "🎉 อัปเกรดเป็น ${proName} เรียบร้อยแล้ว 🤗";
+  static String m46(proName) => "🎉 อัปเกรดเป็น ${proName} เรียบร้อยแล้ว 🤗";
 
-  static String m46(number) => "หน้าต่าง ${number}";
+  static String m47(number) => "หน้าต่าง ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -405,6 +407,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
       "คลิกไอคอน Zappit ในแถบเครื่องมือของเบราว์เซอร์",
     ),
+    "onboardingBenefitAbLoop": MessageLookupByLibrary.simpleMessage(
+      "วนซ้ำ A-B",
+    ),
+    "onboardingBenefitFrameSeek": MessageLookupByLibrary.simpleMessage(
+      "เลื่อนทีละเฟรม",
+    ),
+    "onboardingBenefitSkipAds": MessageLookupByLibrary.simpleMessage(
+      "ข้ามโฆษณา",
+    ),
+    "onboardingBenefitSpeed": MessageLookupByLibrary.simpleMessage(
+      "ปรับความเร็ว",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("เริ่มต้น"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "ไม่เห็นไอคอน Zappit ใช่ไหม",
@@ -422,18 +436,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingStepCount": m15,
     "onboardingStepLabel": m16,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
-      "ควบคุมทุกวิดีโอในเบราว์เซอร์ ตั้งค่าเพียงสองขั้นตอนง่ายๆ",
+      "หยุดชั่วคราว กรอ และข้ามโฆษณาได้จากบนเตียง",
     ),
-    "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage(
-      "มือถือของคุณกลายเป็นรีโมตแล้ว",
-    ),
+    "onboardingWelcomeTitle": m17,
     "openALink": MessageLookupByLibrary.simpleMessage("เปิดลิงก์"),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "เปิดลิงก์ในเบราว์เซอร์",
     ),
-    "openSite": m17,
-    "openedIn": m18,
-    "openingIn": m19,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "โค้ดนี้หมดอายุแล้ว สแกนโค้ดใหม่บนคอมพิวเตอร์",
     ),
@@ -487,8 +499,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousFrame": MessageLookupByLibrary.simpleMessage("เฟรมก่อนหน้า"),
     "previousTab": MessageLookupByLibrary.simpleMessage("แท็บก่อนหน้า"),
     "previousVideo": MessageLookupByLibrary.simpleMessage("วิดีโอก่อนหน้า"),
-    "pricePerMonth": m20,
-    "pricePerYear": m21,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "นโยบายความเป็นส่วนตัว",
     ),
@@ -513,20 +525,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "ใช้ Voice Boost ได้ไม่จำกัด",
     ),
-    "proPreviewActiveBanner": m22,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "Zappit Pro เป็นอย่างไรบ้าง สมัครสมาชิกเพื่อใช้ฟีเจอร์ Pro ทั้งหมดต่อได้โดยไม่สะดุด",
     ),
-    "proPreviewEndedSubtitle": m23,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "ช่วงทดลองใช้ Pro ฟรีสิ้นสุดแล้ว",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "ช่วงทดลองใช้ Pro ฟรีจะสิ้นสุดพรุ่งนี้",
     ),
-    "proPreviewStarted": m24,
-    "proPreviewUntil": m25,
-    "proRestored": m26,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "การสมัครสมาชิก Pro ของคุณสิ้นสุดแล้ว",
     ),
@@ -556,12 +568,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "reload": MessageLookupByLibrary.simpleMessage("โหลดซ้ำ"),
     "remindMe": MessageLookupByLibrary.simpleMessage("แจ้งเตือนฉัน"),
     "remoteSettings": MessageLookupByLibrary.simpleMessage("การตั้งค่ารีโมต"),
-    "removeFromFavorites": m27,
-    "removedFromFavorites": m28,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "แตะรายการค้างไว้ แล้วลากเพื่อจัดลำดับ",
     ),
-    "reorderSite": m29,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("ปิดเล่นซ้ำ"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage(
       "ปิดการเล่นซ้ำแล้ว",
@@ -575,10 +587,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restorePurchases": MessageLookupByLibrary.simpleMessage("กู้คืนการซื้อ"),
     "right": MessageLookupByLibrary.simpleMessage("ขวา"),
     "save": MessageLookupByLibrary.simpleMessage("บันทึก"),
-    "savePercent": m30,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("ค้นหาหมวดหมู่"),
-    "seasonNumber": m31,
-    "secondsShort": m32,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("ระยะการข้าม"),
     "select": MessageLookupByLibrary.simpleMessage("เลือก"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -598,7 +610,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "กำลังสุ่มเล่นเพลย์ลิสต์นี้",
     ),
-    "siteSettings": m33,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("เว็บ"),
     "skipAd": MessageLookupByLibrary.simpleMessage("ข้ามโฆษณา"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("ข้ามช่วงเปิด"),
@@ -609,10 +621,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "soundBlockedTitle": MessageLookupByLibrary.simpleMessage("ทำไมไม่มีเสียง"),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("เสียง"),
-    "speedTrialOver": m34,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage("เริ่มทดลองใช้ฟรี"),
-    "statusConnectedTo": m35,
-    "statusNotConnectedTo": m36,
+    "statusConnectedTo": m36,
+    "statusNotConnectedTo": m37,
     "storeProblem": MessageLookupByLibrary.simpleMessage(
       "เกิดปัญหาระหว่างการซื้อ โปรดลองอีกครั้งในอีกสักครู่",
     ),
@@ -641,7 +653,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ข้อกำหนดในการให้บริการ",
     ),
     "theaterMode": MessageLookupByLibrary.simpleMessage("โหมดโรงภาพยนตร์"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m38,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "การแจ้งเตือนการทดลองใช้ฟรี",
     ),
@@ -657,10 +669,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "การแจ้งเตือนช่วงทดลองใช้",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m39,
+    "trialTermsDays": m40,
+    "trialTermsMonths": m41,
+    "trialTermsYears": m42,
     "tryAgain": MessageLookupByLibrary.simpleMessage("ลองอีกครั้ง"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage("ปิด A-B Loop ก่อน"),
     "tutorial": MessageLookupByLibrary.simpleMessage("คู่มือ"),
@@ -670,7 +682,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("ไม่มีชื่อ"),
     "up": MessageLookupByLibrary.simpleMessage("ขึ้น"),
     "upNext": MessageLookupByLibrary.simpleMessage("ถัดไป"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m43,
     "upgrade": MessageLookupByLibrary.simpleMessage("อัปเกรด"),
     "videoQuality": MessageLookupByLibrary.simpleMessage("คุณภาพวิดีโอ"),
     "view": MessageLookupByLibrary.simpleMessage("ดู"),
@@ -679,8 +691,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("ปิด Voice Boost"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("เปิด Voice Boost"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m44,
+    "voiceBoostTrialOver": m45,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "เปิด Voice Boost แล้ว: ได้ยินเสียงพูดชัดขึ้น",
     ),
@@ -694,8 +706,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("ดูอีกครั้ง"),
     "watching": MessageLookupByLibrary.simpleMessage("กำลังดู"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m46,
+    "windowNumber": m47,
     "yearly": MessageLookupByLibrary.simpleMessage("รายปี"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("เบราว์เซอร์ของคุณ"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("เชื่อมต่อแล้ว!"),

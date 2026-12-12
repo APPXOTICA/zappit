@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Twoje telefony",
   "obAnimConnectComputer": "Połącz się z komputerem",
   "onboardingIconHelpLabel": "Nie widzisz ikony Zappit? Otwiera odpowiedź w częstych pytaniach",
-  "onboardingWelcomeTitle": "Twój telefon to teraz pilot",
-  "onboardingWelcomeBody": "Steruj dowolnym wideo w przeglądarce. Konfiguracja to tylko dwa szybkie kroki.",
+  "onboardingWelcomeTitle": "Steruj {platforms} ze swojego telefonu",
+  "onboardingWelcomeBody": "Pauzuj, przewijaj i pomijaj reklamy prosto z łóżka.",
+  "onboardingBenefitSpeed": "Prędkość",
+  "onboardingBenefitAbLoop": "Pętla A-B",
+  "onboardingBenefitFrameSeek": "Klatka po klatce",
+  "onboardingBenefitSkipAds": "Pomijanie reklam",
   "onboardingGetStarted": "Zaczynamy",
   "onboarding0AnimLabel": "Dotknięcie odtwarzania/pauzy w aplikacji Zappit wstrzymuje i wznawia wideo na laptopie"
 }

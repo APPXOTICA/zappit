@@ -178,7 +178,7 @@
   "upNextCountdown": "Urmează · pornește în {count} s",
   "upNext": "Urmează",
   "playNow": "Redă acum",
-  "chooseNextVideo": "Alege următorul videoclip",
+  "chooseNextVideo": "Alege următorul video",
   "close": "Închide",
   "youtubeHome": "Pagina principală YouTube",
   "watchAgain": "Vizionează din nou",
@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Telefoanele tale",
   "obAnimConnectComputer": "Conectează-te la computer",
   "onboardingIconHelpLabel": "Nu vezi pictograma Zappit? Deschide răspunsul în Întrebări frecvente",
-  "onboardingWelcomeTitle": "Telefonul tău devine telecomandă",
-  "onboardingWelcomeBody": "Controlează orice videoclip din browser. Configurarea are doar doi pași rapizi.",
+  "onboardingWelcomeTitle": "Controlează {platforms} de pe telefon",
+  "onboardingWelcomeBody": "Pune pe pauză, derulează și sari peste reclame din pat.",
+  "onboardingBenefitSpeed": "Control viteză",
+  "onboardingBenefitAbLoop": "Buclă A-B",
+  "onboardingBenefitFrameSeek": "Cadru cu cadru",
+  "onboardingBenefitSkipAds": "Sari peste reclame",
   "onboardingGetStarted": "Să începem",
   "onboarding0AnimLabel": "Atingerea butonului redare/pauză din aplicația Zappit pune pe pauză și reia videoclipul de pe laptop"
 }

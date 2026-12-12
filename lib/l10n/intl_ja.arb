@@ -178,7 +178,7 @@
   "upNextCountdown": "次の動画 · {count} 秒後に再生",
   "upNext": "次の動画",
   "playNow": "今すぐ再生",
-  "chooseNextVideo": "次の動画を選ぶ",
+  "chooseNextVideo": "次の動画を選択",
   "close": "閉じる",
   "youtubeHome": "YouTube ホーム",
   "watchAgain": "もう一度見る",
@@ -331,8 +331,12 @@
   "obAnimYourPhones": "接続済みのスマホ",
   "obAnimConnectComputer": "パソコンに接続",
   "onboardingIconHelpLabel": "Zappit アイコンが見当たらない場合。よくある質問の回答を開きます",
-  "onboardingWelcomeTitle": "スマホがリモコンになります",
-  "onboardingWelcomeBody": "ブラウザで再生中のどんな動画も操作できます。設定はかんたんな 2 ステップだけ。",
+  "onboardingWelcomeTitle": "スマホで{platforms}を操作",
+  "onboardingWelcomeBody": "ベッドから動かずに一時停止、シーク、広告スキップ。",
+  "onboardingBenefitSpeed": "速度調整",
+  "onboardingBenefitAbLoop": "A-Bリピート",
+  "onboardingBenefitFrameSeek": "コマ送り",
+  "onboardingBenefitSkipAds": "広告スキップ",
   "onboardingGetStarted": "はじめる",
   "onboarding0AnimLabel": "Zappit アプリの再生/一時停止ボタンをタップすると、ノートパソコンの動画が一時停止して再び再生される様子"
 }

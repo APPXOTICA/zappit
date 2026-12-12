@@ -331,8 +331,12 @@
   "obAnimYourPhones": "你的手機",
   "obAnimConnectComputer": "連接到你的電腦",
   "onboardingIconHelpLabel": "看不到 Zappit 圖示？在常見問題中開啟答案",
-  "onboardingWelcomeTitle": "你的手機就是遙控器",
-  "onboardingWelcomeBody": "控制瀏覽器中的任何影片。只要兩個簡單步驟即可完成設定。",
+  "onboardingWelcomeTitle": "用手機控制 {platforms}",
+  "onboardingWelcomeBody": "躺在床上就能暫停、快轉倒轉、跳過廣告。",
+  "onboardingBenefitSpeed": "倍速控制",
+  "onboardingBenefitAbLoop": "A-B 循環",
+  "onboardingBenefitFrameSeek": "逐格定位",
+  "onboardingBenefitSkipAds": "跳過廣告",
   "onboardingGetStarted": "開始使用",
   "onboarding0AnimLabel": "在 Zappit App 中點一下播放/暫停按鈕，筆電上的影片隨之暫停和繼續播放"
 }

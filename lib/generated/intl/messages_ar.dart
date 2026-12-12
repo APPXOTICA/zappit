@@ -60,76 +60,78 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m16(current, total) => "الخطوة ${current} من ${total}";
 
-  static String m17(site) => "فتح ${site}";
+  static String m17(platforms) => "تحكّم في ${platforms} من هاتفك";
 
-  static String m18(browser) => "تم الفتح في ${browser}";
+  static String m18(site) => "فتح ${site}";
 
-  static String m19(browser) => "جارٍ الفتح في ${browser}…";
+  static String m19(browser) => "تم الفتح في ${browser}";
 
-  static String m20(price) => "${price} / شهر";
+  static String m20(browser) => "جارٍ الفتح في ${browser}…";
 
-  static String m21(price) => "${price} / سنة";
+  static String m21(price) => "${price} / شهر";
 
-  static String m22(date) =>
+  static String m22(price) => "${price} / سنة";
+
+  static String m23(date) =>
       "تجربة Pro المجانية سارية حتى ${date}. اشترك قبل انتهائها لتواصل استخدام كل ميزات Pro دون انقطاع.";
 
-  static String m23(proName) =>
+  static String m24(proName) =>
       "انتهت تجربة Pro المجانية. يمكنك مواصلة استخدام كل ميزات Pro مع ${proName}.";
 
-  static String m24(days) =>
+  static String m25(days) =>
       "${Intl.plural(days, zero: 'استمتع بكل ميزات Zappit Pro مجانًا لمدة ${days} يوم. إنها مجانية بالكامل، دون أي خصم تلقائي.', one: 'استمتع بكل ميزات Zappit Pro مجانًا لمدة يوم واحد. إنها مجانية بالكامل، دون أي خصم تلقائي.', two: 'استمتع بكل ميزات Zappit Pro مجانًا لمدة يومين. إنها مجانية بالكامل، دون أي خصم تلقائي.', few: 'استمتع بكل ميزات Zappit Pro مجانًا لمدة ${days} أيام. إنها مجانية بالكامل، دون أي خصم تلقائي.', many: 'استمتع بكل ميزات Zappit Pro مجانًا لمدة ${days} يومًا. إنها مجانية بالكامل، دون أي خصم تلقائي.', other: 'استمتع بكل ميزات Zappit Pro مجانًا لمدة ${days} يوم. إنها مجانية بالكامل، دون أي خصم تلقائي.')}";
 
-  static String m25(date) => "تجربة Pro المجانية حتى ${date}";
+  static String m26(date) => "تجربة Pro المجانية حتى ${date}";
 
-  static String m26(proName) => "تمت استعادة ${proName}";
+  static String m27(proName) => "تمت استعادة ${proName}";
 
-  static String m27(site) => "إزالة ${site} من المفضّلة";
+  static String m28(site) => "إزالة ${site} من المفضّلة";
 
-  static String m28(site) => "تمت إزالة ${site} من المفضّلة";
+  static String m29(site) => "تمت إزالة ${site} من المفضّلة";
 
-  static String m29(site) => "إعادة ترتيب ${site}";
+  static String m30(site) => "إعادة ترتيب ${site}";
 
-  static String m30(percent) => "وفّر ${percent}%";
+  static String m31(percent) => "وفّر ${percent}%";
 
-  static String m31(number) => "الموسم ${number}";
+  static String m32(number) => "الموسم ${number}";
 
-  static String m32(count) => "${count} ث";
+  static String m33(count) => "${count} ث";
 
-  static String m33(site) => "إعدادات ${site}";
+  static String m34(site) => "إعدادات ${site}";
 
-  static String m34(count) =>
+  static String m35(count) =>
       "${Intl.plural(count, zero: 'عادت السرعة إلى 1x. من دون Pro يمكنك استخدام هذه السرعة لمدة ${count} ثانية.', one: 'عادت السرعة إلى 1x. من دون Pro يمكنك استخدام هذه السرعة لمدة ثانية واحدة.', two: 'عادت السرعة إلى 1x. من دون Pro يمكنك استخدام هذه السرعة لمدة ثانيتين.', few: 'عادت السرعة إلى 1x. من دون Pro يمكنك استخدام هذه السرعة لمدة ${count} ثوانٍ.', many: 'عادت السرعة إلى 1x. من دون Pro يمكنك استخدام هذه السرعة لمدة ${count} ثانية.', other: 'عادت السرعة إلى 1x. من دون Pro يمكنك استخدام هذه السرعة لمدة ${count} ثانية.')}";
 
-  static String m35(browser) => "متصل بـ ${browser}";
+  static String m36(browser) => "متصل بـ ${browser}";
 
-  static String m36(browser) => "غير متصل بـ ${browser}";
+  static String m37(browser) => "غير متصل بـ ${browser}";
 
-  static String m37(price, date) =>
+  static String m38(price, date) =>
       "تنتهي تجربتك المجانية غدًا. سيتم خصم ${price} في ${date}. إذا كنت لا تريد المتابعة، فألغِ اشتراكك قبل ذلك.";
 
-  static String m38(price) =>
+  static String m39(price) =>
       "يبدأ الاشتراك بتجربة مجانية، ثم ${price} سنويًا.";
 
-  static String m39(count, price) =>
+  static String m40(count, price) =>
       "${Intl.plural(count, zero: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} يوم، ثم ${price} سنويًا.', one: 'يبدأ الاشتراك بتجربة مجانية لمدة يوم واحد، ثم ${price} سنويًا.', two: 'يبدأ الاشتراك بتجربة مجانية لمدة يومين، ثم ${price} سنويًا.', few: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} أيام، ثم ${price} سنويًا.', many: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} يومًا، ثم ${price} سنويًا.', other: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} يوم، ثم ${price} سنويًا.')}";
 
-  static String m40(count, price) =>
+  static String m41(count, price) =>
       "${Intl.plural(count, zero: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} شهر، ثم ${price} سنويًا.', one: 'يبدأ الاشتراك بتجربة مجانية لمدة شهر واحد، ثم ${price} سنويًا.', two: 'يبدأ الاشتراك بتجربة مجانية لمدة شهرين، ثم ${price} سنويًا.', few: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} أشهر، ثم ${price} سنويًا.', many: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} شهرًا، ثم ${price} سنويًا.', other: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} شهر، ثم ${price} سنويًا.')}";
 
-  static String m41(count, price) =>
+  static String m42(count, price) =>
       "${Intl.plural(count, zero: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} سنة، ثم ${price} سنويًا.', one: 'يبدأ الاشتراك بتجربة مجانية لمدة سنة واحدة، ثم ${price} سنويًا.', two: 'يبدأ الاشتراك بتجربة مجانية لمدة سنتين، ثم ${price} سنويًا.', few: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} سنوات، ثم ${price} سنويًا.', many: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} سنة، ثم ${price} سنويًا.', other: 'يبدأ الاشتراك بتجربة مجانية لمدة ${count} سنة، ثم ${price} سنويًا.')}";
 
-  static String m42(count) => "التالي · يبدأ بعد ${count} ث";
-
-  static String m43(count) =>
-      "${Intl.plural(count, zero: 'تجربة Voice Boost، المتبقي ${count} ثانية', one: 'تجربة Voice Boost، المتبقي ثانية واحدة', two: 'تجربة Voice Boost، المتبقي ثانيتان', few: 'تجربة Voice Boost، المتبقي ${count} ثوانٍ', many: 'تجربة Voice Boost، المتبقي ${count} ثانية', other: 'تجربة Voice Boost، المتبقي ${count} ثانية')}";
+  static String m43(count) => "التالي · يبدأ بعد ${count} ث";
 
   static String m44(count) =>
+      "${Intl.plural(count, zero: 'تجربة Voice Boost، المتبقي ${count} ثانية', one: 'تجربة Voice Boost، المتبقي ثانية واحدة', two: 'تجربة Voice Boost، المتبقي ثانيتان', few: 'تجربة Voice Boost، المتبقي ${count} ثوانٍ', many: 'تجربة Voice Boost، المتبقي ${count} ثانية', other: 'تجربة Voice Boost، المتبقي ${count} ثانية')}";
+
+  static String m45(count) =>
       "${Intl.plural(count, zero: 'تم إيقاف Voice Boost. من دون Pro يمكنك استخدام Voice Boost لمدة ${count} ثانية.', one: 'تم إيقاف Voice Boost. من دون Pro يمكنك استخدام Voice Boost لمدة ثانية واحدة.', two: 'تم إيقاف Voice Boost. من دون Pro يمكنك استخدام Voice Boost لمدة ثانيتين.', few: 'تم إيقاف Voice Boost. من دون Pro يمكنك استخدام Voice Boost لمدة ${count} ثوانٍ.', many: 'تم إيقاف Voice Boost. من دون Pro يمكنك استخدام Voice Boost لمدة ${count} ثانية.', other: 'تم إيقاف Voice Boost. من دون Pro يمكنك استخدام Voice Boost لمدة ${count} ثانية.')}";
 
-  static String m45(proName) => "🎉 تمت الترقية إلى ${proName} بنجاح 🤗";
+  static String m46(proName) => "🎉 تمت الترقية إلى ${proName} بنجاح 🤗";
 
-  static String m46(number) => "النافذة ${number}";
+  static String m47(number) => "النافذة ${number}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -419,6 +421,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboarding3AnimLabel": MessageLookupByLibrary.simpleMessage(
       "النقر على أيقونة Zappit في شريط أدوات المتصفح",
     ),
+    "onboardingBenefitAbLoop": MessageLookupByLibrary.simpleMessage(
+      "تكرار A-B",
+    ),
+    "onboardingBenefitFrameSeek": MessageLookupByLibrary.simpleMessage(
+      "إطار تلو الآخر",
+    ),
+    "onboardingBenefitSkipAds": MessageLookupByLibrary.simpleMessage(
+      "تخطي الإعلانات",
+    ),
+    "onboardingBenefitSpeed": MessageLookupByLibrary.simpleMessage(
+      "التحكم في السرعة",
+    ),
     "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("ابدأ"),
     "onboardingIconHelp": MessageLookupByLibrary.simpleMessage(
       "لا ترى أيقونة Zappit؟",
@@ -436,18 +450,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingStepCount": m15,
     "onboardingStepLabel": m16,
     "onboardingWelcomeBody": MessageLookupByLibrary.simpleMessage(
-      "تحكّم في أي فيديو في متصفحك. الإعداد خطوتان سريعتان فقط.",
+      "أوقف مؤقتًا، وتنقّل في الفيديو، وتخطَّ الإعلانات وأنت في سريرك.",
     ),
-    "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage(
-      "أصبح هاتفك جهاز التحكم",
-    ),
+    "onboardingWelcomeTitle": m17,
     "openALink": MessageLookupByLibrary.simpleMessage("فتح رابط"),
     "openLinkInBrowser": MessageLookupByLibrary.simpleMessage(
       "فتح رابط في المتصفح",
     ),
-    "openSite": m17,
-    "openedIn": m18,
-    "openingIn": m19,
+    "openSite": m18,
+    "openedIn": m19,
+    "openingIn": m20,
     "pairCodeExpired": MessageLookupByLibrary.simpleMessage(
       "انتهت صلاحية هذا الرمز. امسح الرمز الجديد على حاسوبك.",
     ),
@@ -503,8 +515,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "علامة التبويب السابقة",
     ),
     "previousVideo": MessageLookupByLibrary.simpleMessage("الفيديو السابق"),
-    "pricePerMonth": m20,
-    "pricePerYear": m21,
+    "pricePerMonth": m21,
+    "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "أطلق العنان لكل قدرات جهاز التحكم",
@@ -527,20 +539,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "استخدام غير محدود لـ Voice Boost",
     ),
-    "proPreviewActiveBanner": m22,
+    "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(
       "هل أعجبك Zappit Pro؟ اشترك لتواصل الاستمتاع بكل ميزات Pro دون انقطاع.",
     ),
-    "proPreviewEndedSubtitle": m23,
+    "proPreviewEndedSubtitle": m24,
     "proPreviewEndedTitle": MessageLookupByLibrary.simpleMessage(
       "انتهت تجربة Pro المجانية",
     ),
     "proPreviewEndsTomorrow": MessageLookupByLibrary.simpleMessage(
       "تنتهي تجربة Pro المجانية غدًا",
     ),
-    "proPreviewStarted": m24,
-    "proPreviewUntil": m25,
-    "proRestored": m26,
+    "proPreviewStarted": m25,
+    "proPreviewUntil": m26,
+    "proRestored": m27,
     "proSubscriptionEnded": MessageLookupByLibrary.simpleMessage(
       "انتهى اشتراك Pro",
     ),
@@ -572,12 +584,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "remoteSettings": MessageLookupByLibrary.simpleMessage(
       "إعدادات جهاز التحكم",
     ),
-    "removeFromFavorites": m27,
-    "removedFromFavorites": m28,
+    "removeFromFavorites": m28,
+    "removedFromFavorites": m29,
     "reorderHint": MessageLookupByLibrary.simpleMessage(
       "المس أي عنصر مع الاستمرار، ثم اسحبه لإعادة الترتيب",
     ),
-    "reorderSite": m29,
+    "reorderSite": m30,
     "repeatOff": MessageLookupByLibrary.simpleMessage("التكرار متوقف"),
     "repeatOffNotice": MessageLookupByLibrary.simpleMessage("تم إيقاف التكرار"),
     "repeatOn": MessageLookupByLibrary.simpleMessage("التكرار مفعّل"),
@@ -591,10 +603,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "right": MessageLookupByLibrary.simpleMessage("يمين"),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
-    "savePercent": m30,
+    "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("البحث في الفئات"),
-    "seasonNumber": m31,
-    "secondsShort": m32,
+    "seasonNumber": m32,
+    "secondsShort": m33,
     "seekInterval": MessageLookupByLibrary.simpleMessage("مدة القفز"),
     "select": MessageLookupByLibrary.simpleMessage("اختيار"),
     "selectVideoInBrowser": MessageLookupByLibrary.simpleMessage(
@@ -616,7 +628,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shufflingPlaylist": MessageLookupByLibrary.simpleMessage(
       "يتم تشغيل قائمة التشغيل عشوائيًا",
     ),
-    "siteSettings": m33,
+    "siteSettings": m34,
     "siteWeb": MessageLookupByLibrary.simpleMessage("الويب"),
     "skipAd": MessageLookupByLibrary.simpleMessage("تخطي الإعلان"),
     "skipIntro": MessageLookupByLibrary.simpleMessage("تخطي المقدمة"),
@@ -629,12 +641,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "لماذا لا أسمع أي صوت؟",
     ),
     "soundHelpTitle": MessageLookupByLibrary.simpleMessage("الصوت"),
-    "speedTrialOver": m34,
+    "speedTrialOver": m35,
     "startFreeTrial": MessageLookupByLibrary.simpleMessage(
       "ابدأ التجربة المجانية",
     ),
-    "statusConnectedTo": m35,
-    "statusNotConnectedTo": m36,
+    "statusConnectedTo": m36,
+    "statusNotConnectedTo": m37,
     "storeProblem": MessageLookupByLibrary.simpleMessage(
       "حدثت مشكلة أثناء الشراء. يُرجى المحاولة بعد قليل.",
     ),
@@ -661,7 +673,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tellAFriend": MessageLookupByLibrary.simpleMessage("أخبر صديقًا"),
     "termsOfService": MessageLookupByLibrary.simpleMessage("شروط الخدمة"),
     "theaterMode": MessageLookupByLibrary.simpleMessage("وضع المسرح"),
-    "trialReminderBody": m37,
+    "trialReminderBody": m38,
     "trialReminderChannel": MessageLookupByLibrary.simpleMessage(
       "تذكير التجربة المجانية",
     ),
@@ -677,10 +689,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialReminderTitle": MessageLookupByLibrary.simpleMessage(
       "تذكير بانتهاء التجربة",
     ),
-    "trialTerms": m38,
-    "trialTermsDays": m39,
-    "trialTermsMonths": m40,
-    "trialTermsYears": m41,
+    "trialTerms": m39,
+    "trialTermsDays": m40,
+    "trialTermsMonths": m41,
+    "trialTermsYears": m42,
     "tryAgain": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "turnOffAbFirst": MessageLookupByLibrary.simpleMessage(
       "أوقف A-B Loop أولًا",
@@ -692,7 +704,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "untitled": MessageLookupByLibrary.simpleMessage("بلا عنوان"),
     "up": MessageLookupByLibrary.simpleMessage("أعلى"),
     "upNext": MessageLookupByLibrary.simpleMessage("التالي"),
-    "upNextCountdown": m42,
+    "upNextCountdown": m43,
     "upgrade": MessageLookupByLibrary.simpleMessage("ترقية"),
     "videoQuality": MessageLookupByLibrary.simpleMessage("جودة الفيديو"),
     "view": MessageLookupByLibrary.simpleMessage("عرض"),
@@ -701,8 +713,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "voiceBoostOff": MessageLookupByLibrary.simpleMessage("Voice Boost متوقف"),
     "voiceBoostOn": MessageLookupByLibrary.simpleMessage("Voice Boost مفعّل"),
-    "voiceBoostTrialLeft": m43,
-    "voiceBoostTrialOver": m44,
+    "voiceBoostTrialLeft": m44,
+    "voiceBoostTrialOver": m45,
     "voiceBoostTurnedOn": MessageLookupByLibrary.simpleMessage(
       "Voice Boost مفعّل: الأصوات أوضح",
     ),
@@ -716,8 +728,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "watchAgain": MessageLookupByLibrary.simpleMessage("المشاهدة مرة أخرى"),
     "watching": MessageLookupByLibrary.simpleMessage("تشاهده الآن"),
-    "welcomeToPro": m45,
-    "windowNumber": m46,
+    "welcomeToPro": m46,
+    "windowNumber": m47,
     "yearly": MessageLookupByLibrary.simpleMessage("سنوي"),
     "yourBrowser": MessageLookupByLibrary.simpleMessage("متصفحك"),
     "youreConnected": MessageLookupByLibrary.simpleMessage("تم الاتصال!"),

@@ -331,8 +331,12 @@
   "obAnimYourPhones": "มือถือของคุณ",
   "obAnimConnectComputer": "เชื่อมต่อกับคอมพิวเตอร์",
   "onboardingIconHelpLabel": "ไม่เห็นไอคอน Zappit ใช่ไหม เปิดคำตอบในคำถามที่พบบ่อย",
-  "onboardingWelcomeTitle": "มือถือของคุณกลายเป็นรีโมตแล้ว",
-  "onboardingWelcomeBody": "ควบคุมทุกวิดีโอในเบราว์เซอร์ ตั้งค่าเพียงสองขั้นตอนง่ายๆ",
+  "onboardingWelcomeTitle": "ควบคุม {platforms} จากโทรศัพท์ของคุณ",
+  "onboardingWelcomeBody": "หยุดชั่วคราว กรอ และข้ามโฆษณาได้จากบนเตียง",
+  "onboardingBenefitSpeed": "ปรับความเร็ว",
+  "onboardingBenefitAbLoop": "วนซ้ำ A-B",
+  "onboardingBenefitFrameSeek": "เลื่อนทีละเฟรม",
+  "onboardingBenefitSkipAds": "ข้ามโฆษณา",
   "onboardingGetStarted": "เริ่มต้น",
   "onboarding0AnimLabel": "แตะปุ่มเล่น/หยุดชั่วคราวในแอป Zappit แล้ววิดีโอบนแล็ปท็อปจะหยุดและเล่นต่อ"
 }

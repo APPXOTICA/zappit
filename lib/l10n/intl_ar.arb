@@ -331,8 +331,12 @@
   "obAnimYourPhones": "هواتفك",
   "obAnimConnectComputer": "اتصل بحاسوبك",
   "onboardingIconHelpLabel": "لا ترى أيقونة Zappit؟ يفتح الإجابة في الأسئلة الشائعة",
-  "onboardingWelcomeTitle": "أصبح هاتفك جهاز التحكم",
-  "onboardingWelcomeBody": "تحكّم في أي فيديو في متصفحك. الإعداد خطوتان سريعتان فقط.",
+  "onboardingWelcomeTitle": "تحكّم في {platforms} من هاتفك",
+  "onboardingWelcomeBody": "أوقف مؤقتًا، وتنقّل في الفيديو، وتخطَّ الإعلانات وأنت في سريرك.",
+  "onboardingBenefitSpeed": "التحكم في السرعة",
+  "onboardingBenefitAbLoop": "تكرار A-B",
+  "onboardingBenefitFrameSeek": "إطار تلو الآخر",
+  "onboardingBenefitSkipAds": "تخطي الإعلانات",
   "onboardingGetStarted": "ابدأ",
   "onboarding0AnimLabel": "النقر على زر التشغيل/الإيقاف المؤقت في تطبيق Zappit يوقف الفيديو على الحاسوب المحمول ثم يستأنفه"
 }

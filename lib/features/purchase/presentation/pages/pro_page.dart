@@ -25,7 +25,7 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// of the current RevenueCat offering; only the yearly one has a free trial.
 /// Pro users get Customer Center instead.
 /// "Debug: act as Pro" switch (debug builds only). Hidden until asked for.
-const _showDebugPro = false;
+const _showDebugPro = true;
 
 class ProPage extends ConsumerStatefulWidget {
   const ProPage({super.key});

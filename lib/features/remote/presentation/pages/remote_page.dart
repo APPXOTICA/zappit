@@ -247,17 +247,24 @@ class _RemoteStack extends ConsumerWidget {
     // bottom. The height is bounded by the scroll view's minimum, so Expanded
     // needs IntrinsicHeight here.
     if (mode == RemoteMode.home) {
-      return IntrinsicHeight(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Expanded(child: Center(child: HomePadCard())),
-            Padding(
-              padding: const EdgeInsets.only(top: AppTokens.space6),
-              child: content,
+      // Small phones: the card gets what is left above the d-pad (the stack's
+      // minimum height is the visible area), so the thumbnail is never cut.
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final available = constraints.minHeight - HomePadControls.heightOf(context, ref) - AppTokens.space6;
+          return IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: Center(child: HomePadCard(availableHeight: available))),
+                Padding(
+                  padding: const EdgeInsets.only(top: AppTokens.space6),
+                  child: content,
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       );
     }
 

@@ -8,7 +8,7 @@ import 'package:zappit/features/onboarding/presentation/widgets/ob_stage.dart';
 
 /// Welcome (design OB-0, `gw-*`): tapping play/pause on the phone pauses the
 /// video on the website open in the laptop's browser, a second tap resumes it.
-/// Full screen width, 1:0.84, no card; `cq` is 1% of that width. The video
+/// Full screen width, 1:0.95, no card; `cq` is 1% of that width. The video
 /// plays only inside the page's player (never full screen); the page and the
 /// player clip their own content.
 class Ob0Animation extends StatelessWidget {
@@ -20,13 +20,22 @@ class Ob0Animation extends StatelessWidget {
     return ObStage(
       label: s.onboarding0AnimLabel,
       stillAt: 45,
-      aspectRatio: 1 / 0.84,
+      aspectRatio: 1 / 0.95,
       framed: false,
       builder: (context, p, cq) => _frame(s, p, cq),
     );
   }
 
   Widget _frame(S s, double p, double cq) {
+    // `.gw-big`: the whole picture 1.06x from its top left.
+    return Transform.scale(
+      scale: 1.06,
+      alignment: Alignment.topLeft,
+      child: _scene(s, p, cq),
+    );
+  }
+
+  Widget _scene(S s, double p, double cq) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -49,9 +58,16 @@ class Ob0Animation extends StatelessWidget {
         ),
         Positioned(left: 5 * cq, top: 6 * cq, width: 70 * cq, height: 44 * cq, child: _laptop(p, cq)),
         Positioned(left: 1 * cq, top: 49.6 * cq, width: 78 * cq, height: 3 * cq, child: _base(cq)),
-        Positioned(left: 63 * cq, top: 26 * cq, width: 30 * cq, height: 57 * cq, child: _phone(s, p, cq)),
+        // The phone is another 1.07x from its own top left.
+        Positioned(
+          left: 61 * cq,
+          top: 26 * cq,
+          width: 30 * cq,
+          height: 57 * cq,
+          child: Transform.scale(scale: 1.07, alignment: Alignment.topLeft, child: _phone(s, p, cq)),
+        ),
         // Above the phone (z-index 2); the arcs are centered outside its corner.
-        Positioned(left: 50.5 * cq, top: 13.5 * cq, width: 11 * cq, height: 11 * cq, child: _waves(p)),
+        Positioned(left: 48.5 * cq, top: 13.5 * cq, width: 11 * cq, height: 11 * cq, child: _waves(p)),
       ],
     );
   }
@@ -143,12 +159,23 @@ class Ob0Animation extends StatelessWidget {
           Row(
             spacing: 0.5 * cq,
             children: [
+              // `gw-logo-img`: only the red body of the 300x300 YouTube PNG
+              // (x 24-277, y 61-238) fills the 2.8 x 1.96cq box.
               SizedBox(
                 width: 2.8 * cq,
-                height: 2 * cq,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: ink, borderRadius: BorderRadius.circular(0.6 * cq)),
-                  child: CustomPaint(painter: _PlayTrianglePainter(cq)),
+                height: 1.96 * cq,
+                child: ClipRect(
+                  child: OverflowBox(
+                    alignment: Alignment.topLeft,
+                    minWidth: 0,
+                    minHeight: 0,
+                    maxWidth: 3.307 * cq,
+                    maxHeight: 3.307 * cq,
+                    child: Transform.translate(
+                      offset: Offset(-0.265 * cq, -0.672 * cq),
+                      child: Image.asset('assets/images/youtube.png', width: 3.307 * cq, height: 3.307 * cq, filterQuality: FilterQuality.medium),
+                    ),
+                  ),
                 ),
               ),
               SizedBox(width: 5 * cq, height: cq, child: _pill(ink)),
@@ -272,7 +299,18 @@ class Ob0Animation extends StatelessWidget {
             height: 0.35 * cq,
             child: DecoratedBox(
               decoration: BoxDecoration(color: const Color(0x4DFFFFFF), borderRadius: BorderRadius.circular(999)),
-              child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: .38, child: _pill(Colors.white)),
+              child: FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: .38,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned.fill(child: _pill(const Color(0xFFFF0000))),
+                    // Round knob, 1.4cq, centered on the end of the fill.
+                    Positioned(right: -0.7 * cq, top: 0.175 * cq - 0.7 * cq, width: 1.4 * cq, height: 1.4 * cq, child: _dot(1.4 * cq, const Color(0xFFFF0000))),
+                  ],
+                ),
+              ),
             ),
           ),
           Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: dim))),
@@ -625,26 +663,6 @@ class _RoadPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RoadPainter old) => old.offset != offset || old.cq != cq;
-}
-
-/// Play triangle of the site's logo placeholder (`gw-logo i::after`).
-class _PlayTrianglePainter extends CustomPainter {
-  const _PlayTrianglePainter(this.cq);
-
-  final double cq;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(1.1 * cq, 0.55 * cq)
-      ..lineTo(1.1 * cq, 1.45 * cq)
-      ..lineTo(1.9 * cq, cq)
-      ..close();
-    canvas.drawPath(path, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(_PlayTrianglePainter old) => old.cq != cq;
 }
 
 /// `clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%)`.

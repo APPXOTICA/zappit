@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -254,54 +256,161 @@ class _Centered extends StatelessWidget {
   }
 }
 
-/// Welcome (OB-0): title on balanced lines, the play/pause animation across
-/// the full screen width, centred in the space left above the button.
+/// Welcome (OB-0): title on balanced lines with the sites in accent color, the
+/// play/pause animation across the full screen width and four benefit chips
+/// under it, the pair centred in the space left above the button.
 class _Welcome extends StatelessWidget {
   const _Welcome();
+
+  /// Brand names, not translated; non-breaking spaces keep them on one line.
+  static const _platforms = 'YouTube\u00A0&\u00A0Netflix';
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final s = S.of(context);
-    return LayoutBuilder(builder: (context, box) {
-      // The stage reaches past the 24pt side margins to the screen edges.
-      final width = box.maxWidth + 2 * AppTokens.space6;
-      return CustomScrollView(
-        slivers: [
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Column(
-              children: [
-                const SizedBox(height: 28),
-                Semantics(
-                  header: true,
-                  child: _BalancedText(
-                    s.onboardingWelcomeTitle,
-                    maxWidth: box.maxWidth,
-                    style: TextStyle(fontSize: 26, height: 32 / 26, fontWeight: FontWeight.w700, letterSpacing: -0.52, color: t.ink),
+
+    final title = s.onboardingWelcomeTitle(_platforms);
+    final at = title.indexOf(_platforms);
+    final titleSpan = TextSpan(
+      children: at < 0
+          ? [TextSpan(text: title)]
+          : [
+              TextSpan(text: title.substring(0, at)),
+              TextSpan(
+                text: _platforms,
+                style: TextStyle(color: t.accentText),
+              ),
+              TextSpan(text: title.substring(at + _platforms.length)),
+            ],
+    );
+
+    // English: the second sentence never breaks. Other languages wrap normally.
+    var body = s.onboardingWelcomeBody;
+    if (Localizations.localeOf(context).languageCode == 'en') {
+      final dot = body.indexOf('. ');
+      if (dot >= 0) {
+        body = body.substring(0, dot + 2) + body.substring(dot + 2).replaceAll(' ', '\u00A0');
+      }
+    }
+
+    final chips = [
+      (Icons.bolt_rounded, s.onboardingBenefitSpeed),
+      (Icons.repeat_rounded, s.onboardingBenefitAbLoop),
+      (Icons.movie_outlined, s.onboardingBenefitFrameSeek),
+      (Icons.skip_next_rounded, s.onboardingBenefitSkipAds),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        // The stage reaches past the 24pt side margins to the screen edges.
+        final fullWidth = box.maxWidth + 2 * AppTokens.space6;
+        return Column(
+          children: [
+            const SizedBox(height: 28),
+            Semantics(
+              header: true,
+              child: _BalancedText(
+                titleSpan,
+                maxWidth: box.maxWidth,
+                style: TextStyle(
+                  fontSize: 26,
+                  height: 32 / 26,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.52,
+                  color: t.ink,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppTokens.space3),
+            Text(
+              body,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, height: 24 / 16, color: t.inkMuted),
+            ),
+            Expanded(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: AppTokens.space6),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Full screen width; on a short screen it shrinks (side
+                      // padding) so the chips and the button always fit.
+                      Flexible(
+                        child: LayoutBuilder(
+                          builder: (context, space) {
+                            final w = math.min(fullWidth, space.maxHeight / 0.95);
+                            return SizedBox(
+                              height: w * 0.95,
+                              child: OverflowBox(
+                                minWidth: w,
+                                maxWidth: w,
+                                child: const Ob0Animation(),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final (icon, label) in chips)
+                            _BenefitChip(icon: icon, label: label),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: AppTokens.space3),
-                Text(
-                  s.onboardingWelcomeBody,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16, height: 24 / 16, color: t.inkMuted),
-                ),
-                const SizedBox(height: AppTokens.space6),
-                Expanded(
-                  child: Center(
-                    child: SizedBox(
-                      height: width * 0.84,
-                      child: OverflowBox(minWidth: width, maxWidth: width, child: const Ob0Animation()),
-                    ),
-                  ),
-                ),
-              ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Benefit pill under the animation: 32pt high, icon + label.
+class _BenefitChip extends StatelessWidget {
+  const _BenefitChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      height: 32,
+      padding: const EdgeInsets.only(left: 10, right: 12),
+      decoration: BoxDecoration(
+        color: t.surface100,
+        borderRadius: BorderRadius.circular(AppTokens.radiusFull),
+        border: Border.all(color: t.hairline),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 6,
+        children: [
+          Icon(icon, size: 14, color: t.accentText),
+          Text(
+            label,
+            maxLines: 1,
+            softWrap: false,
+            style: TextStyle(
+              fontSize: 13,
+              height: 16 / 13,
+              fontWeight: FontWeight.w500,
+              color: t.ink,
             ),
           ),
         ],
-      );
-    });
+      ),
+    );
   }
 }
 
@@ -310,51 +419,53 @@ class _Welcome extends StatelessWidget {
 /// the line count. Measured here, not in a LayoutBuilder, so the scroll view
 /// around it can ask for its height.
 class _BalancedText extends StatelessWidget {
-  const _BalancedText(this.text, {required this.style, required this.maxWidth});
+  const _BalancedText(this.span, {required this.style, required this.maxWidth});
 
-  final String text;
+  final InlineSpan span;
   final TextStyle style;
   final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
-    {
-      // Measured with the same style the Text below resolves to.
-      final painter = TextPainter(
-        text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
-        textAlign: TextAlign.center,
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-      );
-      int lines(double w) {
-        painter.layout(maxWidth: w);
-        return painter.computeLineMetrics().length;
-      }
-
-      final max = maxWidth;
-      final count = lines(max);
-      var width = max;
-      if (count > 1) {
-        var lo = 0.0;
-        var hi = max;
-        while (hi - lo > 1) {
-          final mid = (lo + hi) / 2;
-          if (lines(mid) > count) {
-            lo = mid;
-          } else {
-            hi = mid;
-          }
-        }
-        width = hi.ceilToDouble();
-      }
-      painter.dispose();
-      return Center(
-        child: SizedBox(
-          width: width,
-          child: Text(text, textAlign: TextAlign.center, style: style),
-        ),
-      );
+    // Measured with the same style the Text below resolves to.
+    final painter = TextPainter(
+      text: TextSpan(
+        style: DefaultTextStyle.of(context).style.merge(style),
+        children: [span],
+      ),
+      textAlign: TextAlign.center,
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+    int lines(double w) {
+      painter.layout(maxWidth: w);
+      return painter.computeLineMetrics().length;
     }
+
+    final max = maxWidth;
+    final count = lines(max);
+    var width = max;
+    if (count > 1) {
+      // Never narrower than the longest unbreakable chunk (the site names).
+      var lo = (painter.minIntrinsicWidth - 1).clamp(0.0, max).toDouble();
+      var hi = max;
+      while (hi - lo > 1) {
+        final mid = (lo + hi) / 2;
+        if (lines(mid) > count) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      width = hi.ceilToDouble();
+    }
+    painter.dispose();
+    return Center(
+      child: SizedBox(
+        width: width,
+        child: Text.rich(span, textAlign: TextAlign.center, style: style),
+      ),
+    );
   }
 }
 

@@ -331,8 +331,12 @@
   "obAnimYourPhones": "I tuoi telefoni",
   "obAnimConnectComputer": "Collegati al computer",
   "onboardingIconHelpLabel": "Non vedi l’icona di Zappit? Apre la risposta nelle domande frequenti",
-  "onboardingWelcomeTitle": "Il tuo telefono ora è un telecomando",
-  "onboardingWelcomeBody": "Controlla qualsiasi video nel browser. La configurazione richiede solo due rapidi passaggi.",
+  "onboardingWelcomeTitle": "Controlla {platforms} dal tuo telefono",
+  "onboardingWelcomeBody": "Metti in pausa, scorri e salta le pubblicità dal letto.",
+  "onboardingBenefitSpeed": "Velocità",
+  "onboardingBenefitAbLoop": "Loop A-B",
+  "onboardingBenefitFrameSeek": "Singolo fotogramma",
+  "onboardingBenefitSkipAds": "Salta pubblicità",
   "onboardingGetStarted": "Inizia",
   "onboarding0AnimLabel": "Toccando play/pausa nell’app Zappit, il video sul portatile si mette in pausa e riprende"
 }

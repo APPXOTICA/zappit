@@ -66,6 +66,9 @@ class ZpTabRow extends StatelessWidget {
   }
 }
 
+/// Favicon size in the tab list (adjust here).
+const double _faviconSize = 25;
+
 class _Favicon extends StatelessWidget {
   const _Favicon({required this.url, required this.monogram});
 
@@ -77,16 +80,23 @@ class _Favicon extends StatelessWidget {
     final url = this.url;
     final fallback = ZpMonogram(text: monogram, size: 34);
     if (url == null || !url.startsWith('http')) return fallback;
-    return Container(
+    // The tab's favicon as is, no circle around it. The 34px box keeps the
+    // text column aligned with monogram rows; the icon size is [_faviconSize].
+    return SizedBox(
       width: 34,
       height: 34,
-      padding: const EdgeInsets.all(7),
-      decoration: BoxDecoration(
-        color: context.tokens.surface300,
-        shape: BoxShape.circle,
-        border: Border.all(color: context.tokens.hairline),
+      child: Center(
+        child: Image.network(
+          url,
+          key: ValueKey(url),
+          width: _faviconSize,
+          height: _faviconSize,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.medium,
+          // Fails to load: the same "Web" mark as a tab without a favicon.
+          errorBuilder: (_, _, _) => fallback,
+        ),
       ),
-      child: Image.network(url, errorBuilder: (_, _, _) => const SizedBox.shrink()),
     );
   }
 }

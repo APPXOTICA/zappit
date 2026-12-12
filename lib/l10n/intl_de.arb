@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Deine Handys",
   "obAnimConnectComputer": "Mit deinem Computer verbinden",
   "onboardingIconHelpLabel": "Zappit-Symbol nicht zu sehen? Öffnet die Antwort in den FAQ",
-  "onboardingWelcomeTitle": "Dein Handy ist jetzt deine Fernbedienung",
-  "onboardingWelcomeBody": "Steuere jedes Video in deinem Browser. Die Einrichtung dauert nur zwei kurze Schritte.",
+  "onboardingWelcomeTitle": "Steuere {platforms} mit deinem Handy",
+  "onboardingWelcomeBody": "Pausiere, spule und überspringe Werbung direkt aus dem Bett.",
+  "onboardingBenefitSpeed": "Geschwindigkeit",
+  "onboardingBenefitAbLoop": "A-B-Schleife",
+  "onboardingBenefitFrameSeek": "Bild für Bild",
+  "onboardingBenefitSkipAds": "Werbung überspringen",
   "onboardingGetStarted": "Los geht’s",
   "onboarding0AnimLabel": "Ein Tippen auf Play/Pause in der Zappit-App pausiert das Video auf dem Laptop und setzt es fort"
 }

@@ -331,8 +331,12 @@
   "obAnimYourPhones": "Ponsel Anda",
   "obAnimConnectComputer": "Hubungkan ke komputer Anda",
   "onboardingIconHelpLabel": "Tidak melihat ikon Zappit? Membuka jawabannya di FAQ",
-  "onboardingWelcomeTitle": "Ponsel Anda kini jadi remote",
-  "onboardingWelcomeBody": "Kontrol video apa pun di browser Anda. Penyiapannya cukup dua langkah singkat.",
+  "onboardingWelcomeTitle": "Kontrol {platforms} dari ponsel Anda",
+  "onboardingWelcomeBody": "Jeda, geser, dan lewati iklan langsung dari tempat tidur.",
+  "onboardingBenefitSpeed": "Kecepatan",
+  "onboardingBenefitAbLoop": "Loop A-B",
+  "onboardingBenefitFrameSeek": "Per Frame",
+  "onboardingBenefitSkipAds": "Lewati Iklan",
   "onboardingGetStarted": "Mulai",
   "onboarding0AnimLabel": "Mengetuk tombol putar/jeda di aplikasi Zappit menjeda dan melanjutkan video di laptop"
 }

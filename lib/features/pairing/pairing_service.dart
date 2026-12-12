@@ -153,8 +153,24 @@ class PairingService {
       PairResult.switchBrowser => null, // declined
       PairResult.failed => s.pairFailed,
     };
-    if (message != null) AppNotice.top(title: message);
+    if (message == null) return result;
+    // The 5-phone message is long (what to do on which device): a dialog the
+    // user closes with OK, not a notice that goes away by itself.
+    if (result == PairResult.phoneLimit) {
+      await _showPhoneLimit(message);
+    } else {
+      AppNotice.top(title: message);
+    }
     return result;
+  }
+
+  Future<void> _showPhoneLimit(String message) async {
+    final context = rootNavigatorKey.currentContext;
+    if (context == null || !context.mounted) {
+      AppNotice.top(title: message);
+      return;
+    }
+    await showOkAlertDialog(context: context, message: message);
   }
 
   Future<PairResult> _claimShowingBusy(String code, {required bool overlay, bool confirm = false}) async {

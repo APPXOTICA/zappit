@@ -331,8 +331,12 @@
   "obAnimYourPhones": "आपके फ़ोन",
   "obAnimConnectComputer": "अपने कंप्यूटर से कनेक्ट करें",
   "onboardingIconHelpLabel": "Zappit आइकन नहीं दिख रहा? अक्सर पूछे जाने वाले सवालों में जवाब खोलता है",
-  "onboardingWelcomeTitle": "अब आपका फ़ोन ही रिमोट है",
-  "onboardingWelcomeBody": "अपने ब्राउज़र में चल रहा कोई भी वीडियो कंट्रोल करें। सेटअप में बस दो छोटे चरण लगते हैं।",
+  "onboardingWelcomeTitle": "अपने फ़ोन से {platforms} कंट्रोल करें",
+  "onboardingWelcomeBody": "बिस्तर से ही पॉज़ करें, आगे-पीछे करें और विज्ञापन स्किप करें।",
+  "onboardingBenefitSpeed": "स्पीड कंट्रोल",
+  "onboardingBenefitAbLoop": "A-B लूप",
+  "onboardingBenefitFrameSeek": "फ़्रेम-बाय-फ़्रेम",
+  "onboardingBenefitSkipAds": "विज्ञापन स्किप",
   "onboardingGetStarted": "शुरू करें",
   "onboarding0AnimLabel": "Zappit ऐप में चलाएँ/रोकें बटन टैप करने पर लैपटॉप का वीडियो रुकता है और फिर चलता है"
 }

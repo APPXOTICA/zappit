@@ -7,6 +7,7 @@ import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
 import 'package:zappit/features/remote/presentation/sheets/categories_sheet.dart';
 import 'package:zappit/features/remote/presentation/sheets/episodes_sheet.dart';
+import 'package:zappit/features/remote/presentation/widgets/dpad_panel.dart';
 import 'package:zappit/features/remote/presentation/widgets/youtube_menu.dart';
 import 'package:zappit/features/remote/presentation/widgets/link_panel.dart';
 import 'package:zappit/features/sites/supported_sites.dart';
@@ -20,11 +21,11 @@ import 'package:zappit/shared/l10n/site_label.dart';
 /// Card thumbnail, title and channel · duration (home focus, end screen).
 ///
 /// Without a card yet (still loading), the thumbnail shimmers. [reserveSpace]
-/// keeps the same height with or without a card (two title lines, one
-/// subtitle line) so the controls below don't jump, with shimmering lines in
-/// place of the text.
+/// gives the shimmering lines (two title lines, one subtitle line) their
+/// space in that state only. With a card the texts take their own height, so
+/// the subtitle follows the title right away, as on "Choose next video".
 class VideoCardView extends StatelessWidget {
-  const VideoCardView({super.key, required this.card, this.titleStyle, this.maxThumbnailHeight = double.infinity, this.reserveSpace = false, this.flexible = false});
+  const VideoCardView({super.key, required this.card, this.titleStyle, this.maxThumbnailHeight = double.infinity, this.reserveSpace = false, this.flexible = false, this.compact = false, this.titleMaxLines});
 
   final VideoCard? card;
   final TextStyle? titleStyle;
@@ -35,13 +36,53 @@ class VideoCardView extends StatelessWidget {
   /// a bounded height), so the title and the controls below never get pushed out.
   final bool flexible;
 
+  /// Small phones: smaller texts and gaps, a one-line title. The caller also
+  /// lowers [maxThumbnailHeight], so the thumbnail narrows and gets side margins.
+  final bool compact;
+
+  /// Title lines (default: 1 when [compact], else 2).
+  final int? titleMaxLines;
+
+  /// Largest thumbnail height, the same on every screen that shows a card
+  /// (YouTube / Netflix home, Up next, Choose next video). Phones: about the
+  /// full width; tablets: 600 wide (adjust here).
+  static double maxThumbnailHeightOf(BuildContext context) => context.isTablet ? 470 * 9 / 16 : 240;
+
+  /// Whether a card in [height] needs the compact texts (its full size is the
+  /// largest thumbnail plus the texts).
+  static bool needsCompact(BuildContext context, double height) => context.isPhone && height < maxThumbnailHeightOf(context) + textBlockHeight(context, compact: false);
+
+  // Compact sizes (adjust here).
+  static const double compactTitleSize = 16;
+  static const double compactSubtitleSize = 13;
+  static const double compactTitleGap = AppTokens.space2;
+  static const double compactSubtitleGap = 4;
+
+  static TextStyle titleStyleFor(BuildContext context, {required bool compact}) {
+    final base = AppText.heading.copyWith(color: context.tokens.ink);
+    return compact ? base.copyWith(fontSize: compactTitleSize, height: 22 / compactTitleSize) : base;
+  }
+
+  static TextStyle subtitleStyleFor(BuildContext context, {required bool compact}) =>
+      AppText.body.copyWith(fontSize: compact ? compactSubtitleSize : 16, color: context.tokens.inkMuted);
+
+  /// Height of the title, subtitle and the gaps above them (with [reserveSpace]).
+  static double textBlockHeight(BuildContext context, {required bool compact}) {
+    double lines(TextStyle style, int count) => MediaQuery.textScalerOf(context).scale(style.fontSize ?? 14) * (style.height ?? 1.2) * count;
+    return (compact ? compactTitleGap : AppTokens.space4) +
+        lines(titleStyleFor(context, compact: compact), compact ? 1 : 2) +
+        (compact ? compactSubtitleGap : AppTokens.space2) +
+        lines(subtitleStyleFor(context, compact: compact), 1);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final card = this.card;
     final thumbnail = card?.thumbnail;
-    final title = titleStyle ?? AppText.bigTitle.copyWith(color: t.ink);
-    final subtitle = AppText.body.copyWith(fontSize: 16, color: t.inkMuted);
+    final title = titleStyle ?? titleStyleFor(context, compact: compact);
+    final subtitle = subtitleStyleFor(context, compact: compact);
+    final titleLines = titleMaxLines ?? (compact ? 1 : 2);
     double lines(TextStyle style, int count) => MediaQuery.textScalerOf(context).scale(style.fontSize ?? 14) * (style.height ?? 1.2) * count;
 
     final Widget? image = thumbnail != null && thumbnail.startsWith('http')
@@ -56,7 +97,10 @@ class VideoCardView extends StatelessWidget {
           )
         : (card == null ? const ZpShimmer(radius: 0) : null);
 
+    // heightFactor: the box is as tall as the thumbnail, so the title follows it
+    // right away (not at the bottom of the space the card is given).
     final thumbnailBox = Center(
+      heightFactor: 1,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxThumbnailHeight),
         child: AspectRatio(
@@ -79,20 +123,20 @@ class VideoCardView extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (flexible) Flexible(child: thumbnailBox) else thumbnailBox,
-        const SizedBox(height: AppTokens.space4),
+        SizedBox(height: compact ? compactTitleGap : AppTokens.space4),
         SizedBox(
-          height: reserveSpace ? lines(title, 2) : null,
+          height: reserveSpace && card == null ? lines(title, titleLines) : null,
           child: card == null && reserveSpace
               ? Align(
                   alignment: Alignment.topCenter,
                   child: FractionallySizedBox(widthFactor: 0.75, child: ZpShimmer(height: lines(title, 1) * 0.7)),
                 )
-              : Text(card?.title ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: title),
+              : Text(card?.title ?? '', maxLines: titleLines, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: title),
         ),
-        if (reserveSpace || (card != null && card.subtitle.isNotEmpty)) ...[
-          const SizedBox(height: AppTokens.space2),
+        if ((reserveSpace && card == null) || (card != null && card.subtitle.isNotEmpty)) ...[
+          SizedBox(height: compact ? compactSubtitleGap : AppTokens.space2),
           SizedBox(
-            height: reserveSpace ? lines(subtitle, 1) : null,
+            height: reserveSpace && card == null ? lines(subtitle, 1) : null,
             child: card == null && reserveSpace
                 ? Align(
                     alignment: Alignment.center,
@@ -109,7 +153,11 @@ class VideoCardView extends StatelessWidget {
 /// YouTube / Netflix home, top: the focused card. [HomePadControls] sits
 /// at the bottom, at the same distance from the tab bar as the other remotes.
 class HomePadCard extends ConsumerWidget {
-  const HomePadCard({super.key});
+  const HomePadCard({super.key, this.availableHeight});
+
+  /// Height left for the card above the d-pad (null: unknown, full card).
+  /// Not a LayoutBuilder: this sits under an IntrinsicHeight.
+  final double? availableHeight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -119,11 +167,31 @@ class HomePadCard extends ConsumerWidget {
 
     // Same height with or without a card: the d-pad never jumps. No card
     // yet: the page is still loading, so the card shimmers.
-    final cardView = VideoCardView(card: card, maxThumbnailHeight: 196, reserveSpace: true);
+    // Small phones: the space above the d-pad is shorter than the full card,
+    // so use the compact card and let the thumbnail take what is left.
+    final fullThumbnailHeight = VideoCardView.maxThumbnailHeightOf(context);
+    final available = availableHeight;
+    final fullHeight = fullThumbnailHeight + VideoCardView.textBlockHeight(context, compact: false);
+    final short = available != null && available < fullHeight;
+    // The smaller texts are for phones only: on a tablet the title keeps its
+    // size (the same on Netflix, which has the Categories button, and YouTube)
+    // and only the thumbnail gives way.
+    final compact = short && context.isPhone;
+    final thumbnailHeight = short
+        ? (available - VideoCardView.textBlockHeight(context, compact: compact)).clamp(minCompactThumbnailHeight, fullThumbnailHeight)
+        : fullThumbnailHeight;
+    final cardView = VideoCardView(card: card, maxThumbnailHeight: thumbnailHeight, reserveSpace: true, compact: compact);
+    return _homeCard(context, cardView, card == null && noCards, muted);
+  }
+
+  /// Lowest thumbnail height on small phones.
+  static const double minCompactThumbnailHeight = 90;
+
+  Widget _homeCard(BuildContext context, Widget cardView, bool empty, TextStyle muted) {
 
     // An empty page (no downloads, empty playlist): no card box, just
     // the message, in the card's space.
-    if (card == null && noCards) {
+    if (empty) {
       return Stack(
         alignment: Alignment.center,
         children: [
@@ -140,6 +208,15 @@ class HomePadCard extends ConsumerWidget {
 /// up / down split the middle; Play below.
 class HomePadControls extends ConsumerWidget {
   const HomePadControls({super.key});
+
+  /// Height of [HomePadControls] as built now (for the card above it).
+  static double heightOf(BuildContext context, WidgetRef ref) {
+    final profilePicker = ref.watch(siteStateControllerProvider.select((s) => s.profilePicker));
+    final detailsOpen = ref.watch(siteStateControllerProvider.select((s) => s.detailsOpen));
+    final hasCategories = !profilePicker && !detailsOpen && ref.watch(targetProvider.select((t) => t?.has(Capability.categories) ?? false));
+    final scale = context.isTablet ? 1.5 : 1.0;
+    return DpadPanel.heightOf(context, upDown: true) + (hasCategories ? 56 * scale + AppTokens.space3 : 0) + (detailsOpen ? 60 * scale + AppTokens.space3 : 0);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -159,7 +236,7 @@ class HomePadControls extends ConsumerWidget {
       children: [
         Center(
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 312 * scale),
+            constraints: BoxConstraints(maxWidth: DpadPanel.maxWidthOf(context)),
             child: Column(
               children: [
                 // Netflix: its genre pages (the site has no list of them).
@@ -199,40 +276,19 @@ class HomePadControls extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppTokens.space3),
                 ],
-                SizedBox(
-                  height: 152 * scale,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: ZpDirButton(icon: Icons.chevron_left_rounded, semanticLabel: S.of(context).left, onPressed: () => controller.nav(NavDirection.left)),
-                      ),
-                      const SizedBox(width: AppTokens.space2),
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: ZpDirButton(icon: Icons.keyboard_arrow_up_rounded, semanticLabel: S.of(context).up, onPressed: () => controller.nav(NavDirection.up)),
-                            ),
-                            const SizedBox(height: AppTokens.space2),
-                            Expanded(
-                              child: ZpDirButton(icon: Icons.keyboard_arrow_down_rounded, semanticLabel: S.of(context).down, onPressed: () => controller.nav(NavDirection.down)),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: AppTokens.space2),
-                      Expanded(
-                        child: ZpDirButton(icon: Icons.chevron_right_rounded, semanticLabel: S.of(context).right, onPressed: () => controller.nav(NavDirection.right)),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppTokens.space3),
-                SizedBox(
-                  height: 60 * scale,
-                  width: double.infinity,
-                  child: ZpDirButton(label: profilePicker ? S.of(context).select : S.of(context).play, filled: true, onPressed: controller.navSelect),
+                DpadPanel(
+                  leftLabel: S.of(context).left,
+                  rightLabel: S.of(context).right,
+                  upLabel: S.of(context).up,
+                  downLabel: S.of(context).down,
+                  onLeft: () => controller.nav(NavDirection.left),
+                  onRight: () => controller.nav(NavDirection.right),
+                  onUp: () => controller.nav(NavDirection.up),
+                  onDown: () => controller.nav(NavDirection.down),
+                  playLabel: S.of(context).play,
+                  // Netflix profile picker: "Select" (it picks a profile).
+                  playText: profilePicker ? S.of(context).select : null,
+                  onPlay: controller.navSelect,
                 ),
               ],
             ),

@@ -5,6 +5,7 @@ import 'package:zappit/features/connection/presentation/connection_status_line.d
 import 'package:zappit/features/remote/controllers/remote_controller.dart';
 import 'package:zappit/features/remote/controllers/remote_mode.dart';
 import 'package:zappit/features/remote/controllers/target_controller.dart';
+import 'package:zappit/features/remote/presentation/widgets/dpad_panel.dart';
 import 'package:zappit/features/remote/presentation/widgets/mode_views.dart';
 import 'package:zappit/protocol/messages.dart';
 import 'package:zappit/protocol/remote_command.dart';
@@ -16,7 +17,14 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// Whether a glass cover is up. The header's status line is then hidden: the
 /// Not connected cover draws its own (where Tabs has it), the others get one
 /// on top of the glass at the header's place (`RemotePage`).
-bool glassShown(RemoteMode mode, EndScreenMode endScreen) => mode == RemoteMode.disconnected || (mode == RemoteMode.playing && endScreen != EndScreenMode.none);
+bool glassShown(RemoteMode mode, EndScreenMode endScreen) =>
+    mode == RemoteMode.disconnected ||
+    (mode == RemoteMode.playing && endScreen != EndScreenMode.none);
+
+/// Top space the covers leave for the status line drawn over them: the
+/// header's row (8 + 48 + 4) plus the line itself and a gap. Adjust here.
+const double statusLineClearance =
+    AppTokens.space2 + AppTokens.targetMin + 4 + 24;
 
 class GlassOverlay extends ConsumerWidget {
   const GlassOverlay({super.key});
@@ -27,7 +35,9 @@ class GlassOverlay extends ConsumerWidget {
     final endScreen = ref.watch(endScreenModeProvider);
 
     final Widget? child = switch (mode) {
-      RemoteMode.disconnected => const BrowserUnreachableCard(key: ValueKey('disconnected')),
+      RemoteMode.disconnected => const BrowserUnreachableCard(
+        key: ValueKey('disconnected'),
+      ),
       RemoteMode.playing => switch (endScreen) {
         EndScreenMode.upNext => const _UpNext(key: ValueKey('upnext')),
         EndScreenMode.pick => const _PickNext(key: ValueKey('pick')),
@@ -61,7 +71,26 @@ class GlassOverlay extends ConsumerWidget {
               )
             : ZpGlass(
                 key: child.key,
-                child: SafeArea(bottom: false, child: child),
+                // The bottom gap is the same as under the d-pad on YouTube home
+                // (RemotePage's scroll padding).
+                padding: EdgeInsets.fromLTRB(
+                  // The same side padding as the remote page, so the d-pad is as wide.
+                  context.isTablet ? AppTokens.space8 : AppTokens.space4,
+                  AppTokens.space6,
+                  context.isTablet ? AppTokens.space8 : AppTokens.space4,
+                  context.isTablet
+                      ? AppTokens.tabBarGapTablet
+                      : AppTokens.space2,
+                ),
+                // RemotePage draws the status line over the glass at the header's
+                // place; start the content below it so they never overlap.
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: statusLineClearance),
+                    child: child,
+                  ),
+                ),
               ),
       ),
     );
@@ -86,26 +115,40 @@ class _UpNext extends ConsumerWidget {
           mainAxisSize: MainAxisSize.max,
           children: [
             Expanded(
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      countdown != null ? S.of(context).upNextCountdown(countdown) : S.of(context).upNext,
-                      textAlign: TextAlign.center,
-                      style: AppText.body.copyWith(color: t.accentText),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  // Small phones: smaller title (two lines still), tighter gaps.
+                  final compact = VideoCardView.needsCompact(
+                    context,
+                    constraints.maxHeight - 40,
+                  );
+                  return Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          countdown != null
+                              ? S.of(context).upNextCountdown(countdown)
+                              : S.of(context).upNext,
+                          textAlign: TextAlign.center,
+                          style: AppText.body.copyWith(color: t.accentText),
+                        ),
+                        const SizedBox(height: AppTokens.space4),
+                        Flexible(
+                          child: VideoCardView(
+                            card: state.endScreenCard,
+                            flexible: true,
+                            maxThumbnailHeight:
+                                VideoCardView.maxThumbnailHeightOf(context),
+                            compact: compact,
+                            titleMaxLines: 2,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppTokens.space4),
-                    Flexible(
-                      child: VideoCardView(
-                        card: state.endScreenCard,
-                        flexible: true,
-                        titleStyle: AppText.heading.copyWith(color: t.ink),
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
             Row(
@@ -145,7 +188,9 @@ class _PickNext extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    final card = ref.watch(siteStateControllerProvider.select((s) => s.focusCard ?? s.endScreenCard));
+    final card = ref.watch(
+      siteStateControllerProvider.select((s) => s.focusCard ?? s.endScreenCard),
+    );
     final controller = ref.read(remoteControllerProvider);
 
     return Center(
@@ -159,7 +204,10 @@ class _PickNext extends ConsumerWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Text(S.of(context).chooseNextVideo, style: AppText.body.copyWith(color: t.inkMuted)),
+                  Text(
+                    S.of(context).chooseNextVideo,
+                    style: AppText.body.copyWith(color: t.inkMuted),
+                  ),
                   Positioned(
                     right: 0,
                     child: IconButton(
@@ -173,62 +221,32 @@ class _PickNext extends ConsumerWidget {
             ),
             // The card takes the space left; its thumbnail shrinks when it is short.
             Expanded(
-              child: Center(
-                child: VideoCardView(
-                  card: card,
-                  flexible: true,
-                  titleStyle: AppText.heading.copyWith(color: t.ink),
+              child: LayoutBuilder(
+                builder: (context, constraints) => Center(
+                  child: VideoCardView(
+                    card: card,
+                    flexible: true,
+                    maxThumbnailHeight: VideoCardView.maxThumbnailHeightOf(
+                      context,
+                    ),
+                    // Small phones: smaller title (two lines still), tighter gaps.
+                    compact: VideoCardView.needsCompact(
+                      context,
+                      constraints.maxHeight,
+                    ),
+                    titleMaxLines: 2,
+                  ),
                 ),
               ),
             ),
-            // Back to YouTube home, or watch the video that just ended again.
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ZpIconButton(
-                  variant: ZpIconButtonVariant.tonal,
-                  semanticLabel: S.of(context).youtubeHome,
-                  onPressed: controller.goHome,
-                  child: const Icon(Icons.home_rounded, size: 28),
-                ),
-                const SizedBox(width: AppTokens.space4),
-                ZpIconButton(
-                  variant: ZpIconButtonVariant.tonal,
-                  semanticLabel: S.of(context).watchAgain,
-                  onPressed: controller.replay,
-                  child: const Icon(Icons.replay_rounded, size: 28),
-                ),
-              ],
-            ),
             const SizedBox(height: AppTokens.space3),
-            SizedBox(
-              height: 96,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: ZpDirButton(
-                      icon: Icons.chevron_left_rounded,
-                      semanticLabel: S.of(context).previousVideo,
-                      onPressed: () => controller.nav(NavDirection.left),
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.space3),
-                  Expanded(
-                    child: ZpDirButton(
-                      icon: Icons.chevron_right_rounded,
-                      semanticLabel: S.of(context).nextVideo,
-                      onPressed: () => controller.nav(NavDirection.right),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppTokens.space3),
-            SizedBox(
-              height: 96,
-              width: double.infinity,
-              child: ZpDirButton(label: S.of(context).play, filled: true, onPressed: controller.navSelect),
+            DpadPanel(
+              leftLabel: S.of(context).previousVideo,
+              rightLabel: S.of(context).nextVideo,
+              onLeft: () => controller.nav(NavDirection.left),
+              onRight: () => controller.nav(NavDirection.right),
+              playLabel: S.of(context).play,
+              onPlay: controller.navSelect,
             ),
           ],
         ),
