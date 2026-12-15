@@ -171,6 +171,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Không thể tua video này",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Ngôn ngữ phụ đề"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Phụ đề ở dưới",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Phụ đề ở giữa",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage("Phụ đề ở trên"),
     "captions": MessageLookupByLibrary.simpleMessage("Phụ đề"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Đã tắt phụ đề"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Đã bật phụ đề"),

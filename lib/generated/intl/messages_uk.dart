@@ -173,6 +173,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Це відео не можна перемотувати",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Мова субтитрів"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Субтитри внизу",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Субтитри посередині",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Субтитри вгорі",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Субтитри"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Субтитри вимкнено"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Субтитри ввімкнено"),

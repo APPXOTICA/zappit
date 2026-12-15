@@ -274,6 +274,12 @@ class RemoteController {
     _bus.fire(RemoteCommand.setSubtitleSize(percent));
   }
 
+  /// Moves the captions to the next place: top → middle → bottom → top.
+  void cycleCaptionPosition(CaptionPosition current) {
+    _tap();
+    _bus.fire(RemoteCommand.setSubtitlePosition(current.next));
+  }
+
   // ------------------------------------------------------------ site actions
 
   void skipAd() {

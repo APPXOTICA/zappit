@@ -181,6 +181,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "captionLanguage": MessageLookupByLibrary.simpleMessage(
       "Idioma da legenda",
     ),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Legendas embaixo",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Legendas no meio",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Legendas no topo",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Legendas"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Legendas desativadas"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Legendas ativadas"),

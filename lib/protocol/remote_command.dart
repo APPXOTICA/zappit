@@ -59,6 +59,7 @@ final class RemoteCommand {
   const RemoteCommand.toggleCc() : this._('toggle_cc');
   RemoteCommand.setSubtitleTrack(String trackId) : this._('set_subtitle_track', {'trackId': trackId});
   RemoteCommand.setSubtitleSize(int percent) : this._('set_subtitle_size', {'percent': percent});
+  RemoteCommand.setSubtitlePosition(CaptionPosition position) : this._('set_subtitle_position', {'position': position.wire});
 
   // Site actions
   const RemoteCommand.skipAd() : this._('skip_ad');
@@ -117,7 +118,7 @@ final class RemoteCommand {
     'set_volume', 'volume_up', 'volume_down', 'set_mute',
     'set_speed', 'hold_speed', 'set_loop', 'set_ab', 'clear_ab',
     'set_fullscreen', 'toggle_theater', 'toggle_chat', 'toggle_voice_boost',
-    'toggle_cc', 'set_subtitle_track', 'set_subtitle_size',
+    'toggle_cc', 'set_subtitle_track', 'set_subtitle_size', 'set_subtitle_position',
     'skip_ad', 'skip_intro', 'next_episode', 'next_video', 'prev_video',
     'get_tracks', 'get_episodes', 'play_episode', 'get_quality', 'set_quality', 'get_media_url',
     'open_url', 'go_home', 'go_page', 'go_genre', 'go_channel', 'go_back', 'nav', 'nav_select', 'close_details',

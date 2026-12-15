@@ -19,6 +19,23 @@ abstract final class Protocol {
   static const deviceBrowser = 'browser';
 }
 
+/// Where the site's captions sit in the player (YouTube, Netflix).
+enum CaptionPosition {
+  top('top'),
+  middle('middle'),
+  bottom('bottom');
+
+  const CaptionPosition(this.wire);
+  final String wire;
+
+  static CaptionPosition fromWire(String? value) => values.firstWhere((p) => p.wire == value, orElse: () => bottom);
+
+  /// Top → middle → bottom → top.
+  CaptionPosition get next => values[(index + 1) % values.length];
+
+  String get asset => 'assets/images/caption-position-$wire.svg';
+}
+
 /// Site kinds reported by the extension.
 enum Site {
   youtube,

@@ -325,7 +325,7 @@ class NothingPlayingView extends ConsumerWidget {
               actions: [
                 if (!browsing) ...[
                   ZpButton(label: S.of(context).pickATab, expand: false, height: AppTokens.controlMd, icon: const ZpImageIcon('assets/images/ic_tabs.svg'), onPressed: () => context.go(AppRoutes.tabs)),
-                  ZpButton(label: S.of(context).pasteALink, expand: false, height: AppTokens.controlMd, icon: const ZpImageIcon('assets/images/export.svg'), onPressed: () => showLinkPanel(context, ref)),
+                  ZpButton(label: S.of(context).pasteALink, expand: false, height: AppTokens.controlMd, icon: const ZpImageIcon('assets/images/open-in-browser.svg'), onPressed: () => showLinkPanel(context, ref)),
                 ],
               ],
             ),

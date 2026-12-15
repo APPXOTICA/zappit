@@ -176,6 +176,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يمكن التنقل في هذا الفيديو",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("لغة الترجمة"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "الترجمة في الأسفل",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "الترجمة في المنتصف",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "الترجمة في الأعلى",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("الترجمة"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("الترجمة متوقفة"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("الترجمة مفعّلة"),

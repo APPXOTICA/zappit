@@ -173,6 +173,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "captionLanguage": MessageLookupByLibrary.simpleMessage(
       "Limba subtitrărilor",
     ),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Subtitrări jos",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Subtitrări la mijloc",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Subtitrări sus",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Subtitrări"),
     "captionsOff": MessageLookupByLibrary.simpleMessage(
       "Subtitrări dezactivate",

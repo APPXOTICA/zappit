@@ -173,6 +173,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "V tomto videu nejde přetáčet",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Jazyk titulků"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Titulky dole",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Titulky uprostřed",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Titulky nahoře",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Titulky"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Titulky vypnuty"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Titulky zapnuty"),

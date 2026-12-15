@@ -174,6 +174,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bu videoda ileri veya geri gidilemez",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Altyazı dili"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Altyazı altta",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Altyazı ortada",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage("Altyazı üstte"),
     "captions": MessageLookupByLibrary.simpleMessage("Altyazılar"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Altyazılar kapalı"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Altyazılar açık"),

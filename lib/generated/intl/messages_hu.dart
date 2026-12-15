@@ -172,6 +172,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ebben a videóban nem lehet tekerni",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Felirat nyelve"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Felirat alul",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Felirat középen",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage("Felirat felül"),
     "captions": MessageLookupByLibrary.simpleMessage("Feliratok"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Feliratok ki"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Feliratok be"),

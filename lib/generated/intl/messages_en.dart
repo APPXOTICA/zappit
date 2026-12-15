@@ -170,6 +170,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Can\'t seek in this video",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Caption language"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Captions at bottom",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Captions in the middle",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Captions at top",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Captions"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Captions off"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Captions on"),

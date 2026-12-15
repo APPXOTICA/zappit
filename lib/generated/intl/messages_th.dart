@@ -168,6 +168,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "เลื่อนตำแหน่งในวิดีโอนี้ไม่ได้",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("ภาษาคำบรรยาย"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "คำบรรยายด้านล่าง",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "คำบรรยายตรงกลาง",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "คำบรรยายด้านบน",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("คำบรรยาย"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("ปิดคำบรรยาย"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("เปิดคำบรรยาย"),

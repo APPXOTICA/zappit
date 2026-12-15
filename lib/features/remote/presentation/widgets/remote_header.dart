@@ -107,7 +107,7 @@ class RemoteHeader extends ConsumerWidget {
                         semanticLabel: S.of(context).openLinkInBrowser,
                         onPressed: connected ? () => showLinkPanel(context, ref) : null,
                         onDisabledTap: () => AppNotice.snack(S.of(context).connectBrowserFirst),
-                        child: const ZpImageIcon('assets/images/export.svg', size: 28),
+                        child: const ZpImageIcon('assets/images/open-in-browser.svg', size: 28),
                       ),
                     ],
                   ),

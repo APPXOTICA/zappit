@@ -46,6 +46,8 @@ class SiteButtons extends ConsumerWidget {
 class CaptionsBlock extends ConsumerWidget {
   const CaptionsBlock({super.key});
 
+  static const _sizeTextWidth = 56.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hasCaptions = ref.watch(targetProvider.select((t) => t?.has(Capability.captions) ?? false));
@@ -57,52 +59,72 @@ class CaptionsBlock extends ConsumerWidget {
     final available = subtitle.available;
     final sizeEnabled = available && subtitle.enabled;
     final size = subtitle.sizePercent;
+    final position = subtitle.position;
 
-    return ZpCluster(
-      growOnTablet: true,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Row(
-        children: [
-          ZpIconButton(
-            semanticLabel: subtitle.enabled ? S.of(context).captionsOn : S.of(context).captionsOff,
-            onPressed: available ? controller.toggleCc : null,
-            onDisabledTap: _noSubtitles,
-            child: Icon(
-              subtitle.enabled && available ? Icons.closed_caption : Icons.closed_caption_off_outlined,
-              size: 30,
-            ),
+    // Six 48 pt buttons and the size text do not fit a narrow phone: the buttons shrink to fit.
+    return LayoutBuilder(
+      builder: (context, box) {
+        final extent = ((box.maxWidth - 26 - _sizeTextWidth) / 6).clamp(36.0, 48.0).toDouble();
+        return ZpCluster(
+          growOnTablet: true,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Row(
+            children: [
+              ZpIconButton(
+                extent: extent,
+                semanticLabel: subtitle.enabled ? S.of(context).captionsOn : S.of(context).captionsOff,
+                onPressed: available ? controller.toggleCc : null,
+                onDisabledTap: _noSubtitles,
+                child: Icon(
+                  subtitle.enabled && available ? Icons.closed_caption : Icons.closed_caption_off_outlined,
+                  size: 30,
+                ),
+              ),
+              ZpIconButton(
+                extent: extent,
+                semanticLabel: S.of(context).captionLanguage,
+                onPressed: sizeEnabled && subtitle.tracks.isNotEmpty ? () => showSubtitleSheet(context, ref) : null,
+                child: const Icon(Icons.translate_rounded, size: 28),
+              ),
+              ZpIconButton(
+                extent: extent,
+                semanticLabel: switch (position) {
+                  CaptionPosition.top => S.of(context).captionPositionTop,
+                  CaptionPosition.middle => S.of(context).captionPositionMiddle,
+                  CaptionPosition.bottom => S.of(context).captionPositionBottom,
+                },
+                onPressed: sizeEnabled ? () => controller.cycleCaptionPosition(position) : null,
+                child: ZpImageIcon(position.asset, size: 28),
+              ),
+              const Spacer(),
+              ZpIconButton(
+                extent: extent,
+                variant: ZpIconButtonVariant.outlined,
+                semanticLabel: S.of(context).smallerCaptions,
+                onPressed: sizeEnabled && size > 50 ? () => controller.stepSubtitleSize(size, -1) : null,
+                child: Text('A−', style: TextStyle(fontSize: 20, color: sizeEnabled ? t.ink : t.inkDisabled)),
+              ),
+              SizedBox(
+                width: _sizeTextWidth,
+                child: Text(
+                  '$size%',
+                  textAlign: TextAlign.center,
+                  style: AppText.bodyStrong.merge(AppText.tabular).copyWith(
+                        color: sizeEnabled ? t.ink : t.inkDisabled,
+                      ),
+                ),
+              ),
+              ZpIconButton(
+                extent: extent,
+                variant: ZpIconButtonVariant.outlined,
+                semanticLabel: S.of(context).largerCaptions,
+                onPressed: sizeEnabled && size < 400 ? () => controller.stepSubtitleSize(size, 1) : null,
+                child: Text('A+', style: TextStyle(fontSize: 20, color: sizeEnabled ? t.ink : t.inkDisabled)),
+              ),
+            ],
           ),
-          ZpIconButton(
-            semanticLabel: S.of(context).captionLanguage,
-            onPressed: available && subtitle.tracks.isNotEmpty ? () => showSubtitleSheet(context, ref) : null,
-            onDisabledTap: _noSubtitles,
-            child: const Icon(Icons.translate_rounded, size: 28),
-          ),
-          const Spacer(),
-          ZpIconButton(
-            variant: ZpIconButtonVariant.outlined,
-            semanticLabel: S.of(context).smallerCaptions,
-            onPressed: sizeEnabled && size > 50 ? () => controller.stepSubtitleSize(size, -1) : null,
-            child: Text('A−', style: TextStyle(fontSize: 20, color: sizeEnabled ? t.ink : t.inkDisabled)),
-          ),
-          SizedBox(
-            width: 64,
-            child: Text(
-              '$size%',
-              textAlign: TextAlign.center,
-              style: AppText.bodyStrong.merge(AppText.tabular).copyWith(
-                    color: sizeEnabled ? t.ink : t.inkDisabled,
-                  ),
-            ),
-          ),
-          ZpIconButton(
-            variant: ZpIconButtonVariant.outlined,
-            semanticLabel: S.of(context).largerCaptions,
-            onPressed: sizeEnabled && size < 400 ? () => controller.stepSubtitleSize(size, 1) : null,
-            child: Text('A+', style: TextStyle(fontSize: 20, color: sizeEnabled ? t.ink : t.inkDisabled)),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -157,8 +179,14 @@ class ActionButton extends ConsumerWidget {
     final skipAd = ref.watch(siteStateControllerProvider.select((s) => s.skipAd)) && ref.watch(targetProvider.select((t) => t?.has(Capability.skipAd) ?? false));
     final skipIntro = ref.watch(siteStateControllerProvider.select((s) => s.skipIntro)) && ref.watch(targetProvider.select((t) => t?.has(Capability.skipIntro) ?? false));
     final skipRecap = ref.watch(siteStateControllerProvider.select((s) => s.skipRecap));
+    // Netflix end credits: the site's "Next episode" button is on screen (Pro).
+    final nextEpisode =
+        !skipAd &&
+        !skipIntro &&
+        ref.watch(siteStateControllerProvider.select((s) => s.nextEpisodeShowing)) &&
+        ref.watch(targetProvider.select((t) => t?.has(Capability.nextEpisode) ?? false));
     final controller = ref.read(remoteControllerProvider);
-    final visible = skipAd || skipIntro;
+    final visible = skipAd || skipIntro || nextEpisode;
     final s = S.of(context);
 
     return AnimatedSize(
@@ -177,14 +205,14 @@ class ActionButton extends ConsumerWidget {
         ),
         child: visible
             ? Padding(
-                key: ValueKey(skipAd ? 'ad' : (skipRecap ? 'recap' : 'intro')),
+                key: ValueKey(skipAd ? 'ad' : (nextEpisode ? 'next' : (skipRecap ? 'recap' : 'intro'))),
                 padding: const EdgeInsets.only(top: AppTokens.space2, bottom: AppTokens.space3),
                 child: ZpButton(
-                  label: skipAd ? s.skipAd : (skipRecap ? s.skipRecap : s.skipIntro),
+                  label: skipAd ? s.skipAd : (nextEpisode ? s.nextEpisode : (skipRecap ? s.skipRecap : s.skipIntro)),
                   style: ZpButtonStyle.signal,
                   trailingIcon: const Icon(Icons.skip_next_rounded, size: 26),
                   textStyle: AppText.button.copyWith(fontSize: 18),
-                  onPressed: skipAd ? controller.skipAd : controller.skipIntro,
+                  onPressed: skipAd ? controller.skipAd : (nextEpisode ? controller.nextEpisode : controller.skipIntro),
                 ),
               )
             : const SizedBox(width: double.infinity, key: ValueKey('none')),

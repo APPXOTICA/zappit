@@ -180,6 +180,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "captionLanguage": MessageLookupByLibrary.simpleMessage(
       "Idioma de los subtítulos",
     ),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Subtítulos abajo",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Subtítulos en el centro",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Subtítulos arriba",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Subtítulos"),
     "captionsOff": MessageLookupByLibrary.simpleMessage(
       "Subtítulos desactivados",

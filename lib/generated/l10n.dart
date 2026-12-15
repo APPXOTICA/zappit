@@ -1575,6 +1575,36 @@ class S {
     );
   }
 
+  /// `Captions at top`
+  String get captionPositionTop {
+    return Intl.message(
+      'Captions at top',
+      name: 'captionPositionTop',
+      desc: 'Accessibility label of the caption position button: where the captions are now (tap moves them to the next place).',
+      args: [],
+    );
+  }
+
+  /// `Captions in the middle`
+  String get captionPositionMiddle {
+    return Intl.message(
+      'Captions in the middle',
+      name: 'captionPositionMiddle',
+      desc: 'Accessibility label of the caption position button: where the captions are now (tap moves them to the next place).',
+      args: [],
+    );
+  }
+
+  /// `Captions at bottom`
+  String get captionPositionBottom {
+    return Intl.message(
+      'Captions at bottom',
+      name: 'captionPositionBottom',
+      desc: 'Accessibility label of the caption position button: where the captions are now (tap moves them to the next place).',
+      args: [],
+    );
+  }
+
   /// `Smaller captions`
   String get smallerCaptions {
     return Intl.message(

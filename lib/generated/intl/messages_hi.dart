@@ -170,6 +170,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "इस वीडियो में आगे-पीछे नहीं जा सकते",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("कैप्शन की भाषा"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "कैप्शन नीचे",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "कैप्शन बीच में",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage("कैप्शन ऊपर"),
     "captions": MessageLookupByLibrary.simpleMessage("कैप्शन"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("कैप्शन बंद"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("कैप्शन चालू"),

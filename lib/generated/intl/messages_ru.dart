@@ -173,6 +173,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Это видео нельзя перематывать",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Язык субтитров"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Субтитры снизу",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Субтитры посередине",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Субтитры сверху",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Субтитры"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Субтитры выключены"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Субтитры включены"),

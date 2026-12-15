@@ -179,6 +179,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "captionLanguage": MessageLookupByLibrary.simpleMessage(
       "Untertitelsprache",
     ),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Untertitel unten",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Untertitel in der Mitte",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage(
+      "Untertitel oben",
+    ),
     "captions": MessageLookupByLibrary.simpleMessage("Untertitel"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Untertitel aus"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Untertitel an"),

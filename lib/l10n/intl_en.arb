@@ -746,6 +746,18 @@
   "@captionLanguage": {
     "description": "Accessibility label."
   },
+  "captionPositionTop": "Captions at top",
+  "@captionPositionTop": {
+    "description": "Accessibility label of the caption position button: where the captions are now (tap moves them to the next place)."
+  },
+  "captionPositionMiddle": "Captions in the middle",
+  "@captionPositionMiddle": {
+    "description": "Accessibility label of the caption position button: where the captions are now (tap moves them to the next place)."
+  },
+  "captionPositionBottom": "Captions at bottom",
+  "@captionPositionBottom": {
+    "description": "Accessibility label of the caption position button: where the captions are now (tap moves them to the next place)."
+  },
   "smallerCaptions": "Smaller captions",
   "@smallerCaptions": {
     "description": "Accessibility label."

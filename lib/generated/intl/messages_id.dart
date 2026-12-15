@@ -172,6 +172,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tidak bisa memajukan atau memundurkan video ini",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Bahasa teks"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Teks di bawah",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Teks di tengah",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage("Teks di atas"),
     "captions": MessageLookupByLibrary.simpleMessage("Teks"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Teks nonaktif"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Teks aktif"),

@@ -175,6 +175,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "W tym wideo nie można przewijać",
     ),
     "captionLanguage": MessageLookupByLibrary.simpleMessage("Język napisów"),
+    "captionPositionBottom": MessageLookupByLibrary.simpleMessage(
+      "Napisy na dole",
+    ),
+    "captionPositionMiddle": MessageLookupByLibrary.simpleMessage(
+      "Napisy pośrodku",
+    ),
+    "captionPositionTop": MessageLookupByLibrary.simpleMessage("Napisy u góry"),
     "captions": MessageLookupByLibrary.simpleMessage("Napisy"),
     "captionsOff": MessageLookupByLibrary.simpleMessage("Napisy wyłączone"),
     "captionsOn": MessageLookupByLibrary.simpleMessage("Napisy włączone"),

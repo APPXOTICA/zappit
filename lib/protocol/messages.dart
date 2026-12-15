@@ -156,6 +156,7 @@ final class SubtitleState {
     this.currentLanguage,
     this.tracks = const [],
     this.sizePercent = 100,
+    this.position = CaptionPosition.bottom,
   });
 
   final bool available;
@@ -164,6 +165,9 @@ final class SubtitleState {
   final String? currentLanguage;
   final List<SubtitleTrack> tracks;
   final int sizePercent;
+
+  /// Where the captions sit in the player (older extensions: bottom).
+  final CaptionPosition position;
 
   factory SubtitleState.fromJson(Object? raw) {
     final json = asJsonMap(raw);
@@ -177,6 +181,7 @@ final class SubtitleState {
         return SubtitleTrack(id: asString(m['id']) ?? '', label: asString(m['label']) ?? '');
       }).where((t) => t.id.isNotEmpty).toList(),
       sizePercent: asInt(json['sizePercent']) ?? 100,
+      position: CaptionPosition.fromWire(asString(json['position'])),
     );
   }
 }
@@ -233,6 +238,7 @@ final class SiteState {
     this.skipIntro = false,
     this.skipRecap = false,
     this.nextEpisodeAvailable = false,
+    this.nextEpisodeShowing = false,
     this.chatAvailable = false,
     this.chatVisible = false,
     this.theaterOn = false,
@@ -264,6 +270,9 @@ final class SiteState {
   /// With [skipIntro]: it skips the recap ("Skip Recap"), not the intro.
   final bool skipRecap;
   final bool nextEpisodeAvailable;
+
+  /// The site's own "Next episode" button is on screen (Netflix end credits).
+  final bool nextEpisodeShowing;
   final bool chatAvailable;
   final bool chatVisible;
   final bool theaterOn;
@@ -321,6 +330,7 @@ final class SiteState {
       skipIntro: asBool(json['skipIntro']),
       skipRecap: asBool(json['skipRecap']),
       nextEpisodeAvailable: asBool(asJsonMap(json['nextEpisode'])['available']),
+      nextEpisodeShowing: asBool(asJsonMap(json['nextEpisode'])['showing']),
       chatAvailable: asBool(chat['available']),
       chatVisible: asBool(chat['visible']),
       theaterOn: asBool(asJsonMap(json['theater'])['on']),
