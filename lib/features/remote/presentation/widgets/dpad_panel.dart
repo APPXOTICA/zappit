@@ -6,7 +6,7 @@ import 'package:zappit/shared/widgets/ds/ds.dart';
 /// middle when [onUp] and [onDown] are given) and the Play button below.
 ///
 /// Width: phones fill the space the page gives (its side padding); tablets stop
-/// at [maxWidthTablet]. Sizes below are the one place to adjust all three.
+/// at [maxWidthOf]. Sizes below are the one place to adjust all three.
 class DpadPanel extends StatelessWidget {
   const DpadPanel({
     super.key,
@@ -46,13 +46,25 @@ class DpadPanel extends StatelessWidget {
   static const double gap = AppTokens.space2;
   static const double playGap = AppTokens.space3;
 
-  /// Tablets: the d-pad as large as before (312 x 1.5).
-  static const double maxWidthTablet = 468;
+  /// Tablets: the d-pad's width at scale 1 (468 at the full 1.5).
+  static const double baseWidthTablet = 312;
 
-  static double scaleOf(BuildContext context) => context.isTablet ? 1.5 : 1.0;
+  /// Tablet scale range: 1.0 at the tablet break point (600), the full 1.5
+  /// from an iPad mini's width (744) up. A smaller tablet window (a foldable
+  /// held upright, 669) gets a d-pad in proportion, not the iPad's size.
+  static const double fullScaleWidth = 744;
+  static const double maxScale = 1.5;
+
+  /// Phones 1.0; tablets 1.0 → 1.5 with the screen's short side.
+  static double scaleOf(BuildContext context) {
+    if (!context.isTablet) return 1.0;
+    final side = MediaQuery.sizeOf(context).shortestSide;
+    final t = ((side - tabletBreakPoint) / (fullScaleWidth - tabletBreakPoint)).clamp(0.0, 1.0);
+    return 1.0 + (maxScale - 1.0) * t;
+  }
 
   /// Max width of everything in the d-pad block.
-  static double maxWidthOf(BuildContext context) => context.isTablet ? maxWidthTablet : double.infinity;
+  static double maxWidthOf(BuildContext context) => context.isTablet ? baseWidthTablet * scaleOf(context) : double.infinity;
 
   /// Height of the arrows and Play button, with the gap between them.
   static double heightOf(BuildContext context, {required bool upDown}) =>

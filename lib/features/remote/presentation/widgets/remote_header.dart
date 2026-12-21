@@ -20,10 +20,17 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// open link; the middle stays empty without a site to show) and the connection pill. The arrows switch to the tab left or
 /// right of the target tab.
 class RemoteHeader extends ConsumerWidget {
-  const RemoteHeader({super.key});
+  const RemoteHeader({super.key, this.showSettings = true});
+
+  /// False in the fold layout: the remote settings button sits over the left
+  /// pane ([RemoteSettingsButton]), the rest over the right pane.
+  final bool showSettings;
 
   /// Width between (and including) the tab arrows on a tablet.
   static const _tabletSiteWidth = 320.0;
+
+  /// The same over the fold layout's right pane.
+  static const _foldSiteWidth = 248.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,15 +55,7 @@ class RemoteHeader extends ConsumerWidget {
             builder: (context, constraints) => Row(
               children: [
                 Expanded(
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: ZpIconButton(
-                      size: ZpIconButtonSize.sm,
-                      semanticLabel: S.of(context).remoteSettings,
-                      onPressed: () => context.push(AppRoutes.remoteSettings),
-                      child: const Icon(Icons.tune_rounded, size: 28),
-                    ),
-                  ),
+                  child: Align(alignment: Alignment.centerLeft, child: showSettings ? const RemoteSettingsButton() : null),
                 ),
                 if (showSite)
                   // A fixed width, so the arrows stay put whatever the site
@@ -69,6 +68,8 @@ class RemoteHeader extends ConsumerWidget {
                       0,
                       context.isTablet
                           ? math.min(_tabletSiteWidth, constraints.maxWidth - 4 * AppTokens.targetMin)
+                          : context.isFold
+                          ? math.min(_foldSiteWidth, constraints.maxWidth - 4 * AppTokens.targetMin)
                           : constraints.maxWidth - 4 * AppTokens.targetMin,
                     ),
                     child: Row(
@@ -127,6 +128,21 @@ class RemoteHeader extends ConsumerWidget {
           child: const ConnectionStatusLine(),
         ),
       ],
+    );
+  }
+}
+
+/// Opens the remote settings (top left of the remote).
+class RemoteSettingsButton extends StatelessWidget {
+  const RemoteSettingsButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ZpIconButton(
+      size: ZpIconButtonSize.sm,
+      semanticLabel: S.of(context).remoteSettings,
+      onPressed: () => context.push(AppRoutes.remoteSettings),
+      child: const Icon(Icons.tune_rounded, size: 28),
     );
   }
 }

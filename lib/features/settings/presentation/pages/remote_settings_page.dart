@@ -29,6 +29,98 @@ class RemoteSettingsPage extends ConsumerWidget {
     final target = ref.watch(targetProvider);
     final hasQuality = target?.has(Capability.quality) ?? false;
 
+    final hasSite = target != null && target.site != Site.none && target.site != Site.generic;
+    final general = <Widget>[
+      _SectionHeader(S.of(context).generalSettings),
+      const SizedBox(height: AppTokens.space6),
+      _SubHeader(S.of(context).longPressSpeed),
+      ZpSegmentedControl<double>(
+        segments: [
+          for (final r in UserSettings.holdSpeeds) ZpSegment(value: r, label: PlaybackMath.speedLabel(r), dimmed: !isPro && r != UserSettings.freeHoldSpeed),
+        ],
+        selected: isPro ? settings.holdSpeed : UserSettings.freeHoldSpeed,
+        onChanged: (r) {
+          if (!isPro && r != UserSettings.freeHoldSpeed) {
+            context.push(AppRoutes.pro);
+            return;
+          }
+          notifier.setHoldSpeed(r);
+        },
+      ),
+      const SizedBox(height: AppTokens.space6),
+      _SubHeader(S.of(context).abLoopCount),
+      ZpSegmentedControl<int?>(
+        segments: [
+          for (final c in UserSettings.abLoopCounts) ZpSegment(value: c, label: c == null ? '∞' : '$c', dimmed: !isPro && c != UserSettings.freeAbLoopCount),
+        ],
+        selected: isPro ? settings.abLoopCount : UserSettings.freeAbLoopCount,
+        onChanged: (c) {
+          if (!isPro && c != UserSettings.freeAbLoopCount) {
+            context.push(AppRoutes.pro);
+            return;
+          }
+          notifier.setAbLoopCount(c);
+        },
+      ),
+      const SizedBox(height: AppTokens.space6),
+      _SubHeader(S.of(context).seekInterval),
+      ZpSegmentedControl<int>(
+        segments: [for (final s in UserSettings.seekIntervals) ZpSegment(value: s, label: '${s}s')],
+        selected: settings.seekInterval,
+        onChanged: notifier.setSeekInterval,
+      ),
+    ];
+    final siteSection = <Widget>[
+      if (hasSite) ...[
+        _SectionHeader(S.of(context).siteSettings(target.site.label(S.of(context)))),
+        const SizedBox(height: AppTokens.space6),
+        if (hasQuality)
+          const _QualitySection()
+        else
+          Text(
+            S.of(context).noSiteSettings,
+            textAlign: TextAlign.center,
+            style: AppText.body.copyWith(color: t.inkMuted),
+          ),
+      ],
+    ];
+    final close = IconButton(
+      tooltip: S.of(context).close,
+      onPressed: () => Navigator.of(context).maybePop(),
+      icon: Icon(Icons.close_rounded, color: t.ink, size: 30),
+    );
+
+    // Fold layout: general settings on the left, the site's on the right.
+    if (context.isFold) {
+      ListView column(List<Widget> children) => ListView(padding: const EdgeInsets.fromLTRB(0, AppTokens.space2, 0, AppTokens.space8), children: children);
+      return Scaffold(
+        backgroundColor: t.bgBase,
+        body: SafeArea(
+          left: false,
+          right: false,
+          child: Column(
+            children: [
+              // The page ignores the right inset (the panes place themselves),
+              // but the X must keep clear of it: landscape status bar on
+              // foldables.
+              SafeArea(
+                left: false,
+                top: false,
+                bottom: false,
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.space2, AppTokens.space2, 0), child: close),
+                ),
+              ),
+              Expanded(
+                child: FoldSplit(left: column(general), right: hasSite ? column(siteSection) : const SizedBox.shrink()),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: t.bgBase,
       body: SafeArea(
@@ -39,82 +131,15 @@ class RemoteSettingsPage extends ConsumerWidget {
               children: [
                 Align(
                   alignment: Alignment.centerRight,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(0, AppTokens.space2, AppTokens.space2, 0),
-                    child: IconButton(
-                      tooltip: S.of(context).close,
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      icon: Icon(Icons.close_rounded, color: t.ink, size: 30),
-                    ),
-                  ),
+                  child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.space2, AppTokens.space2, 0), child: close),
                 ),
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space2, AppTokens.space4, AppTokens.space8),
                     children: [
-                      _SectionHeader(S.of(context).generalSettings),
-                      const SizedBox(height: AppTokens.space6),
-                      _SubHeader(S.of(context).longPressSpeed),
-                      ZpSegmentedControl<double>(
-                        segments: [
-                          for (final r in UserSettings.holdSpeeds)
-                            ZpSegment(
-                              value: r,
-                              label: PlaybackMath.speedLabel(r),
-                              dimmed: !isPro && r != UserSettings.freeHoldSpeed,
-                            ),
-                        ],
-                        selected: isPro ? settings.holdSpeed : UserSettings.freeHoldSpeed,
-                        onChanged: (r) {
-                          if (!isPro && r != UserSettings.freeHoldSpeed) {
-                            context.push(AppRoutes.pro);
-                            return;
-                          }
-                          notifier.setHoldSpeed(r);
-                        },
-                      ),
-                      const SizedBox(height: AppTokens.space6),
-                      _SubHeader(S.of(context).abLoopCount),
-                      ZpSegmentedControl<int?>(
-                        segments: [
-                          for (final c in UserSettings.abLoopCounts)
-                            ZpSegment(
-                              value: c,
-                              label: c == null ? '∞' : '$c',
-                              dimmed: !isPro && c != UserSettings.freeAbLoopCount,
-                            ),
-                        ],
-                        selected: isPro ? settings.abLoopCount : UserSettings.freeAbLoopCount,
-                        onChanged: (c) {
-                          if (!isPro && c != UserSettings.freeAbLoopCount) {
-                            context.push(AppRoutes.pro);
-                            return;
-                          }
-                          notifier.setAbLoopCount(c);
-                        },
-                      ),
-                      const SizedBox(height: AppTokens.space6),
-                      _SubHeader(S.of(context).seekInterval),
-                      ZpSegmentedControl<int>(
-                        segments: [
-                          for (final s in UserSettings.seekIntervals) ZpSegment(value: s, label: '${s}s'),
-                        ],
-                        selected: settings.seekInterval,
-                        onChanged: notifier.setSeekInterval,
-                      ),
-                      if (target != null && target.site != Site.none && target.site != Site.generic) ...[
-                        const SizedBox(height: AppTokens.space8),
-                        _SectionHeader(S.of(context).siteSettings(target.site.label(S.of(context)))),
-                        const SizedBox(height: AppTokens.space6),
-                        if (hasQuality)
-                          const _QualitySection()
-                        else
-                          Text(
-                            S.of(context).noSiteSettings,
-                            textAlign: TextAlign.center,
-                            style: AppText.body.copyWith(color: t.inkMuted),
-                          ),
-                      ],
+                      ...general,
+                      if (hasSite) const SizedBox(height: AppTokens.space8),
+                      ...siteSection,
                     ],
                   ),
                 ),
@@ -137,7 +162,9 @@ class _SectionHeader extends StatelessWidget {
     final t = context.tokens;
     return Container(
       padding: const EdgeInsets.only(bottom: AppTokens.space2),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.hairline))),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: t.hairline)),
+      ),
       child: Text(
         text.toUpperCase(),
         textAlign: TextAlign.center,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
@@ -164,12 +165,22 @@ class _ProPageState extends ConsumerState<ProPage> {
     final trialApplies = trial != null && _selected == _yearly;
     final intro = _trialIntro;
 
+    // Fold layout: everything in the left pane (the list's own side space
+    // included); the right pane stays empty.
+    final panes = context.isFold ? FoldLayout.panes(context) : null;
+
     return Scaffold(
       backgroundColor: ZpAppIcon.background,
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppTokens.contentMaxWidth + 32),
+        left: panes == null,
+        right: panes == null,
+        child: Align(
+          alignment: panes == null ? Alignment.topCenter : Alignment.topLeft,
+          child: Container(
+            margin: EdgeInsets.only(left: panes == null ? 0 : math.max(0, panes.leftStart - AppTokens.space4)),
+            constraints: BoxConstraints(
+              maxWidth: panes == null ? AppTokens.contentMaxWidth + 32 : panes.leftEnd - panes.leftStart + 2 * AppTokens.space4,
+            ),
             child: Column(
               children: [
                 Align(
@@ -187,8 +198,11 @@ class _ProPageState extends ConsumerState<ProPage> {
                   child: ListView(
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
                     children: [
-                      const Center(child: ZpAppIcon(size: 108)),
-                      const SizedBox(height: AppTokens.space1),
+                      // Fold: the pane is short; the title is enough.
+                      if (panes == null) ...[
+                        const Center(child: ZpAppIcon(size: 108)),
+                        const SizedBox(height: AppTokens.space1),
+                      ],
                       Text(Strings.appTitlePro,
                           textAlign: TextAlign.center,
                           style: TextTheme.of(context).titleLarge?.copyWith(

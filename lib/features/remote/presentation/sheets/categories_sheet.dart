@@ -14,17 +14,22 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// Favorites or takes it out (with Undo). A tap on a row opens its genre page
 /// in the browser and closes the sheet.
 Future<void> showCategoriesSheet(BuildContext context) {
-  return showProSheet<void>(context, title: S.of(context).categories, scrollable: false, builder: (_) => const _CategoriesView());
+  return showProSheet<void>(context, title: S.of(context).categories, scrollable: false, builder: (_) => const CategoriesView());
 }
 
-class _CategoriesView extends ConsumerStatefulWidget {
-  const _CategoriesView();
+/// The categories list itself: in the sheet on phones and tablets, and open
+/// in the left pane of the fold layout's Netflix home ([inSheet] false: a
+/// pick doesn't close anything). Needs a bounded height.
+class CategoriesView extends ConsumerStatefulWidget {
+  const CategoriesView({super.key, this.inSheet = true});
+
+  final bool inSheet;
 
   @override
-  ConsumerState<_CategoriesView> createState() => _CategoriesViewState();
+  ConsumerState<CategoriesView> createState() => _CategoriesViewState();
 }
 
-class _CategoriesViewState extends ConsumerState<_CategoriesView> {
+class _CategoriesViewState extends ConsumerState<CategoriesView> {
   final _query = TextEditingController();
   final _lang = netflixCategoryLanguage();
 
@@ -36,7 +41,11 @@ class _CategoriesViewState extends ConsumerState<_CategoriesView> {
 
   void _pick(NetflixCategory c) {
     ref.read(remoteControllerProvider).goGenre(c.code);
-    Navigator.of(context).maybePop();
+    if (widget.inSheet) {
+      Navigator.of(context).maybePop();
+    } else {
+      FocusScope.of(context).unfocus();
+    }
   }
 
   List<int> get _favoriteCodes => ref.read(userSettingsControllerProvider).favoriteCategories;
@@ -89,6 +98,8 @@ class _CategoriesViewState extends ConsumerState<_CategoriesView> {
         first: first,
         last: last,
         reorderIndex: reorderIndex,
+        // Fold pane: a little shorter, more of the list shows.
+        minHeight: widget.inSheet ? 56 : 52,
         onTap: () => _pick(c),
         onStar: () => favorite ? _remove(c) : _add(c),
       );
@@ -217,7 +228,10 @@ class _CategoryRow extends StatelessWidget {
     this.first = false,
     this.last = false,
     this.reorderIndex,
+    this.minHeight = 56,
   });
+
+  final double minHeight;
 
   final String name;
   final bool favorite;
@@ -243,7 +257,7 @@ class _CategoryRow extends StatelessWidget {
       onTap: onTap,
       scale: 1,
       builder: (context, pressed) => Container(
-        constraints: const BoxConstraints(minHeight: 56),
+        constraints: BoxConstraints(minHeight: minHeight),
         padding: EdgeInsets.fromLTRB(AppTokens.space4, 0, index == null ? AppTokens.space2 : 0, 0),
         decoration: BoxDecoration(
           color: pressed ? t.surface200 : Colors.transparent,

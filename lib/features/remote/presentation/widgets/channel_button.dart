@@ -196,6 +196,8 @@ Future<void> _pickCollabChannel(BuildContext context, WidgetRef ref, String titl
   final picked = await showProSheet<int>(
     context,
     title: title,
+    // Fold: under the pill, in the left pane.
+    leftPane: true,
     builder: (sheetContext) => ZpGroup(
       children: [
         for (var i = 0; i < channels.length; i++)
@@ -217,6 +219,7 @@ Future<void> _showChannelSheet(BuildContext context, WidgetRef ref, ChannelInfo 
   return showProSheet<void>(
     context,
     title: channel.name,
+    leftPane: true,
     builder: (sheetContext) => Consumer(
       builder: (context, ref, _) {
         // The tabs may arrive while the sheet is open.

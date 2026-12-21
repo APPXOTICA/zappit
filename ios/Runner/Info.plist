@@ -78,19 +78,22 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<!-- All four: iPad (Split View needs them) and the foldable iPhone's inner screen turn
+	     with the device. Phone-sized screens are held in portrait at run time
+	     (`OrientationPolicy`). No UIRequiresFullScreen: Split View and Slide Over are supported. -->
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<!-- iPad stays portrait (the tablet layout is portrait only). Full screen opts out of
-	     multitasking, which App Store validation otherwise requires all four orientations for. -->
-	<key>UIRequiresFullScreen</key>
-	<true/>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
     <!-- ZappitUrlScheme:// only brings the app forward (Share Extension); keep it away from go_router. -->
     <key>FlutterDeepLinkingEnabled</key>

@@ -204,6 +204,16 @@ class HomePadCard extends ConsumerWidget {
   }
 }
 
+/// Whether Netflix's categories are offered now (the Categories button on
+/// phones, the list in the fold layout's left pane): not before a profile is
+/// picked (Netflix would ask for one again), nor while a title's details are
+/// open (Episodes and Close instead).
+bool categoriesShown(WidgetRef ref) {
+  final profilePicker = ref.watch(siteStateControllerProvider.select((s) => s.profilePicker));
+  final detailsOpen = ref.watch(siteStateControllerProvider.select((s) => s.detailsOpen));
+  return !profilePicker && !detailsOpen && ref.watch(targetProvider.select((t) => t?.has(Capability.categories) ?? false));
+}
+
 /// YouTube / Netflix home, bottom: the d-pad. Left / right run full height,
 /// up / down split the middle; Play below.
 class HomePadControls extends ConsumerWidget {
@@ -211,10 +221,10 @@ class HomePadControls extends ConsumerWidget {
 
   /// Height of [HomePadControls] as built now (for the card above it).
   static double heightOf(BuildContext context, WidgetRef ref) {
-    final profilePicker = ref.watch(siteStateControllerProvider.select((s) => s.profilePicker));
     final detailsOpen = ref.watch(siteStateControllerProvider.select((s) => s.detailsOpen));
-    final hasCategories = !profilePicker && !detailsOpen && ref.watch(targetProvider.select((t) => t?.has(Capability.categories) ?? false));
-    final scale = context.isTablet ? 1.5 : 1.0;
+    // Fold: the categories are a list in the left pane, no button.
+    final hasCategories = !context.isFold && categoriesShown(ref);
+    final scale = DpadPanel.scaleOf(context);
     return DpadPanel.heightOf(context, upDown: true) + (hasCategories ? 56 * scale + AppTokens.space3 : 0) + (detailsOpen ? 60 * scale + AppTokens.space3 : 0);
   }
 
@@ -225,10 +235,10 @@ class HomePadControls extends ConsumerWidget {
     // Netflix title details pop-up: Episodes (series) and Close instead of Categories.
     final detailsOpen = ref.watch(siteStateControllerProvider.select((s) => s.detailsOpen));
     final detailsSeries = detailsOpen && ref.watch(siteStateControllerProvider.select((s) => s.isSeries));
-    final hasCategories = !profilePicker && !detailsOpen && ref.watch(targetProvider.select((t) => t?.has(Capability.categories) ?? false));
+    final hasCategories = !context.isFold && categoriesShown(ref);
     final controller = ref.read(remoteControllerProvider);
     // Tablets: the d-pad as large as the content width allows.
-    final scale = context.isTablet ? 1.5 : 1.0;
+    final scale = DpadPanel.scaleOf(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -331,8 +341,76 @@ class NothingPlayingView extends ConsumerWidget {
             ),
           ),
         ),
-        const SiteStrip(),
+        // Fold: the favorites are a list in the left pane.
+        if (!context.isFold) const SiteStrip(),
       ],
+    );
+  }
+}
+
+/// Fold layout (Nothing playing, Tabs): "Favorites" as a list at the top of
+/// the left pane instead of [SiteStrip]: rows split by hairlines (no card),
+/// always scrollable (it bounces even with a few rows). A row is the site's
+/// logo and name; a tap opens the site in the browser. Nothing when there are
+/// no favorites. Needs a bounded height.
+class FavoriteSitesList extends ConsumerWidget {
+  const FavoriteSitesList({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final order = watchFavoriteSites(ref);
+    if (order.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ZpSectionTitle(S.of(context).favorites),
+        Expanded(
+          child: ListView.separated(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.only(bottom: AppTokens.space4),
+            itemCount: order.length,
+            separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: t.hairline),
+            itemBuilder: (context, i) => _FavoriteRow(site: order[i], onTap: () => openSiteHome(ref, order[i])),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _FavoriteRow extends StatelessWidget {
+  const _FavoriteRow({required this.site, required this.onTap});
+
+  final Site site;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final name = site.label(S.of(context));
+    return Semantics(
+      button: true,
+      label: S.of(context).openSite(name),
+      excludeSemantics: true,
+      child: ZpPressable(
+        onTap: onTap,
+        scale: 1,
+        builder: (context, pressed) => Container(
+          constraints: const BoxConstraints(minHeight: 68),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.space2),
+          color: pressed ? t.surface200 : Colors.transparent,
+          child: Row(
+            children: [
+              ZpSiteLogo(site: site, size: 40),
+              const SizedBox(width: AppTokens.space4),
+              Expanded(
+                child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.button.copyWith(fontWeight: FontWeight.w500, color: t.ink)),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -349,11 +427,15 @@ class SiteStrip extends ConsumerWidget {
     final order = watchFavoriteSites(ref);
     // No favorites: no strip at all (not a title over nothing).
     if (order.isEmpty) return const SizedBox.shrink();
-    final side = context.isTablet ? AppTokens.space8 : AppTokens.space4;
+    // Fold panes give their own side space; five sites fit a pane.
+    final fold = context.isFold;
+    final side = fold ? 0.0 : context.isTablet ? AppTokens.space8 : AppTokens.space4;
+    final gap = fold ? AppTokens.space2 : AppTokens.space3;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.space3),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: side),
@@ -370,7 +452,7 @@ class SiteStrip extends ConsumerWidget {
             padding: EdgeInsets.symmetric(horizontal: side),
             child: Row(
               children: [
-                for (final (i, site) in order.indexed) ...[if (i > 0) const SizedBox(width: AppTokens.space3), _SiteItem(site: site, onTap: () => openSiteHome(ref, site))],
+                for (final (i, site) in order.indexed) ...[if (i > 0) SizedBox(width: gap), _SiteItem(site: site, onTap: () => openSiteHome(ref, site))],
               ],
             ),
           ),

@@ -8,6 +8,7 @@
 // disconnected, nobrowser, nothing, more, settings, pro, pair, tabs, episodes.
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -37,15 +38,23 @@ import 'package:zappit/features/remote/presentation/sheets/episodes_sheet.dart';
 import 'package:zappit/features/settings/presentation/pages/more_page.dart';
 import 'package:zappit/features/settings/presentation/pages/remote_settings_page.dart';
 import 'package:zappit/features/shell/presentation/app_shell.dart';
+import 'package:zappit/features/purchase/pro_preview.dart';
 import 'package:zappit/features/sites/presentation/supported_sites_page.dart';
 import 'package:zappit/features/tabs/presentation/pages/tabs_page.dart';
 import 'package:zappit/firebase_options.dart';
 import 'package:zappit/protocol/messages.dart';
 import 'package:zappit/protocol/protocol.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
-final scenario = _readScenario();
+final _scenarioArg = _readScenario().split('@');
+final scenario = _scenarioArg.first;
+
+/// `<scenario>@fold`: the app drawn in a 1040×744 canvas (the foldable's inner
+/// screen, landscape), whatever the simulator.
+final _foldCanvas = _scenarioArg.length > 1 && _scenarioArg[1] == 'fold';
+const _foldSize = Size(1040, 744);
 
 /// `tmp/scenario.txt` in the app container (written by the
 /// screenshot script), else `--dart-define=SCENARIO=…`.
@@ -100,8 +109,10 @@ TargetInfo? _target() {
   final now = DateTime.now().millisecondsSinceEpoch;
   return switch (scenario) {
     'home' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.youtube, page: PageKind.home, hasMedia: false, capabilities: const {Capability.home, Capability.spatialNav, Capability.browseMenu}, timestamp: now),
+    'nfhome' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.netflix, page: PageKind.home, hasMedia: false, capabilities: const {Capability.home, Capability.spatialNav, Capability.categories}, timestamp: now),
+    'tiktok' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.tiktok, page: PageKind.watch, isShortForm: true, hasMedia: true, title: 'Autumn in Kyoto, five quiet temples', capabilities: {..._tiktokCaps, Capability.home, Capability.channel}, timestamp: now),
     'netflix' || 'episodes' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.netflix, page: PageKind.watch, hasMedia: true, title: 'S2 · E4 — The Lighthouse Keeper', capabilities: _nfCaps, timestamp: now),
-    'shorts' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.shorts, page: PageKind.watch, isShortForm: true, hasMedia: true, title: 'One-pan garlic noodles in 60 seconds', capabilities: _shortCaps, timestamp: now),
+    'shorts' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.shorts, page: PageKind.watch, isShortForm: true, hasMedia: true, title: 'One-pan garlic noodles in 60 seconds', capabilities: {..._shortCaps, Capability.channel}, timestamp: now),
     'photo' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.tiktok, page: PageKind.watch, isShortForm: true, hasMedia: true, title: 'Autumn in Kyoto | TikTok', capabilities: _tiktokCaps, timestamp: now),
     'web' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.generic, page: PageKind.other, host: 'vimeo.com', hasMedia: true, title: 'Field recording: Jeju coastline at dawn', capabilities: _genericCaps, timestamp: now),
     'nothing' => TargetInfo(instanceId: 'i1', tabId: 1, site: Site.generic, hasMedia: false, capabilities: _genericCaps, timestamp: now),
@@ -115,6 +126,9 @@ SiteState _site() => switch (scenario) {
       'upnext' => const SiteState(endScreenMode: EndScreenMode.upNext, endScreenCountdown: 8, endScreenCard: _rainy),
       'pick' => const SiteState(endScreenMode: EndScreenMode.pick, focusCard: VideoCard(title: 'Study with me — 4 hours, rain sounds', channel: 'Quiet Desk', duration: '4:00:12')),
       'home' => const SiteState(focusCard: _rainy),
+      'nfhome' => const SiteState(focusCard: VideoCard(title: 'Midnight Harbor', channel: 'Series', duration: '2 Seasons')),
+      'shorts' => const SiteState(channel: ChannelInfo(name: '@garlicnoodles')),
+      'tiktok' => const SiteState(channel: ChannelInfo(name: 'Kyoto Walks', handle: '@kyotowalks')),
       'playlist' => const SiteState(
           voiceBoostAvailable: true,
           subtitle: _subs,
@@ -128,7 +142,8 @@ SiteState _site() => switch (scenario) {
 PlaybackSnapshot? _playback() {
   final now = DateTime.now().millisecondsSinceEpoch;
   return switch (scenario) {
-    'home' || 'nothing' => null,
+    'home' || 'nfhome' || 'nothing' => null,
+    'tiktok' => PlaybackSnapshot(source: 'i1:1', site: Site.tiktok, currentTime: 9, duration: 31, paused: false, volume: 0.64, updatedAt: now),
     'ad' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 1420, duration: 10800, paused: false, isAd: true, volume: 0.64, updatedAt: now),
     'live' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 5, duration: null, paused: false, volume: 0.72, updatedAt: now),
     'ab' => PlaybackSnapshot(source: 'i1:1', site: Site.youtube, currentTime: 1640, duration: 10800, paused: false, volume: 0.64, loopStart: 1500, loopEnd: 1900, loopLeft: 2, updatedAt: now),
@@ -161,9 +176,15 @@ class _FakePro extends ProController {
   bool build() => false;
 }
 
+/// No Cloud Function calls or dialogs: the real preview would start a claim on the server.
+class _FakePreview extends ProPreview {
+  @override
+  ProPreviewState build() => ProPreviewState(loaded: true, startedAt: DateTime.now(), active: true);
+}
+
 class _FakeSettings extends UserSettingsController {
   @override
-  UserSettings build() => const UserSettings();
+  UserSettings build() => scenario == 'nfhome' ? const UserSettings(favoriteCategories: [67879, 6721, 11559]) : const UserSettings();
 
   // Kept in memory: lets Supported sites be reordered in the preview.
   @override
@@ -181,6 +202,7 @@ Future<void> main() async {
     'settings' => AppRoutes.remoteSettings,
     'pro' => AppRoutes.pro,
     'pair' => AppRoutes.pair,
+    'scan' => AppRoutes.scan,
     'onboarding' => AppRoutes.onboarding,
     'tabs' => AppRoutes.tabs,
     'sites' => AppRoutes.supportedSites,
@@ -192,6 +214,7 @@ Future<void> main() async {
     initialLocation: initial,
     routes: [
       GoRoute(path: AppRoutes.pair, builder: (_, _) => const PairPage()),
+      GoRoute(path: AppRoutes.scan, builder: (_, _) => const PairPage(modal: true)),
       GoRoute(path: AppRoutes.onboarding, builder: (_, _) => const OnboardingPage()),
       GoRoute(path: AppRoutes.pro, builder: (_, _) => const ProPage()),
       GoRoute(path: AppRoutes.remoteSettings, builder: (_, _) => const RemoteSettingsPage()),
@@ -233,6 +256,7 @@ Future<void> main() async {
             Season(number: 3, title: 'Season 3', episodes: []),
           ])),
       proControllerProvider.overrideWith(_FakePro.new),
+      proPreviewProvider.overrideWith(_FakePreview.new),
       userSettingsControllerProvider.overrideWith(_FakeSettings.new),
       browserTabsProvider('i1').overrideWith((ref) => Stream.value(const BrowserTabsSnapshot(updatedAt: 0, tabs: [
             BrowserTab(tabId: 1, windowId: 1, title: 'Lo-fi beats to study to — 3 hour mix', site: Site.youtube, host: 'youtube.com', active: true),
@@ -242,7 +266,9 @@ Future<void> main() async {
             BrowserTab(tabId: 5, windowId: 2, title: 'Flutter docs — Navigation', host: 'docs.flutter.dev'),
           ]))),
     ],
-    child: MaterialApp.router(
+    child: RepaintBoundary(
+      key: _shotKey,
+      child: MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: darkTheme,
       routerConfig: router,
@@ -255,8 +281,43 @@ Future<void> main() async {
       ],
       supportedLocales: S.delegate.supportedLocales,
       localeListResolutionCallback: resolveAppLocale,
+      builder: _foldCanvas
+          ? (context, child) => ColoredBox(
+                color: Colors.black,
+                child: Center(
+                  child: FittedBox(
+                    child: SizedBox.fromSize(
+                      size: _foldSize,
+                      child: MediaQuery(
+                        data: MediaQuery.of(context).copyWith(size: _foldSize, padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero, viewInsets: EdgeInsets.zero),
+                        child: RepaintBoundary(key: _foldShotKey, child: child),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+          : null,
+    ),
     ),
   ));
+  unawaited(_captureLater());
+}
+
+final _shotKey = GlobalKey();
+final _foldShotKey = GlobalKey();
+
+/// Writes the app surface (no system dialogs) to `tmp/shot.png` a few seconds
+/// after start, for the design comparison script.
+Future<void> _captureLater() async {
+  await Future<void>.delayed(const Duration(seconds: 5));
+  try {
+    final boundary = (_foldCanvas ? _foldShotKey : _shotKey).currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: _foldCanvas ? 2 : 3);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    await File('${Directory.systemTemp.path}/shot.png').writeAsBytes(bytes!.buffer.asUint8List());
+  } catch (e) {
+    debugPrint('shot failed: $e');
+  }
 }
 
 /// Opens the episodes sheet for that scenario.

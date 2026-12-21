@@ -53,6 +53,86 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final s = S.of(context);
     final first = _page == _start;
 
+    final mainButton = ZpButton(
+      label: switch (_page) {
+        _welcome => s.onboardingGetStarted,
+        _step1 => s.onboardingNext,
+        _ => s.onboardingOpenQrScanner,
+      },
+      style: ZpButtonStyle.accent,
+      onPressed: _page == _step2 ? _done : () => setState(() => _page++),
+    );
+    final topBar = _page == _welcome
+        // No progress on the welcome: the empty row keeps the title where it is on the steps.
+        ? const SizedBox(height: 44)
+        : _TopBar(
+            step: _page - 1,
+            steps: 2,
+            // Step 1 has a back button only when opened from the QR screen.
+            onBack: _page == _step2 ? _back : (context.canPop() ? () => context.pop() : null),
+          );
+
+    // Fold layout: the words in the left pane; the steps, the picture and the
+    // button in the right pane.
+    if (context.isFold) {
+      Widget fade(Widget child) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: KeyedSubtree(key: ValueKey(_page), child: child),
+      );
+      return PopScope(
+        canPop: first,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _back();
+        },
+        child: Scaffold(
+          backgroundColor: ZpAppIcon.background,
+          body: SafeArea(
+            left: false,
+            right: false,
+            child: FoldSplit(
+              top: AppTokens.space4,
+              bottom: AppTokens.space6,
+              gap: 64,
+              side: 32,
+              left: fade(
+                _Centered(
+                  child: switch (_page) {
+                    _welcome => const _WelcomeText(),
+                    _step1 => const _Step1(fold: true),
+                    _ => const _Step2(fold: true),
+                  },
+                ),
+              ),
+              right: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  topBar,
+                  Expanded(
+                    child: fade(
+                      Center(
+                        child: switch (_page) {
+                          _welcome => LayoutBuilder(
+                            builder: (context, box) {
+                              final w = math.min(box.maxWidth, box.maxHeight / 0.95);
+                              return SizedBox(width: w, height: w * 0.95, child: const Ob0Animation());
+                            },
+                          ),
+                          _step1 => const Ob1Animation(),
+                          _ => const Ob2Animation(),
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppTokens.space4),
+                  mainButton,
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return PopScope(
       // System back goes to the previous page.
       canPop: first,
@@ -69,23 +149,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 padding: const EdgeInsets.fromLTRB(AppTokens.space6, AppTokens.space2, AppTokens.space6, AppTokens.space4),
                 child: Column(
                   children: [
-                    if (_page == _welcome)
-                      // No progress on the welcome: the empty row keeps the title where it is on the steps.
-                      const SizedBox(height: 44)
-                    else
-                      _TopBar(
-                        step: _page - 1,
-                        steps: 2,
-                        // Step 1 has a back button only when opened from the QR screen.
-                        onBack: _page == _step2 ? _back : (context.canPop() ? () => context.pop() : null),
-                      ),
+                    topBar,
                     Expanded(
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 220),
-                        layoutBuilder: (current, previous) => Stack(
-                          alignment: Alignment.topCenter,
-                          children: [...previous, ?current],
-                        ),
+                        layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
                         child: KeyedSubtree(
                           key: ValueKey(_page),
                           child: switch (_page) {
@@ -97,15 +165,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                       ),
                     ),
                     const SizedBox(height: AppTokens.space4),
-                    ZpButton(
-                      label: switch (_page) {
-                        _welcome => s.onboardingGetStarted,
-                        _step1 => s.onboardingNext,
-                        _ => s.onboardingOpenQrScanner,
-                      },
-                      style: ZpButtonStyle.accent,
-                      onPressed: _page == _step2 ? _done : () => setState(() => _page++),
-                    ),
+                    mainButton,
                   ],
                 ),
               ),
@@ -144,12 +204,7 @@ class _TopBar extends StatelessWidget {
                     minWidth: 44,
                     maxWidth: 44,
                     alignment: Alignment.centerRight,
-                    child: IconButton(
-                      onPressed: onBack,
-                      tooltip: s.back,
-                      color: t.ink,
-                      icon: _svgIcon('<path d="M15 5l-7 7 7 7"/>', 24, t.ink),
-                    ),
+                    child: IconButton(onPressed: onBack, tooltip: s.back, color: t.ink, icon: _svgIcon('<path d="M15 5l-7 7 7 7"/>', 24, t.ink)),
                   ),
           ),
           Expanded(
@@ -163,10 +218,7 @@ class _TopBar extends StatelessWidget {
                     Expanded(
                       child: Container(
                         height: 4,
-                        decoration: BoxDecoration(
-                          color: i <= step ? t.accent : t.surface300,
-                          borderRadius: BorderRadius.circular(AppTokens.radiusFull),
-                        ),
+                        decoration: BoxDecoration(color: i <= step ? t.accent : t.surface300, borderRadius: BorderRadius.circular(AppTokens.radiusFull)),
                       ),
                     ),
                 ],
@@ -190,7 +242,10 @@ class _TopBar extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.body, this.bold});
+  const _Header({required this.title, required this.body, this.bold, this.large = false});
+
+  /// Fold layout's left pane: a larger title.
+  final bool large;
 
   final String title;
   final String body;
@@ -208,7 +263,9 @@ class _Header extends StatelessWidget {
           child: Text(
             title,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 26, height: 32 / 26, fontWeight: FontWeight.w700, letterSpacing: -0.52, color: t.ink),
+            style: large
+                ? TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w700, letterSpacing: -0.64, color: t.ink)
+                : TextStyle(fontSize: 26, height: 32 / 26, fontWeight: FontWeight.w700, letterSpacing: -0.52, color: t.ink),
           ),
         ),
         const SizedBox(height: AppTokens.space3),
@@ -228,7 +285,10 @@ class _Header extends StatelessWidget {
     if (b == null || i < 0) return [TextSpan(text: body)];
     return [
       TextSpan(text: body.substring(0, i)),
-      TextSpan(text: b, style: TextStyle(color: ink, fontWeight: FontWeight.w600)),
+      TextSpan(
+        text: b,
+        style: TextStyle(color: ink, fontWeight: FontWeight.w600),
+      ),
       TextSpan(text: body.substring(i + b.length)),
     ];
   }
@@ -243,16 +303,21 @@ class _Centered extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      return SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Center(
-            child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.space6), child: child),
+    return LayoutBuilder(
+      builder: (context, box) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppTokens.space6),
+                child: child,
+              ),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
 
@@ -265,14 +330,11 @@ class _Welcome extends StatelessWidget {
   /// Brand names, not translated; non-breaking spaces keep them on one line.
   static const _platforms = 'YouTube\u00A0&\u00A0Netflix';
 
-  @override
-  Widget build(BuildContext context) {
+  static TextSpan titleSpan(BuildContext context) {
     final t = context.tokens;
-    final s = S.of(context);
-
-    final title = s.onboardingWelcomeTitle(_platforms);
+    final title = S.of(context).onboardingWelcomeTitle(_platforms);
     final at = title.indexOf(_platforms);
-    final titleSpan = TextSpan(
+    return TextSpan(
       children: at < 0
           ? [TextSpan(text: title)]
           : [
@@ -284,22 +346,41 @@ class _Welcome extends StatelessWidget {
               TextSpan(text: title.substring(at + _platforms.length)),
             ],
     );
+  }
 
-    // English: the second sentence never breaks. Other languages wrap normally.
-    var body = s.onboardingWelcomeBody;
+  /// English: the second sentence never breaks. Other languages wrap normally.
+  static String bodyText(BuildContext context) {
+    var body = S.of(context).onboardingWelcomeBody;
     if (Localizations.localeOf(context).languageCode == 'en') {
       final dot = body.indexOf('. ');
       if (dot >= 0) {
         body = body.substring(0, dot + 2) + body.substring(dot + 2).replaceAll(' ', '\u00A0');
       }
     }
+    return body;
+  }
 
+  static Widget chipsOf(BuildContext context) {
+    final s = S.of(context);
     final chips = [
       (Icons.bolt_rounded, s.onboardingBenefitSpeed),
       (Icons.repeat_rounded, s.onboardingBenefitAbLoop),
       (Icons.movie_outlined, s.onboardingBenefitFrameSeek),
       (Icons.skip_next_rounded, s.onboardingBenefitSkipAds),
     ];
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
+      children: [for (final (icon, label) in chips) _BenefitChip(icon: icon, label: label)],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final span = titleSpan(context);
+    final body = bodyText(context);
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -311,15 +392,9 @@ class _Welcome extends StatelessWidget {
             Semantics(
               header: true,
               child: _BalancedText(
-                titleSpan,
+                span,
                 maxWidth: box.maxWidth,
-                style: TextStyle(
-                  fontSize: 26,
-                  height: 32 / 26,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.52,
-                  color: t.ink,
-                ),
+                style: TextStyle(fontSize: 26, height: 32 / 26, fontWeight: FontWeight.w700, letterSpacing: -0.52, color: t.ink),
               ),
             ),
             const SizedBox(height: AppTokens.space3),
@@ -343,25 +418,13 @@ class _Welcome extends StatelessWidget {
                             final w = math.min(fullWidth, space.maxHeight / 0.95);
                             return SizedBox(
                               height: w * 0.95,
-                              child: OverflowBox(
-                                minWidth: w,
-                                maxWidth: w,
-                                child: const Ob0Animation(),
-                              ),
+                              child: OverflowBox(minWidth: w, maxWidth: w, child: const Ob0Animation()),
                             );
                           },
                         ),
                       ),
                       const SizedBox(height: 10),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final (icon, label) in chips)
-                            _BenefitChip(icon: icon, label: label),
-                        ],
-                      ),
+                      chipsOf(context),
                     ],
                   ),
                 ),
@@ -370,6 +433,40 @@ class _Welcome extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Welcome in the fold layout's left pane: the title, the line under it and
+/// the benefit chips (the animation is in the right pane).
+class _WelcomeText extends StatelessWidget {
+  const _WelcomeText();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return LayoutBuilder(
+      builder: (context, box) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            header: true,
+            child: _BalancedText(
+              _Welcome.titleSpan(context),
+              maxWidth: box.maxWidth,
+              style: TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w700, letterSpacing: -0.64, color: t.ink),
+            ),
+          ),
+          const SizedBox(height: AppTokens.space4),
+          Text(
+            _Welcome.bodyText(context),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16, height: 24 / 16, color: t.inkMuted),
+          ),
+          const SizedBox(height: AppTokens.space6),
+          _Welcome.chipsOf(context),
+        ],
+      ),
     );
   }
 }
@@ -401,12 +498,7 @@ class _BenefitChip extends StatelessWidget {
             label,
             maxLines: 1,
             softWrap: false,
-            style: TextStyle(
-              fontSize: 13,
-              height: 16 / 13,
-              fontWeight: FontWeight.w500,
-              color: t.ink,
-            ),
+            style: TextStyle(fontSize: 13, height: 16 / 13, fontWeight: FontWeight.w500, color: t.ink),
           ),
         ],
       ),
@@ -429,10 +521,7 @@ class _BalancedText extends StatelessWidget {
   Widget build(BuildContext context) {
     // Measured with the same style the Text below resolves to.
     final painter = TextPainter(
-      text: TextSpan(
-        style: DefaultTextStyle.of(context).style.merge(style),
-        children: [span],
-      ),
+      text: TextSpan(style: DefaultTextStyle.of(context).style.merge(style), children: [span]),
       textAlign: TextAlign.center,
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
@@ -471,17 +560,20 @@ class _BalancedText extends StatelessWidget {
 
 /// Step 1: open zappit.tv/get on the computer, or send the link there.
 class _Step1 extends StatelessWidget {
-  const _Step1();
+  const _Step1({this.fold = false});
+
+  /// Fold layout's left pane: the words and the share button; the
+  /// animation is in the right pane.
+  final bool fold;
 
   static const _host = 'zappit.tv/get';
 
   /// The link alone, so AirDrop opens it in the Mac's browser.
   Future<void> _share(BuildContext context) async {
     final box = context.findRenderObject() as RenderBox?;
-    await SharePlus.instance.share(ShareParams(
-      uri: Uri.parse(getExtensionUrl),
-      sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-    ));
+    await SharePlus.instance.share(
+      ShareParams(uri: Uri.parse(getExtensionUrl), sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size),
+    );
   }
 
   @override
@@ -490,17 +582,12 @@ class _Step1 extends StatelessWidget {
     final s = S.of(context);
     return Column(
       children: [
-        _Header(title: s.onboarding1Title, body: s.onboarding1Body(_host), bold: _host),
-        const Ob1Animation(),
-        const SizedBox(height: 40),
+        _Header(title: s.onboarding1Title, body: s.onboarding1Body(_host), bold: _host, large: fold),
+        if (!fold) ...[const Ob1Animation(), const SizedBox(height: 40)],
         Builder(
           builder: (context) => ZpButton(
             label: s.onboardingShareLink,
-            icon: _svgIcon(
-              '<path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/>',
-              20,
-              t.ink,
-            ),
+            icon: _svgIcon('<path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/>', 20, t.ink),
             onPressed: () => _share(context),
           ),
         ),
@@ -511,21 +598,28 @@ class _Step1 extends StatelessWidget {
 
 /// Step 2: click the toolbar icon, scan the code. Text link when the icon is hidden.
 class _Step2 extends StatelessWidget {
-  const _Step2();
+  const _Step2({this.fold = false});
+
+  /// Fold layout's left pane: the words and the help link; the animation is
+  /// in the right pane.
+  final bool fold;
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     return Column(
       children: [
-        _Header(title: s.onboarding2Title, body: s.onboarding2Body),
-        const Ob2Animation(),
-        const SizedBox(height: 20 - ZpTextLink.slop),
+        _Header(title: s.onboarding2Title, body: s.onboarding2Body, large: fold),
+        if (!fold) const Ob2Animation(),
+        SizedBox(height: (fold ? 0 : 20) - ZpTextLink.slop),
         // The Chrome / Edge / Safari fix lives in the FAQ (web view, rises from the bottom).
         ZpTextLink(
           label: s.onboardingIconHelp,
           semanticsLabel: s.onboardingIconHelpLabel,
-          onTap: () => context.push(AppRoutes.webView, extra: WebViewArgs(title: s.faq, url: faqEntryUrl('toolbar-icon'))),
+          onTap: () => context.push(
+            AppRoutes.webView,
+            extra: WebViewArgs(title: s.faq, url: faqEntryUrl('toolbar-icon')),
+          ),
         ),
       ],
     );
@@ -534,8 +628,8 @@ class _Step2 extends StatelessWidget {
 
 /// Stroke icon from the design's SVG (24 viewBox).
 Widget _svgIcon(String body, double size, Color color, {double strokeWidth = 2.2}) => SvgPicture.string(
-      '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="$strokeWidth" stroke-linecap="round" stroke-linejoin="round">$body</svg>',
-      width: size,
-      height: size,
-      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-    );
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="$strokeWidth" stroke-linecap="round" stroke-linejoin="round">$body</svg>',
+  width: size,
+  height: size,
+  colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+);

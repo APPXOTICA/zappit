@@ -16,11 +16,13 @@ Future<void> showEpisodesSheet(BuildContext context, WidgetRef ref) {
 }
 
 /// Season pills (only with 2+ seasons) and the episode list. Tapping an
-/// episode plays it. [inline] is the tablet Episode block.
+/// episode plays it. [inline] is the tablet Episode block; [fill] makes it
+/// take the height it is given (the fold layout's left pane).
 class EpisodeListView extends ConsumerStatefulWidget {
-  const EpisodeListView({super.key, this.inline = false, this.onPicked});
+  const EpisodeListView({super.key, this.inline = false, this.fill = false, this.onPicked});
 
   final bool inline;
+  final bool fill;
   final VoidCallback? onPicked;
 
   @override
@@ -69,7 +71,7 @@ class _EpisodeListState extends ConsumerState<EpisodeListView> {
     ];
 
     final content = Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: widget.fill ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (list.seasons.length > 1) ...[
@@ -79,19 +81,23 @@ class _EpisodeListState extends ConsumerState<EpisodeListView> {
               scrollDirection: Axis.horizontal,
               itemCount: list.seasons.length,
               separatorBuilder: (_, _) => const SizedBox(width: AppTokens.space2),
-              itemBuilder: (_, i) => ZpPill(
-                label: list.seasons[i].title,
-                selected: i == seasonIndex,
-                onTap: () => setState(() => _season = i),
-              ),
+              itemBuilder: (_, i) => ZpPill(label: list.seasons[i].title, selected: i == seasonIndex, onTap: () => setState(() => _season = i)),
             ),
           ),
           const SizedBox(height: AppTokens.space3),
         ],
-        if (widget.inline)
+        if (widget.inline && widget.fill)
+          Expanded(
+            child: SingleChildScrollView(
+              child: ZpGroup(color: t.surface200, children: rows),
+            ),
+          )
+        else if (widget.inline)
           SizedBox(
             height: 148,
-            child: SingleChildScrollView(child: ZpGroup(color: t.surface200, children: rows)),
+            child: SingleChildScrollView(
+              child: ZpGroup(color: t.surface200, children: rows),
+            ),
           )
         else
           ZpGroup(children: rows),

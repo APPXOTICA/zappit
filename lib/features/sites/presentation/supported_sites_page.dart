@@ -16,7 +16,11 @@ import 'package:zappit/shared/widgets/ds/ds.dart';
 /// a row opens the site in the browser. Built from slivers so a long list of
 /// sites only builds the rows on screen.
 class SupportedSitesPage extends ConsumerWidget {
-  const SupportedSitesPage({super.key});
+  const SupportedSitesPage({super.key, this.embedded = false});
+
+  /// The detail beside More's list (fold layout): a title instead of the app
+  /// bar, no page of its own.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,6 +63,123 @@ class SupportedSitesPage extends ConsumerWidget {
       border: Border.all(color: t.hairline),
     );
 
+    final side = embedded ? 0.0 : AppTokens.space4;
+    final scroll = CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(side, embedded ? AppTokens.space2 : AppTokens.space4, side, 0),
+          sliver: SliverList.list(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
+                child: Text(
+                  s.supportedSitesIntro,
+                  textAlign: TextAlign.center,
+                  style: AppText.body.copyWith(fontSize: 16, height: 1.4, color: t.inkMuted),
+                ),
+              ),
+              const SizedBox(height: AppTokens.space6),
+              ZpSectionTitle(s.favorites),
+              if (favorites.isEmpty)
+                Container(
+                  padding: const EdgeInsets.all(AppTokens.space4),
+                  decoration: card,
+                  child: Text(
+                    s.favoritesEmptyHint,
+                    textAlign: TextAlign.center,
+                    style: AppText.body.copyWith(color: t.inkMuted),
+                  ),
+                )
+              else ...[
+                Container(
+                  clipBehavior: Clip.antiAlias,
+                  decoration: card,
+                  child: ReorderableListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: favorites.length,
+                    onReorderItem: (from, to) {
+                      final next = [...favorites];
+                      next.insert(to, next.removeAt(from));
+                      settings.setFavoriteSites(next);
+                    },
+                    proxyDecorator: (child, _, _) => Material(
+                      color: t.surface200,
+                      elevation: 6,
+                      shadowColor: Colors.black,
+                      borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+                      child: child,
+                    ),
+                    itemBuilder: (context, i) => _SiteRow(
+                      key: ValueKey(favorites[i]),
+                      site: favorites[i],
+                      favorite: true,
+                      first: i == 0,
+                      reorderIndex: i,
+                      onTap: () => open(favorites[i]),
+                      onStar: () => remove(favorites[i]),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space3),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
+                  child: Text(
+                    s.reorderHint,
+                    textAlign: TextAlign.center,
+                    style: AppText.label.copyWith(color: t.inkMuted),
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppTokens.space6),
+              ZpSectionTitle(s.allSites),
+            ],
+          ),
+        ),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(side, 0, side, AppTokens.space8),
+          sliver: DecoratedSliver(
+            decoration: card,
+            sliver: SliverList.builder(
+              itemCount: all.length,
+              itemBuilder: (context, i) {
+                final site = all[i];
+                final favorite = favorites.contains(site);
+                return _SiteRow(
+                  key: ValueKey(site),
+                  site: site,
+                  favorite: favorite,
+                  first: i == 0,
+                  last: i == all.length - 1,
+                  onTap: () => open(site),
+                  onStar: () => favorite ? remove(site) : add(site),
+                );
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+
+    if (embedded) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: AppTokens.targetMin,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                s.supportedSites,
+                style: AppText.heading.copyWith(fontSize: 20, height: 26 / 20, color: t.ink),
+              ),
+            ),
+          ),
+          Expanded(child: scroll),
+        ],
+      );
+    }
+
     return Scaffold(
       backgroundColor: t.bgBase,
       appBar: AppBar(title: Text(s.supportedSites)),
@@ -66,84 +187,7 @@ class SupportedSitesPage extends ConsumerWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: AppTokens.contentMaxWidth + 32),
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space4, AppTokens.space4, 0),
-                  sliver: SliverList.list(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
-                        child: Text(s.supportedSitesIntro, textAlign: TextAlign.center, style: AppText.body.copyWith(fontSize: 16, height: 1.4, color: t.inkMuted)),
-                      ),
-                      const SizedBox(height: AppTokens.space6),
-                      ZpSectionTitle(s.favorites),
-                      if (favorites.isEmpty)
-                        Container(
-                          padding: const EdgeInsets.all(AppTokens.space4),
-                          decoration: card,
-                          child: Text(s.favoritesEmptyHint, textAlign: TextAlign.center, style: AppText.body.copyWith(color: t.inkMuted)),
-                        )
-                      else ...[
-                        Container(
-                          clipBehavior: Clip.antiAlias,
-                          decoration: card,
-                          child: ReorderableListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: favorites.length,
-                            onReorderItem: (from, to) {
-                              final next = [...favorites];
-                              next.insert(to, next.removeAt(from));
-                              settings.setFavoriteSites(next);
-                            },
-                            proxyDecorator: (child, _, _) => Material(color: t.surface200, elevation: 6, shadowColor: Colors.black, borderRadius: BorderRadius.circular(AppTokens.radiusSm), child: child),
-                            itemBuilder: (context, i) => _SiteRow(
-                              key: ValueKey(favorites[i]),
-                              site: favorites[i],
-                              favorite: true,
-                              first: i == 0,
-                              reorderIndex: i,
-                              onTap: () => open(favorites[i]),
-                              onStar: () => remove(favorites[i]),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: AppTokens.space3),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
-                          child: Text(s.reorderHint, textAlign: TextAlign.center, style: AppText.label.copyWith(color: t.inkMuted)),
-                        ),
-                      ],
-                      const SizedBox(height: AppTokens.space6),
-                      ZpSectionTitle(s.allSites),
-                    ],
-                  ),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(AppTokens.space4, 0, AppTokens.space4, AppTokens.space8),
-                  sliver: DecoratedSliver(
-                    decoration: card,
-                    sliver: SliverList.builder(
-                      itemCount: all.length,
-                      itemBuilder: (context, i) {
-                        final site = all[i];
-                        final favorite = favorites.contains(site);
-                        return _SiteRow(
-                          key: ValueKey(site),
-                          site: site,
-                          favorite: favorite,
-                          first: i == 0,
-                          last: i == all.length - 1,
-                          onTap: () => open(site),
-                          onStar: () => favorite ? remove(site) : add(site),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            child: scroll,
           ),
         ),
       ),
@@ -202,7 +246,10 @@ class _SiteRow extends StatelessWidget {
             ZpSiteLogo(site: site, size: 40),
             const SizedBox(width: AppTokens.space3),
             Expanded(
-              child: Text(name, style: AppText.button.copyWith(fontWeight: FontWeight.w500, color: t.ink)),
+              child: Text(
+                name,
+                style: AppText.button.copyWith(fontWeight: FontWeight.w500, color: t.ink),
+              ),
             ),
             Semantics(
               button: true,

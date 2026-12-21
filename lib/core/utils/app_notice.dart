@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
+import 'package:zappit/core/layout/fold_layout.dart';
 import 'package:zappit/core/routes/router_provider.dart';
 import 'package:zappit/core/theme/app_tokens.dart';
 import 'package:zappit/core/utils/haptic_utils.dart';
@@ -12,13 +13,16 @@ import 'package:zappit/core/utils/haptic_utils.dart';
 abstract final class AppNotice {
   static OverlayState? get _overlay => rootNavigatorKey.currentState?.overlay;
 
-  static void top({
-    required String title,
-    String? message,
-    IconData icon = Icons.warning_rounded,
-    bool error = true,
-    VoidCallback? onTap,
-  }) {
+  /// Fold layout: inside the right pane (the controls' side), never across
+  /// the hinge. Otherwise the screen's width less a margin.
+  static EdgeInsets get _padding {
+    final context = rootNavigatorKey.currentContext;
+    if (context == null || !FoldLayout.of(context)) return const EdgeInsets.symmetric(horizontal: 12);
+    final panes = FoldLayout.panes(context);
+    return EdgeInsets.only(left: panes.rightStart, right: MediaQuery.sizeOf(context).width - panes.rightEnd);
+  }
+
+  static void top({required String title, String? message, IconData icon = Icons.warning_rounded, bool error = true, VoidCallback? onTap}) {
     final overlay = _overlay;
     if (overlay == null) return;
     HapticUtils.hapticFeedback(error ? HapticType.warning : HapticType.light);
@@ -27,7 +31,7 @@ abstract final class AppNotice {
       _TopSnack(title: title, message: message, icon: icon, error: error),
       displayDuration: const Duration(seconds: 3),
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: _padding,
     );
   }
 
@@ -53,7 +57,7 @@ abstract final class AppNotice {
       ),
       displayDuration: onAction != null ? const Duration(seconds: 4) : Duration(milliseconds: message.length > 40 ? 2600 : 1800),
       onAnimationControllerInit: (c) => controller = c,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: _padding,
     );
   }
 }
@@ -139,7 +143,10 @@ class _TopSnack extends StatelessWidget {
                 children: [
                   Text(title, style: AppText.bodyStrong.copyWith(color: t.ink)),
                   if (message != null)
-                    Text(message!, style: AppText.label.copyWith(color: t.inkMuted, fontWeight: FontWeight.w400)),
+                    Text(
+                      message!,
+                      style: AppText.label.copyWith(color: t.inkMuted, fontWeight: FontWeight.w400),
+                    ),
                 ],
               ),
             ),

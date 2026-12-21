@@ -1,20 +1,16 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:zappit/core/extensions/context_extensions.dart';
+import 'package:zappit/core/layout/fold_layout.dart';
 import 'package:zappit/core/theme/app_tokens.dart';
 import 'package:zappit/shared/widgets/ds/zp_pressable.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
 
 /// Empty state (`.zp-empty`): round glyph, title, message, actions.
 class ZpEmptyState extends StatelessWidget {
-  const ZpEmptyState({
-    super.key,
-    required this.icon,
-    required this.title,
-    this.message,
-    this.actions = const [],
-  });
+  const ZpEmptyState({super.key, required this.icon, required this.title, this.message, this.actions = const []});
 
   final IconData icon;
   final String title;
@@ -40,7 +36,11 @@ class ZpEmptyState extends StatelessWidget {
             child: Icon(icon, color: t.inkMuted, size: 28),
           ),
           const SizedBox(height: AppTokens.space4),
-          Text(title, textAlign: TextAlign.center, style: AppText.bigTitle.copyWith(color: t.ink)),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppText.bigTitle.copyWith(color: t.ink),
+          ),
           if (message != null) ...[
             const SizedBox(height: AppTokens.space3),
             ConstrainedBox(
@@ -54,12 +54,7 @@ class ZpEmptyState extends StatelessWidget {
           ],
           if (actions.isNotEmpty) ...[
             const SizedBox(height: AppTokens.space6),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: AppTokens.space2,
-              runSpacing: AppTokens.space2,
-              children: actions,
-            ),
+            Wrap(alignment: WrapAlignment.center, spacing: AppTokens.space2, runSpacing: AppTokens.space2, children: actions),
           ],
         ],
       ),
@@ -69,13 +64,7 @@ class ZpEmptyState extends StatelessWidget {
 
 /// Upgrade banner (`.zp-upgrade`).
 class ZpUpgradeBanner extends StatelessWidget {
-  const ZpUpgradeBanner({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.cta,
-    required this.onTap,
-  });
+  const ZpUpgradeBanner({super.key, required this.title, required this.subtitle, required this.cta, required this.onTap});
 
   final String title;
   final String subtitle;
@@ -136,11 +125,7 @@ class ZpGlass extends StatelessWidget {
     return ClipRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-        child: Container(
-          color: t.bgBase.withValues(alpha: 0.62),
-          padding: padding,
-          child: child,
-        ),
+        child: Container(color: t.bgBase.withValues(alpha: 0.62), padding: padding, child: child),
       ),
     );
   }
@@ -189,13 +174,18 @@ class ZpDialogCard extends StatelessWidget {
             child: Icon(icon, size: 22, color: iconColor ?? t.ink),
           ),
           const SizedBox(height: AppTokens.space4),
-          Text(title, textAlign: TextAlign.center, style: AppText.heading.copyWith(fontSize: 18, color: t.ink)),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppText.heading.copyWith(fontSize: 18, color: t.ink),
+          ),
           const SizedBox(height: AppTokens.space3),
-          Text(message, textAlign: messageAlign, style: AppText.body.copyWith(color: t.inkMuted)),
-          if (children.isNotEmpty) ...[
-            const SizedBox(height: AppTokens.space4),
-            ...children,
-          ],
+          Text(
+            message,
+            textAlign: messageAlign,
+            style: AppText.body.copyWith(color: t.inkMuted),
+          ),
+          if (children.isNotEmpty) ...[const SizedBox(height: AppTokens.space4), ...children],
         ],
       ),
     );
@@ -211,8 +201,16 @@ class ZpSheet extends StatelessWidget {
   final bool scrollable;
 
   /// [scrollable] false: the child scrolls itself (a long list) and gets the
-  /// sheet's full height.
-  static Future<T?> show<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool scrollable = true}) {
+  /// sheet's full height. Fold layout: the sheet rises in the right pane, or
+  /// in the left one with [leftPane] (opened from something in the left pane,
+  /// such as the channel pill).
+  static Future<T?> show<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool scrollable = true, bool leftPane = false}) {
+    if (context.isFold) {
+      // From the caller: the rail's offset is known only inside the shell.
+      final panes = FoldLayout.panes(context, origin: FoldOrigin.of(context));
+      final (start, end) = leftPane ? (panes.leftStart, panes.leftEnd) : (panes.rightStart, panes.rightEnd);
+      return _showInPane<T>(context, start: start, end: end, title: title, builder: builder, scrollable: scrollable);
+    }
     return showModalBottomSheet<T>(
       context: context,
       useRootNavigator: true,
@@ -220,6 +218,52 @@ class ZpSheet extends StatelessWidget {
       useSafeArea: true,
       barrierColor: context.tokens.scrim,
       builder: (context) => ZpSheet(title: title, scrollable: scrollable, child: builder(context)),
+    );
+  }
+
+  /// Fold layout: a card that rises inside one pane (x [start] to [end] on
+  /// the screen), never across the hinge.
+  static Future<T?> _showInPane<T>(BuildContext context, {required double start, required double end, required String title, required WidgetBuilder builder, required bool scrollable}) {
+    final t = context.tokens;
+    return showGeneralDialog<T>(
+      context: context,
+      useRootNavigator: true,
+      barrierDismissible: true,
+      barrierLabel: S.of(context).close,
+      barrierColor: t.scrim,
+      transitionDuration: const Duration(milliseconds: 260),
+      pageBuilder: (context, _, _) {
+        final bottom = MediaQuery.paddingOf(context).bottom + AppTokens.space4;
+        return Padding(
+          padding: EdgeInsets.only(left: start, right: math.max(0, MediaQuery.sizeOf(context).width - end), bottom: bottom),
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: math.min(600, MediaQuery.sizeOf(context).height - bottom - AppTokens.space6)),
+              child: Material(
+                color: t.bgRaised,
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+                  side: BorderSide(color: t.hairline),
+                ),
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeBottom: true,
+                  child: ZpSheet(title: title, scrollable: scrollable, child: builder(context)),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (context, animation, _, child) {
+        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+        return SlideTransition(
+          position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(curved),
+          child: FadeTransition(opacity: curved, child: child),
+        );
+      },
     );
   }
 
@@ -307,10 +351,7 @@ class ZpPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppTokens.radiusFull),
           border: Border.all(color: selected ? t.hairlineStrong : t.hairline),
         ),
-        child: Text(
-          label,
-          style: AppText.body.copyWith(color: selected ? t.ink : t.inkMuted),
-        ),
+        child: Text(label, style: AppText.body.copyWith(color: selected ? t.ink : t.inkMuted)),
       ),
     );
   }

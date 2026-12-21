@@ -19,11 +19,13 @@ Future<void> showChaptersSheet(BuildContext context, WidgetRef ref) {
 
 /// Chapter rows; the current one is told by colour. Tapping jumps there.
 /// [inline] is the tablet block: fixed height, scrolls, keeps the current
-/// chapter in view.
+/// chapter in view. [fill]: the inline block takes the height it is given
+/// (the fold layout's left pane).
 class ChapterListView extends ConsumerStatefulWidget {
-  const ChapterListView({super.key, this.inline = false, this.onPicked});
+  const ChapterListView({super.key, this.inline = false, this.fill = false, this.onPicked});
 
   final bool inline;
+  final bool fill;
   final VoidCallback? onPicked;
 
   @override
@@ -85,6 +87,16 @@ class _ChapterListState extends ConsumerState<ChapterListView> {
     if (!widget.inline) return ZpGroup(children: rows);
 
     _keepVisible(current);
+    final list = Container(
+      decoration: BoxDecoration(color: t.surface200, borderRadius: BorderRadius.circular(AppTokens.radiusMd)),
+      clipBehavior: Clip.antiAlias,
+      child: ListView.separated(
+        controller: _scroll,
+        itemCount: rows.length,
+        separatorBuilder: (_, _) => Divider(height: 1, color: t.hairline),
+        itemBuilder: (_, i) => rows[i],
+      ),
+    );
     return ZpCluster(
       padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
       child: Column(
@@ -100,17 +112,7 @@ class _ChapterListState extends ConsumerState<ChapterListView> {
               ],
             ),
           ),
-          Container(
-            height: 196,
-            decoration: BoxDecoration(color: t.surface200, borderRadius: BorderRadius.circular(AppTokens.radiusMd)),
-            clipBehavior: Clip.antiAlias,
-            child: ListView.separated(
-              controller: _scroll,
-              itemCount: rows.length,
-              separatorBuilder: (_, _) => Divider(height: 1, color: t.hairline),
-              itemBuilder: (_, i) => rows[i],
-            ),
-          ),
+          if (widget.fill) Expanded(child: list) else SizedBox(height: 196, child: list),
         ],
       ),
     );

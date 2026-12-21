@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zappit/shared/l10n/app_locale.dart';
@@ -27,6 +26,7 @@ import 'package:zappit/features/purchase/purchase_service.dart';
 import 'package:zappit/features/share_intent/share_intent_controller.dart';
 import 'package:zappit/features/voice/voice_command_service.dart';
 import 'package:zappit/firebase_options.dart';
+import 'package:zappit/core/layout/orientation_policy.dart';
 import 'package:zappit/generated/l10n.dart';
 import 'package:zappit/shared/providers/initializer_provider.dart';
 import 'package:zappit/shared/widgets/activity_indicator_overlay.dart';
@@ -43,11 +43,9 @@ void main() async {
     providerAndroid: kDebugMode ? const AndroidDebugProvider() : const AndroidPlayIntegrityProvider(),
   );
 
-  // Portrait only; upside down is allowed (UI Strategies).
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  // Phones: portrait only (upside down allowed). Tablets and a foldable's
+  // inner screen: any orientation.
+  await OrientationPolicy.start();
 
   registerSingletons();
 

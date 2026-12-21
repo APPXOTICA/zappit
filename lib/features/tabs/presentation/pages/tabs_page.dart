@@ -96,6 +96,48 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
       }
     });
 
+    final connected = instanceId != null && status.canSendCommands;
+
+    // Fold layout: the favourites as a list at the top of the left pane; the status
+    // line and the windows in the right pane. Not connected: the card in the
+    // middle of the screen.
+    if (context.isFold) {
+      return Scaffold(
+        backgroundColor: t.bgBase,
+        body: SafeArea(
+          left: false,
+          right: false,
+          child: Stack(
+            children: [
+              FoldSplit(
+                top: AppTokens.space2,
+                // Level with the first window's title on the right.
+                left: connected
+                    ? const Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(height: 52),
+                      Expanded(child: FavoriteSitesList()),
+                    ])
+                    : const SizedBox.shrink(),
+                right: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Center(child: Padding(
+                      padding: EdgeInsets.only(bottom: AppTokens.space4),
+                      child: ConnectionStatusLine(),
+                    )),
+                    if (connected) Expanded(child: _TabList(instanceId: instanceId, onTap: _activate, fold: true)),
+                  ],
+                ),
+              ),
+              if (!connected) Padding(padding: EdgeInsets.only(right: FoldOrigin.of(context)), child: const BrowserUnreachableCard()),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: t.bgBase,
       body: SafeArea(
@@ -129,9 +171,12 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
 }
 
 class _TabList extends ConsumerWidget {
-  const _TabList({required this.instanceId, required this.onTap});
+  const _TabList({required this.instanceId, required this.onTap, this.fold = false});
 
   final String instanceId;
+
+  /// In the fold layout's right pane: the pane gives the side space.
+  final bool fold;
   final ValueChanged<BrowserTab> onTap;
 
   @override
@@ -151,7 +196,9 @@ class _TabList extends ConsumerWidget {
 
     final windows = snapshot.byWindow.entries.toList();
     return ListView(
-      padding: EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space6, AppTokens.space4, context.isTablet ? AppTokens.tabBarGapTablet : AppTokens.space6),
+      padding: fold
+          ? const EdgeInsets.fromLTRB(0, AppTokens.space4, 0, AppTokens.space6)
+          : EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space6, AppTokens.space4, context.isTablet ? AppTokens.tabBarGapTablet : AppTokens.space6),
       children: [
         for (var w = 0; w < windows.length; w++) ...[
           if (w > 0) const SizedBox(height: AppTokens.space6),

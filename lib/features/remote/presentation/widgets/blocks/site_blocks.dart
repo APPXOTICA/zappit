@@ -12,7 +12,10 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// Site buttons without a frame, centred: Home and Back (Netflix; YouTube has
 /// them in its menu). Back stays on the site, like YouTube's (`canGoBack`).
 class SiteButtons extends ConsumerWidget {
-  const SiteButtons({super.key});
+  const SiteButtons({super.key, this.homeOnly = false});
+
+  /// Fold layout, Netflix home: Home alone over the card (the d-pad browses).
+  final bool homeOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,14 +32,16 @@ class SiteButtons extends ConsumerWidget {
           onPressed: controller.goHome,
           child: const Icon(Icons.home_rounded, size: 28),
         ),
-        const SizedBox(width: AppTokens.space4),
-        ZpIconButton(
+        if (!homeOnly) ...[
+          const SizedBox(width: AppTokens.space4),
+          ZpIconButton(
           variant: ZpIconButtonVariant.tonal,
           semanticLabel: S.of(context).back,
           onPressed: canGoBack ? controller.goBack : null,
           onDisabledTap: () => AppNotice.snack(S.of(context).noPreviousPage),
-          child: const Icon(Icons.arrow_back_rounded, size: 28),
-        ),
+            child: const Icon(Icons.arrow_back_rounded, size: 28),
+          ),
+        ],
       ],
     );
   }

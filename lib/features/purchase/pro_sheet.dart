@@ -13,8 +13,8 @@ import 'package:zappit/core/barrel_files/localization.dart';
 /// [ZpSheet.show] for a Pro feature (captions, chapters, episodes, …). When
 /// Pro ends while it's open (the preview runs out, the subscription expires)
 /// the sheet closes and says why, instead of staying usable.
-Future<T?> showProSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool scrollable = true}) {
-  return ZpSheet.show<T>(context, title: title, scrollable: scrollable, builder: (context) => _ProSheetGuard(child: builder(context)));
+Future<T?> showProSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool scrollable = true, bool leftPane = false}) {
+  return ZpSheet.show<T>(context, title: title, scrollable: scrollable, leftPane: leftPane, builder: (context) => _ProSheetGuard(child: builder(context)));
 }
 
 class _ProSheetGuard extends ConsumerStatefulWidget {

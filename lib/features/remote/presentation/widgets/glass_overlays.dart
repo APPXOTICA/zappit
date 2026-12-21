@@ -46,6 +46,8 @@ class GlassOverlay extends ConsumerWidget {
       _ => null,
     };
 
+    if (context.isFold) return _foldCover(context, mode, child);
+
     return IgnorePointer(
       ignoring: child == null,
       child: AnimatedSwitcher(
@@ -95,6 +97,59 @@ class GlassOverlay extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Fold layout: Not connected is a card in the middle of the screen (the one
+/// thing allowed over the hinge), its status line where the top bar has it;
+/// Up next and the picker fill the right pane under the status line, which
+/// the page draws over the glass.
+Widget _foldCover(BuildContext context, RemoteMode mode, Widget? child) {
+  final origin = FoldOrigin.of(context);
+  return IgnorePointer(
+    ignoring: child == null,
+    child: AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      child: child == null
+          ? const SizedBox.expand(key: ValueKey('none'))
+          : mode == RemoteMode.disconnected
+          ? ZpGlass(
+              key: child.key,
+              padding: EdgeInsets.zero,
+              child: Stack(
+                children: [
+                  const SafeArea(
+                    left: false,
+                    right: false,
+                    child: FoldSplit(
+                      top: AppTokens.space2,
+                      left: SizedBox.shrink(),
+                      right: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [SizedBox(height: AppTokens.targetMin + 4), ConnectionStatusLine()],
+                      ),
+                    ),
+                  ),
+                  // Centred on the screen, not on the page beside the rail.
+                  Padding(padding: EdgeInsets.only(right: origin), child: child),
+                ],
+              ),
+            )
+          : ZpGlass(
+              key: child.key,
+              padding: EdgeInsets.zero,
+              child: SafeArea(
+                left: false,
+                right: false,
+                child: FoldSplit(
+                  top: statusLineClearance,
+                  bottom: AppTokens.space3,
+                  left: const SizedBox.shrink(),
+                  right: child,
+                ),
+              ),
+            ),
+    ),
+  );
 }
 
 /// YouTube end screen: "Up next · plays in 8 s", Cancel / Play now.
