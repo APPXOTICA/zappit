@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:zappit/core/constants/dimensions.dart';
@@ -18,7 +17,8 @@ class OrientationPolicy with WidgetsBindingObserver {
   bool? _phone;
 
   static Future<void> start() async {
-    if (_instance != null) return;
+    // iOS: `ZappitViewController` (ios/Runner/SceneDelegate.swift).
+    if (_instance != null || defaultTargetPlatform == TargetPlatform.iOS) return;
     final policy = _instance = OrientationPolicy._();
     WidgetsBinding.instance.addObserver(policy);
     await policy._apply();
