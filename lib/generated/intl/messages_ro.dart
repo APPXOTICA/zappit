@@ -548,26 +548,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Politica de confidențialitate",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Atingerea butoanelor de început și sfârșit pe telefon marchează A și B, iar porțiunea dintre ele se repetă pe laptop de mai mult de trei ori",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Atingerea lui 2× și apoi a lui 0,5× pe telefon accelerează, apoi încetinește videoclipul de pe laptop",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Pe telefon, Omite reclama sare peste reclama de pe laptop, apoi o atingere pe un capitol duce videoclipul acolo",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Cu videoclipul pe pauză, rotirea rotiței de pe telefon mută mingea de pe laptop câte un cadru",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Cu repetarea pornită pe telefon, videoclipul de pe laptop reîncepe de fiecare dată când se termină, de mai mult de trei ori",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Pornirea Voice Boost pe telefon face vocea de pe laptop mai puternică și muzica de fundal mai încet, și rămâne pornit",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Folosește telecomanda la capacitate maximă",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Arată cum funcționează",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "A-B Loop nelimitat",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Marchează un început și un sfârșit, iar porțiunea se repetă cât vrei. Gratuit, maximum 3 repetări.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Acces la toate vitezele de redare",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Toate vitezele, de la 0,5× la 3×. Gratuit ai 1× și 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Deblochează telecomenzile create special pentru anumite site-uri",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Butoane create pentru fiecare site: Omite reclama și capitole pe YouTube, Omite introducerea și episoade pe Netflix și multe altele.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Rotiță de navigare cadru cu cadru",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Pune pauză, apoi rotește rotița ca să avansezi câte un cadru. Rotește-o cu avânt ca să mergi mai repede.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Repetare nelimitată a întregului videoclip",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Redă tot videoclipul iar și iar. Gratuit, maximum 3 repetări.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost nelimitat",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Vocile se aud clar peste muzică și zgomotul de fundal. Gratuit: câte 10 secunde; cu Pro rămâne pornit.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

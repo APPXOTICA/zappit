@@ -12,6 +12,7 @@ class ZpListRow extends StatelessWidget {
     this.detail,
     this.leading,
     this.showChevron = false,
+    this.chevronSize = 24,
     this.selected = false,
     this.danger = false,
     this.centered = false,
@@ -25,6 +26,7 @@ class ZpListRow extends StatelessWidget {
   final String? detail;
   final Widget? leading;
   final bool showChevron;
+  final double chevronSize;
   final bool selected;
   final bool danger;
   final bool centered;
@@ -84,7 +86,7 @@ class ZpListRow extends StatelessWidget {
             ],
             if (showChevron) ...[
               const SizedBox(width: AppTokens.space2),
-              Icon(Icons.chevron_right_rounded, color: t.inkMuted),
+              Icon(Icons.chevron_right_rounded, size: chevronSize, color: t.inkMuted),
             ],
           ],
         ),

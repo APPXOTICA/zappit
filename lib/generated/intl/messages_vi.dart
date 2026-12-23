@@ -530,26 +530,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Chính sách quyền riêng tư",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Chạm nút bắt đầu và kết thúc trên điện thoại để đánh dấu A và B, đoạn giữa hai điểm lặp lại trên laptop hơn ba lần",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Chạm 2× rồi 0,5× trên điện thoại làm video trên laptop nhanh lên rồi chậm lại",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Trên điện thoại, Bỏ qua quảng cáo bỏ qua quảng cáo trên laptop, rồi chạm vào một chương sẽ đưa video đến đó",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Khi video tạm dừng, xoay vòng trên điện thoại làm quả bóng trên laptop di chuyển từng khung hình",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Khi bật lặp lại trên điện thoại, video trên laptop phát lại từ đầu mỗi khi kết thúc, hơn ba lần",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Bật Voice Boost trên điện thoại làm giọng nói trên laptop to hơn và nhạc nền nhỏ hơn, và luôn bật",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Khai thác toàn bộ sức mạnh của điều khiển",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Cho xem cách hoạt động",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Dùng A-B Loop không giới hạn",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Đánh dấu điểm đầu và điểm cuối, đoạn đó sẽ lặp lại bao lâu tùy bạn. Bản miễn phí giới hạn 3 lần lặp.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Chọn mọi tốc độ phát",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Mọi tốc độ từ 0,5× đến 3×. Bản miễn phí có 1× và 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Mở khóa điều khiển riêng cho từng trang web",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Nút dành riêng cho từng trang: Bỏ qua quảng cáo và chương trên YouTube, Bỏ qua phần mở đầu và tập trên Netflix, và nhiều hơn nữa.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Vòng xoay từng khung hình",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Tạm dừng, rồi xoay vòng để đi từng khung hình. Xoay mạnh để đi nhanh hơn.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Lặp lại cả video không giới hạn",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Phát lại cả video hết lần này đến lần khác. Bản miễn phí giới hạn 3 lần lặp.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Dùng Voice Boost không giới hạn",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Giọng nói nổi bật trên nền nhạc và tiếng ồn. Miễn phí: mỗi lần 10 giây; với Pro thì luôn bật.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

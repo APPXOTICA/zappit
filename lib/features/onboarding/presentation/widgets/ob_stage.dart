@@ -44,7 +44,7 @@ abstract final class ObColors {
   static const edge = Color(0x1FFFFFFF); // rgba(255,255,255,.12)
 }
 
-/// The 16:10 stage running one 7-second loop. [builder] gets the loop
+/// The 16:10 stage running one [seconds] loop (7 by default). [builder] gets the loop
 /// position `p` (0–100) and `cq`. With reduce motion on, the loop stops at
 /// [stillAt], a frame that shows the result. Unframed (welcome, `.gw`): no
 /// card, nothing clipped.
@@ -56,12 +56,18 @@ class ObStage extends StatefulWidget {
     required this.builder,
     this.aspectRatio = 16 / 10,
     this.framed = true,
+    this.seconds = 7,
+    this.color = ObColors.stage,
   });
 
   final String label;
   final double stillAt;
   final double aspectRatio;
   final bool framed;
+  final int seconds;
+
+  /// Card colour behind the picture (framed only).
+  final Color color;
   final Widget Function(BuildContext context, double p, double cq) builder;
 
   @override
@@ -69,7 +75,7 @@ class ObStage extends StatefulWidget {
 }
 
 class _ObStageState extends State<ObStage> with SingleTickerProviderStateMixin {
-  late final _loop = AnimationController(vsync: this, duration: const Duration(seconds: 7));
+  late final _loop = AnimationController(vsync: this, duration: Duration(seconds: widget.seconds));
 
   @override
   void didChangeDependencies() {
@@ -111,7 +117,7 @@ class _ObStageState extends State<ObStage> with SingleTickerProviderStateMixin {
         child: widget.framed
             ? DecoratedBox(
                 decoration: BoxDecoration(
-                  color: ObColors.stage,
+                  color: widget.color,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: ObColors.hairline),
                 ),

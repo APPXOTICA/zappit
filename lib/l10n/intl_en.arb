@@ -120,6 +120,58 @@
   "@proFeatureAbLoop": {
     "description": "Pro page feature list."
   },
+  "proFeatureDedicatedControllersBody": "Buttons made for each site: Skip Ad and chapters on YouTube, Skip Intro and episodes on Netflix, and more.",
+  "@proFeatureDedicatedControllersBody": {
+    "description": "Pro benefit detail: what dedicated controllers are. Skip Ad, chapters, Skip Intro and episodes are the app's button and sheet names."
+  },
+  "proFeatureAllSpeedsBody": "Every speed from 0.5× to 3×. Free includes 1× and 1.25×.",
+  "@proFeatureAllSpeedsBody": {
+    "description": "Pro benefit detail: the playback speeds. The free speeds must match PlaybackMath.freeSpeeds."
+  },
+  "proFeatureFrameDialBody": "Pause, then turn the dial to step one frame at a time. Flick it to move faster.",
+  "@proFeatureFrameDialBody": {
+    "description": "Pro benefit detail: the frame dial (turn it to step the paused video one frame at a time)."
+  },
+  "proFeatureVoiceBoostBody": "Voices stand out from music and background noise. Free: 10 seconds at a time; Pro keeps it on.",
+  "@proFeatureVoiceBoostBody": {
+    "description": "Pro benefit detail: Voice Boost (a feature name). The free limit must match RemoteController.voiceBoostTrialSeconds."
+  },
+  "proFeatureFullLoopBody": "Play the whole video again and again. Free is limited to 3 loops.",
+  "@proFeatureFullLoopBody": {
+    "description": "Pro benefit detail: Full Video Loop. The free limit must match the free loop count (3)."
+  },
+  "proFeatureAbLoopBody": "Mark a start and an end, and that part repeats as long as you like. Free is limited to 3 loops.",
+  "@proFeatureAbLoopBody": {
+    "description": "Pro benefit detail: A-B Loop. The free limit must match UserSettings.freeAbLoopCount."
+  },
+  "proAnimDedicatedControllersLabel": "On the phone, Skip Ad skips the ad on the laptop, then a tap on a chapter jumps the video to it",
+  "@proAnimDedicatedControllersLabel": {
+    "description": "Accessibility label of the Pro benefit animation: dedicated controllers."
+  },
+  "proAnimAllSpeedsLabel": "Tapping 2× and then 0.5× on the phone speeds the laptop video up and then slows it down",
+  "@proAnimAllSpeedsLabel": {
+    "description": "Accessibility label of the Pro benefit animation: playback speeds."
+  },
+  "proAnimFrameDialLabel": "With the video paused, turning the dial on the phone moves the ball on the laptop one frame at a time",
+  "@proAnimFrameDialLabel": {
+    "description": "Accessibility label of the Pro benefit animation: frame dial."
+  },
+  "proAnimVoiceBoostLabel": "Turning on Voice Boost on the phone makes the voice on the laptop louder and the background music quieter, and it stays on",
+  "@proAnimVoiceBoostLabel": {
+    "description": "Accessibility label of the Pro benefit animation: Voice Boost."
+  },
+  "proAnimFullLoopLabel": "With Loop on in the phone, the video on the laptop starts over every time it ends, more than three times",
+  "@proAnimFullLoopLabel": {
+    "description": "Accessibility label of the Pro benefit animation: Full Video Loop."
+  },
+  "proAnimAbLoopLabel": "Tapping the start and end buttons on the phone marks A and B, and the part between them repeats on the laptop, more than three times",
+  "@proAnimAbLoopLabel": {
+    "description": "Accessibility label of the Pro benefit animation: A-B Loop."
+  },
+  "proBenefitHint": "Shows how it works",
+  "@proBenefitHint": {
+    "description": "Accessibility hint of a benefit row on the Pro page: tapping it opens the benefit's animation and description."
+  },
   "storeUnavailable": "The store is not available right now. Please try again later.",
   "@storeUnavailable": {
     "description": "Snackbar: the app store products could not be loaded."

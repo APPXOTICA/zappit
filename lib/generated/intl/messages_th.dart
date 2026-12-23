@@ -513,26 +513,63 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "นโยบายความเป็นส่วนตัว",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "แตะปุ่มเริ่มและปุ่มจบบนโทรศัพท์เพื่อกำหนด A และ B แล้วช่วงระหว่างทั้งสองจะเล่นซ้ำบนแล็ปท็อปมากกว่าสามครั้ง",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "แตะ 2× แล้วแตะ 0.5× บนโทรศัพท์ วิดีโอบนแล็ปท็อปจะเร็วขึ้นแล้วช้าลง",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "บนโทรศัพท์ ปุ่มข้ามโฆษณาจะข้ามโฆษณาบนแล็ปท็อป จากนั้นแตะบทเพื่อให้วิดีโอข้ามไปที่บทนั้น",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "ขณะที่วิดีโอหยุดชั่วคราว การหมุนปุ่มบนโทรศัพท์จะทำให้ลูกบอลบนแล็ปท็อปขยับทีละเฟรม",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "เมื่อเปิดเล่นวนบนโทรศัพท์ วิดีโอบนแล็ปท็อปจะเริ่มใหม่ทุกครั้งที่จบ มากกว่าสามครั้ง",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "เมื่อเปิด Voice Boost บนโทรศัพท์ เสียงพูดบนแล็ปท็อปจะดังขึ้นและเพลงพื้นหลังเบาลง และเปิดค้างไว้",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "ใช้รีโมตได้เต็มประสิทธิภาพ",
     ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage("แสดงวิธีการทำงาน"),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "ใช้ A-B Loop ได้ไม่จำกัด",
+    ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "กำหนดจุดเริ่มและจุดจบ แล้วช่วงนั้นจะเล่นซ้ำนานเท่าที่ต้องการ เวอร์ชันฟรีจำกัดที่ 3 รอบ",
     ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "เลือกความเร็วในการเล่นได้ทุกระดับ",
     ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "ทุกความเร็วตั้งแต่ 0.5× ถึง 3× เวอร์ชันฟรีมี 1× และ 1.25×",
+    ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "ปลดล็อกรีโมตเฉพาะสำหรับเว็บไซต์ที่รองรับ",
+    ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "ปุ่มที่ทำมาเพื่อแต่ละเว็บไซต์ เช่น ข้ามโฆษณาและบทใน YouTube ข้ามช่วงเปิดและตอนใน Netflix และอื่น ๆ",
     ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "ปุ่มหมุนทีละเฟรม",
     ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "หยุดชั่วคราว แล้วหมุนปุ่มเพื่อเลื่อนทีละเฟรม หมุนแรง ๆ เพื่อเลื่อนเร็วขึ้น",
+    ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "เล่นวนทั้งวิดีโอได้ไม่จำกัด",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "เล่นทั้งวิดีโอซ้ำไปเรื่อย ๆ เวอร์ชันฟรีจำกัดที่ 3 รอบ",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "ใช้ Voice Boost ได้ไม่จำกัด",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "เสียงพูดเด่นชัดขึ้นจากเสียงเพลงและเสียงรบกวน ฟรี: ครั้งละ 10 วินาที ส่วน Pro เปิดค้างไว้ได้",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

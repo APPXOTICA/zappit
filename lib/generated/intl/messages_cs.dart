@@ -534,26 +534,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Zásady ochrany soukromí",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Klepnutí na tlačítka začátku a konce v telefonu označí A a B a úsek mezi nimi se na notebooku opakuje víc než třikrát",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Klepnutí na 2× a pak na 0,5× v telefonu video na notebooku zrychlí a pak zpomalí",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Na telefonu Přeskočit reklamu přeskočí reklamu na notebooku a klepnutí na kapitolu přesune video na ni",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Při pozastaveném videu otáčení ovladače v telefonu posouvá míček na notebooku po jednom snímku",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Se zapnutým opakováním v telefonu se video na notebooku po každém konci spustí znovu, víc než třikrát",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Zapnutí Voice Boost v telefonu zesílí hlas na notebooku a ztiší hudbu v pozadí a zůstane zapnutý",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Využijte svůj ovladač naplno",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Ukáže, jak to funguje",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Neomezená smyčka A-B",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Označte začátek a konec a tento úsek se bude opakovat, jak dlouho chcete. Zdarma nejvýše 3 opakování.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Přehrávání jakoukoli rychlostí",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Všechny rychlosti od 0,5× do 3×. Zdarma jsou 1× a 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Odemkněte ovladače na míru jednotlivým webům",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Tlačítka na míru každému webu: Přeskočit reklamu a kapitoly na YouTube, Přeskočit úvod a díly na Netflixu a další.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Ovladač posunu po snímcích",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Pozastavte video a otáčením ovladače se posouvejte po jednom snímku. Rychlým roztočením se posunete rychleji.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Neomezené opakování celého videa",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Přehrávejte celé video pořád dokola. Zdarma nejvýše 3 opakování.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Neomezený Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Hlasy vyniknou nad hudbou a hlukem v pozadí. Zdarma vždy na 10 sekund, s Pro zůstane zapnutý.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

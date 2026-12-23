@@ -527,26 +527,63 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "النقر على زرّي البداية والنهاية في الهاتف يضع A وB، ويتكرر الجزء بينهما على الكمبيوتر المحمول أكثر من ثلاث مرات",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "النقر على 2× ثم على 0.5× في الهاتف يسرّع الفيديو على الكمبيوتر المحمول ثم يبطئه",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "على الهاتف، يتخطى زر تخطي الإعلان الإعلانَ على الكمبيوتر المحمول، ثم ينقل النقر على فصل الفيديو إليه",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "والفيديو متوقف مؤقتًا، تدوير القرص في الهاتف يحرّك الكرة على الكمبيوتر المحمول إطارًا واحدًا في كل مرة",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "مع تفعيل التكرار في الهاتف، يبدأ الفيديو على الكمبيوتر المحمول من جديد كلما انتهى، أكثر من ثلاث مرات",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "تشغيل Voice Boost على الهاتف يرفع الصوت على الكمبيوتر المحمول ويخفض موسيقى الخلفية، ويبقى مفعّلًا",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "أطلق العنان لكل قدرات جهاز التحكم",
     ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage("يعرض طريقة العمل"),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "استخدام غير محدود لـ A-B Loop",
+    ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "حدّد بداية ونهاية، ليتكرر ذلك الجزء كما تشاء. النسخة المجانية محدودة بثلاث مرات تكرار.",
     ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "إمكانية اختيار أي سرعة تشغيل",
     ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "كل السرعات من 0.5× إلى 3×. النسخة المجانية تتضمن 1× و1.25×.",
+    ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "أجهزة تحكم مخصصة لمواقع محددة",
+    ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "أزرار مصممة لكل موقع: تخطي الإعلان والفصول على YouTube، وتخطي المقدمة والحلقات على Netflix، والمزيد.",
     ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "قرص التنقل إطارًا بإطار",
     ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "أوقف الفيديو مؤقتًا ثم أدر القرص للتقدّم إطارًا واحدًا في كل مرة. أدِره بسرعة للتحرك أسرع.",
+    ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "تكرار غير محدود للفيديو كاملًا",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "شغّل الفيديو كاملًا مرارًا وتكرارًا. النسخة المجانية محدودة بثلاث مرات تكرار.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "استخدام غير محدود لـ Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "تبرز الأصوات فوق الموسيقى وضجيج الخلفية. مجانًا: 10 ثوانٍ في كل مرة، ومع Pro يبقى مفعّلًا.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

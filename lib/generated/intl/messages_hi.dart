@@ -527,24 +527,63 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("निजता नीति"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "फ़ोन पर शुरुआत और अंत के बटन टैप करने से A और B लग जाते हैं, और उनके बीच का हिस्सा लैपटॉप पर तीन बार से ज़्यादा दोहराया जाता है",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "फ़ोन पर पहले 2× और फिर 0.5× पर टैप करने से लैपटॉप का वीडियो पहले तेज़ और फिर धीमा हो जाता है",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "फ़ोन पर विज्ञापन छोड़ें दबाने से लैपटॉप पर विज्ञापन निकल जाता है, फिर किसी चैप्टर पर टैप करने से वीडियो वहाँ पहुँच जाता है",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "वीडियो रुका होने पर फ़ोन का डायल घुमाने से लैपटॉप पर गेंद एक-एक फ़्रेम आगे बढ़ती है",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "फ़ोन में लूप चालू होने पर लैपटॉप का वीडियो हर बार ख़त्म होने पर शुरू से चलता है, तीन बार से ज़्यादा",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "फ़ोन पर Voice Boost चालू करने से लैपटॉप पर आवाज़ तेज़ और बैकग्राउंड संगीत धीमा हो जाता है, और यह चालू रहता है",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "अपने रिमोट की पूरी ताक़त इस्तेमाल करें",
     ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "यह कैसे काम करता है, दिखाता है",
+    ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage("असीमित A-B Loop"),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "शुरुआत और अंत चुनें, और वह हिस्सा जितनी बार चाहें दोहराया जाता है। मुफ़्त में अधिकतम 3 बार।",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "सभी प्लेबैक स्पीड चुनने की सुविधा",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "0.5× से 3× तक हर स्पीड। मुफ़्त में 1× और 1.25× मिलते हैं।",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "चुनिंदा साइटों के लिए खास रिमोट अनलॉक करें",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "हर साइट के लिए बने बटन: YouTube पर विज्ञापन छोड़ें और चैप्टर, Netflix पर इंट्रो छोड़ें और एपिसोड, और भी बहुत कुछ।",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "फ़्रेम-दर-फ़्रेम डायल",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "रोकें, फिर एक-एक फ़्रेम आगे बढ़ने के लिए डायल घुमाएँ। तेज़ी से घुमाने पर ज़्यादा तेज़ी से चलता है।",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "असीमित फ़ुल वीडियो लूप",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "पूरा वीडियो बार-बार चलाएँ। मुफ़्त में अधिकतम 3 बार।",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "असीमित Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "संगीत और आसपास के शोर के बीच भी आवाज़ साफ़ सुनाई देती है। मुफ़्त में एक बार में 10 सेकंड, Pro में यह चालू रहता है।",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

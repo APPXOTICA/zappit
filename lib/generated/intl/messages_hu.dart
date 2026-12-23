@@ -533,26 +533,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Adatvédelmi irányelvek",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "A telefonon a kezdő- és végpont gombjára koppintva megjelenik az A és a B, és a köztük lévő rész a laptopon háromnál többször ismétlődik",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "A telefonon előbb a 2×-ra, majd a 0,5×-ra koppintva a laptopon a videó felgyorsul, majd lelassul",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "A telefonon a Hirdetés átugrása átugorja a hirdetést a laptopon, majd egy fejezetre koppintva a videó oda ugrik",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Megállított videónál a telefon tárcsáját forgatva a labda a laptopon képkockánként mozog",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Ha a telefonon be van kapcsolva az ismétlés, a laptopon a videó minden vége után újraindul, háromnál többször",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "A Voice Boost bekapcsolásával a telefonon a laptopon a hang hangosabb, a háttérzene halkabb lesz, és bekapcsolva marad",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Hozd ki a legtöbbet a távirányítódból",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Megmutatja, hogyan működik",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Korlátlan A-B Loop",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Jelölj ki egy kezdő- és egy végpontot, és az a rész addig ismétlődik, ameddig akarod. Ingyen legfeljebb 3 ismétlés.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Az összes lejátszási sebesség elérhető",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Minden sebesség 0,5×-tól 3×-ig. Ingyen az 1× és az 1,25× érhető el.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Támogatott oldalakra szabott távirányítók",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Minden oldalra szabott gombok: Hirdetés átugrása és fejezetek a YouTube-on, Intró átugrása és epizódok a Netflixen, és még sok más.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Képkockánkénti tárcsa",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Állítsd meg, majd forgasd a tárcsát, hogy képkockánként lépkedj. Pörgesd meg, ha gyorsabban akarsz haladni.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Korlátlan videóismétlés",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Játszd le az egész videót újra meg újra. Ingyen legfeljebb 3 ismétlés.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Korlátlan Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "A hangok kiemelkednek a zenéből és a háttérzajból. Ingyen egyszerre 10 másodpercig, Pro-val bekapcsolva marad.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

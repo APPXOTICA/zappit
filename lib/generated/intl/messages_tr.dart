@@ -525,26 +525,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Gizlilik Politikası",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Telefonda başlangıç ve bitiş düğmelerine dokunmak A ve B’yi işaretler; aradaki bölüm dizüstünde üç kereden fazla tekrarlanır",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Telefonda önce 2×’e, sonra 0,5×’e dokunmak dizüstündeki videoyu hızlandırır, sonra yavaşlatır",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Telefonda Reklamı atla, dizüstündeki reklamı geçer; ardından bir bölüme dokunmak videoyu oraya götürür",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Video duraklatılmışken telefondaki düğmeyi çevirmek, dizüstündeki topu kare kare ilerletir",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Telefonda döngü açıkken dizüstündeki video her bittiğinde baştan başlar, üç kereden fazla",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Telefonda Voice Boost’u açmak dizüstündeki sesi yükseltir, arka plan müziğini kısar ve açık kalır",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Kumandanızın tüm gücünü açığa çıkarın",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Nasıl çalıştığını gösterir",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Sınırsız A-B döngüsü",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Bir başlangıç ve bir bitiş işaretleyin, o bölüm istediğiniz kadar tekrarlansın. Ücretsiz sürüm 3 tekrarla sınırlıdır.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Tüm oynatma hızlarına erişim",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "0,5×’ten 3×’e kadar tüm hızlar. Ücretsiz sürümde 1× ve 1,25× var.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Belirli sitelere özel kumandaların kilidini açın",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Her siteye özel düğmeler: YouTube’da Reklamı atla ve bölümler, Netflix’te Girişi atla ve bölümler ve daha fazlası.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Kare kare çevirme düğmesi",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Duraklatın, ardından kareler arasında tek tek ilerlemek için düğmeyi çevirin. Daha hızlı gitmek için hızlıca çevirin.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Sınırsız tam video döngüsü",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Videonun tamamını tekrar tekrar oynatın. Ücretsiz sürüm 3 tekrarla sınırlıdır.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Sınırsız Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Sesler müzikten ve arka plan gürültüsünden ayrışır. Ücretsiz: her seferinde 10 saniye; Pro ile açık kalır.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

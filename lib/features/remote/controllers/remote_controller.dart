@@ -39,6 +39,9 @@ class RemoteController {
   /// Free users try Voice Boost this long; then it turns off with a snackbar.
   static const voiceBoostTrialSeconds = 10;
 
+  /// Free users' Full Video Loop plays the video this many times.
+  static const freeLoopCount = 3;
+
   void _tap() => unawaited(HapticUtils.hapticFeedback(HapticType.light));
 
   // ---------------------------------------------------------------- playback
@@ -185,7 +188,7 @@ class RemoteController {
   void toggleLoop() {
     _tap();
     final loop = !(_view.snapshot?.loop ?? false);
-    _bus.fire(RemoteCommand.setLoop(loop, count: _isPro ? null : 3));
+    _bus.fire(RemoteCommand.setLoop(loop, count: _isPro ? null : freeLoopCount));
   }
 
   /// `[` / `]`. Tapping a set point clears it; otherwise it is set at the

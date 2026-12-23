@@ -536,26 +536,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Polityka prywatności",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Dotknięcie przycisków początku i końca na telefonie zaznacza A i B, a fragment między nimi powtarza się na laptopie, więcej niż trzy razy",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Dotknięcie 2×, a potem 0,5× na telefonie przyspiesza, a potem zwalnia wideo na laptopie",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Na telefonie Pomiń reklamę pomija reklamę na laptopie, a dotknięcie rozdziału przenosi do niego wideo",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Przy zatrzymanym wideo obracanie pokrętła na telefonie przesuwa piłkę na laptopie o jedną klatkę",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Przy włączonym zapętlaniu na telefonie wideo na laptopie zaczyna się od nowa po każdym końcu, więcej niż trzy razy",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Włączenie Voice Boost na telefonie sprawia, że głos na laptopie jest głośniejszy, a muzyka w tle cichsza, i zostaje włączony",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Wykorzystaj pełnię możliwości pilota",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Pokazuje, jak to działa",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Nielimitowana pętla A-B",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Zaznacz początek i koniec, a ten fragment będzie się powtarzał, ile chcesz. Wersja bezpłatna ma limit 3 powtórzeń.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Wybór dowolnej prędkości odtwarzania",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Każda prędkość od 0,5× do 3×. Wersja bezpłatna ma 1× i 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Odblokuj specjalne piloty dla obsługiwanych stron",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Przyciski dopasowane do każdej strony: Pomiń reklamę i rozdziały w YouTube, Pomiń czołówkę i odcinki w Netflix i nie tylko.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Pokrętło klatka po klatce",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Zatrzymaj, a potem obracaj pokrętło, aby przechodzić o jedną klatkę. Zakręć mocniej, żeby przesuwać szybciej.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Nielimitowane zapętlanie całego wideo",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Odtwarzaj całe wideo w kółko. Wersja bezpłatna ma limit 3 powtórzeń.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Nielimitowany Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Głosy wybijają się ponad muzykę i hałas w tle. Za darmo: 10 sekund naraz; z Pro zostaje włączony.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

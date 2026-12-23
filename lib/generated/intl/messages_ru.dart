@@ -530,26 +530,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Политика конфиденциальности",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Нажатия на кнопки начала и конца на телефоне отмечают A и B, и фрагмент между ними повторяется на ноутбуке больше трёх раз",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Нажатия на 2×, а затем на 0,5× на телефоне ускоряют, а затем замедляют видео на ноутбуке",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "На телефоне «Пропустить рекламу» пропускает рекламу на ноутбуке, а нажатие на главу переносит видео к ней",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Когда видео на паузе, вращение колеса на телефоне двигает мяч на ноутбуке по одному кадру",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Когда на телефоне включён повтор, видео на ноутбуке начинается заново после каждого окончания, больше трёх раз",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Если включить Voice Boost на телефоне, голос на ноутбуке становится громче, а фоновая музыка тише, и он остаётся включённым",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Раскройте все возможности пульта",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Показывает, как это работает",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Безлимитный A-B Loop",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Отметьте начало и конец, и этот фрагмент будет повторяться сколько угодно. Бесплатно — не больше 3 повторов.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Выбор любой скорости воспроизведения",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Все скорости от 0,5× до 3×. Бесплатно доступны 1× и 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Специальные пульты для поддерживаемых сайтов",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Кнопки для каждого сайта: «Пропустить рекламу» и главы на YouTube, «Пропустить заставку» и серии на Netflix и многое другое.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Колесо покадровой перемотки",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Поставьте видео на паузу и вращайте колесо, чтобы переходить на один кадр. Резко прокрутите, чтобы двигаться быстрее.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Безлимитный повтор видео",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Воспроизводите всё видео снова и снова. Бесплатно — не больше 3 повторов.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Безлимитный Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Голоса выделяются на фоне музыки и шума. Бесплатно — по 10 секунд, с Pro работает постоянно.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

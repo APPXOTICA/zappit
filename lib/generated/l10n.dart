@@ -345,6 +345,138 @@ class S {
     );
   }
 
+  /// `Buttons made for each site: Skip Ad and chapters on YouTube, Skip Intro and episodes on Netflix, and more.`
+  String get proFeatureDedicatedControllersBody {
+    return Intl.message(
+      'Buttons made for each site: Skip Ad and chapters on YouTube, Skip Intro and episodes on Netflix, and more.',
+      name: 'proFeatureDedicatedControllersBody',
+      desc: 'Pro benefit detail: what dedicated controllers are. Skip Ad, chapters, Skip Intro and episodes are the app\'s button and sheet names.',
+      args: [],
+    );
+  }
+
+  /// `Every speed from 0.5× to 3×. Free includes 1× and 1.25×.`
+  String get proFeatureAllSpeedsBody {
+    return Intl.message(
+      'Every speed from 0.5× to 3×. Free includes 1× and 1.25×.',
+      name: 'proFeatureAllSpeedsBody',
+      desc: 'Pro benefit detail: the playback speeds. The free speeds must match PlaybackMath.freeSpeeds.',
+      args: [],
+    );
+  }
+
+  /// `Pause, then turn the dial to step one frame at a time. Flick it to move faster.`
+  String get proFeatureFrameDialBody {
+    return Intl.message(
+      'Pause, then turn the dial to step one frame at a time. Flick it to move faster.',
+      name: 'proFeatureFrameDialBody',
+      desc: 'Pro benefit detail: the frame dial (turn it to step the paused video one frame at a time).',
+      args: [],
+    );
+  }
+
+  /// `Voices stand out from music and background noise. Free: 10 seconds at a time; Pro keeps it on.`
+  String get proFeatureVoiceBoostBody {
+    return Intl.message(
+      'Voices stand out from music and background noise. Free: 10 seconds at a time; Pro keeps it on.',
+      name: 'proFeatureVoiceBoostBody',
+      desc: 'Pro benefit detail: Voice Boost (a feature name). The free limit must match RemoteController.voiceBoostTrialSeconds.',
+      args: [],
+    );
+  }
+
+  /// `Play the whole video again and again. Free is limited to 3 loops.`
+  String get proFeatureFullLoopBody {
+    return Intl.message(
+      'Play the whole video again and again. Free is limited to 3 loops.',
+      name: 'proFeatureFullLoopBody',
+      desc: 'Pro benefit detail: Full Video Loop. The free limit must match the free loop count (3).',
+      args: [],
+    );
+  }
+
+  /// `Mark a start and an end, and that part repeats as long as you like. Free is limited to 3 loops.`
+  String get proFeatureAbLoopBody {
+    return Intl.message(
+      'Mark a start and an end, and that part repeats as long as you like. Free is limited to 3 loops.',
+      name: 'proFeatureAbLoopBody',
+      desc: 'Pro benefit detail: A-B Loop. The free limit must match UserSettings.freeAbLoopCount.',
+      args: [],
+    );
+  }
+
+  /// `On the phone, Skip Ad skips the ad on the laptop, then a tap on a chapter jumps the video to it`
+  String get proAnimDedicatedControllersLabel {
+    return Intl.message(
+      'On the phone, Skip Ad skips the ad on the laptop, then a tap on a chapter jumps the video to it',
+      name: 'proAnimDedicatedControllersLabel',
+      desc: 'Accessibility label of the Pro benefit animation: dedicated controllers.',
+      args: [],
+    );
+  }
+
+  /// `Tapping 2× and then 0.5× on the phone speeds the laptop video up and then slows it down`
+  String get proAnimAllSpeedsLabel {
+    return Intl.message(
+      'Tapping 2× and then 0.5× on the phone speeds the laptop video up and then slows it down',
+      name: 'proAnimAllSpeedsLabel',
+      desc:
+          'Accessibility label of the Pro benefit animation: playback speeds.',
+      args: [],
+    );
+  }
+
+  /// `With the video paused, turning the dial on the phone moves the ball on the laptop one frame at a time`
+  String get proAnimFrameDialLabel {
+    return Intl.message(
+      'With the video paused, turning the dial on the phone moves the ball on the laptop one frame at a time',
+      name: 'proAnimFrameDialLabel',
+      desc: 'Accessibility label of the Pro benefit animation: frame dial.',
+      args: [],
+    );
+  }
+
+  /// `Turning on Voice Boost on the phone makes the voice on the laptop louder and the background music quieter, and it stays on`
+  String get proAnimVoiceBoostLabel {
+    return Intl.message(
+      'Turning on Voice Boost on the phone makes the voice on the laptop louder and the background music quieter, and it stays on',
+      name: 'proAnimVoiceBoostLabel',
+      desc: 'Accessibility label of the Pro benefit animation: Voice Boost.',
+      args: [],
+    );
+  }
+
+  /// `With Loop on in the phone, the video on the laptop starts over every time it ends, more than three times`
+  String get proAnimFullLoopLabel {
+    return Intl.message(
+      'With Loop on in the phone, the video on the laptop starts over every time it ends, more than three times',
+      name: 'proAnimFullLoopLabel',
+      desc:
+          'Accessibility label of the Pro benefit animation: Full Video Loop.',
+      args: [],
+    );
+  }
+
+  /// `Tapping the start and end buttons on the phone marks A and B, and the part between them repeats on the laptop, more than three times`
+  String get proAnimAbLoopLabel {
+    return Intl.message(
+      'Tapping the start and end buttons on the phone marks A and B, and the part between them repeats on the laptop, more than three times',
+      name: 'proAnimAbLoopLabel',
+      desc: 'Accessibility label of the Pro benefit animation: A-B Loop.',
+      args: [],
+    );
+  }
+
+  /// `Shows how it works`
+  String get proBenefitHint {
+    return Intl.message(
+      'Shows how it works',
+      name: 'proBenefitHint',
+      desc: 'Accessibility hint of a benefit row on the Pro page: tapping it opens the benefit\'s animation and description.',
+      args: [],
+    );
+  }
+
   /// `The store is not available right now. Please try again later.`
   String get storeUnavailable {
     return Intl.message(

@@ -449,20 +449,57 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("개인정보 처리방침"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "폰에서 시작·끝 버튼을 탭하면 A와 B가 표시되고, 그 사이 구간이 노트북에서 세 번을 넘어 반복돼요",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "폰에서 2×, 0.5×를 차례로 탭하면 노트북 영상이 빨라졌다가 느려져요",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "폰에서 광고 건너뛰기를 누르면 노트북의 광고가 넘어가고, 챕터를 탭하면 영상이 그 위치로 이동해요",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "영상을 일시정지한 채 폰의 다이얼을 돌리면 노트북 속 공이 한 프레임씩 움직여요",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "폰에서 반복을 켜면 노트북 영상이 끝날 때마다 처음부터 다시 재생되고, 세 번을 넘어 계속돼요",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "폰에서 Voice Boost를 켜면 노트북의 목소리는 커지고 배경 음악은 작아지며, 계속 켜져 있어요",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "리모컨의 모든 기능을 마음껏 쓰세요",
     ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage("설명을 보여 줘요"),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage("무제한 구간 반복"),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "시작과 끝을 표시하면 그 구간을 원하는 만큼 반복해요. 무료는 3번까지 반복해요.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "모든 재생 속도 선택 가능",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "0.5×부터 3×까지 모든 속도를 쓸 수 있어요. 무료는 1×와 1.25×예요.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "특정 사이트 전용 리모컨 잠금 해제",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "사이트마다 맞춘 버튼을 쓸 수 있어요. YouTube의 광고 건너뛰기와 챕터, Netflix의 오프닝 건너뛰기와 에피소드 등이 있어요.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage("프레임 탐색 다이얼"),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "일시정지한 뒤 다이얼을 돌리면 한 프레임씩 움직여요. 세게 튕기면 더 빨리 움직여요.",
+    ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage("무제한 전체 반복"),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "영상 전체를 계속 반복해요. 무료는 3번까지 반복해요.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "무제한 Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "음악과 배경 소음 속에서도 목소리가 또렷하게 들려요. 무료는 한 번에 10초, Pro는 계속 켜 둘 수 있어요.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

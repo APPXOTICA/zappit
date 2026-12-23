@@ -523,26 +523,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan Privasi"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Mengetuk tombol awal dan akhir di ponsel menandai A dan B, lalu bagian di antaranya diulang di laptop lebih dari tiga kali",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Mengetuk 2× lalu 0,5× di ponsel mempercepat lalu memperlambat video di laptop",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Di ponsel, Lewati Iklan melewati iklan di laptop, lalu mengetuk sebuah bab memindahkan video ke bab itu",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Saat video dijeda, memutar dial di ponsel menggerakkan bola di laptop satu frame setiap kali",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Dengan pengulangan menyala di ponsel, video di laptop mulai lagi setiap kali selesai, lebih dari tiga kali",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Menyalakan Voice Boost di ponsel membuat suara di laptop lebih keras dan musik latar lebih pelan, dan tetap menyala",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Manfaatkan seluruh kemampuan remote Anda",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Menunjukkan cara kerjanya",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "A-B Loop tanpa batas",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Tandai awal dan akhir, lalu bagian itu diulang sesuka Anda. Versi gratis terbatas 3 kali pengulangan.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Bebas pilih semua kecepatan putar",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Semua kecepatan dari 0,5× hingga 3×. Versi gratis menyediakan 1× dan 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Remote khusus untuk situs tertentu",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Tombol khusus untuk tiap situs: Lewati Iklan dan bab di YouTube, Lewati Intro dan episode di Netflix, dan lainnya.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Dial navigasi per frame",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Jeda, lalu putar dial untuk maju satu frame setiap kali. Putar cepat untuk bergerak lebih jauh.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Ulangi seluruh video tanpa batas",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Putar seluruh video berulang-ulang. Versi gratis terbatas 3 kali pengulangan.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost tanpa batas",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Suara terdengar jelas di atas musik dan kebisingan latar. Gratis: 10 detik setiap kali; dengan Pro tetap menyala.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

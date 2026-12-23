@@ -47,6 +47,7 @@ import 'package:zappit/protocol/protocol.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:zappit/core/barrel_files/localization.dart';
+import 'package:zappit/features/purchase/presentation/widgets/pro_benefit_detail.dart';
 
 final _scenarioArg = _readScenario().split('@');
 final scenario = _scenarioArg.first;
@@ -55,6 +56,17 @@ final scenario = _scenarioArg.first;
 /// screen, landscape), whatever the simulator.
 final _foldCanvas = _scenarioArg.length > 1 && _scenarioArg[1] == 'fold';
 const _foldSize = Size(1040, 744);
+
+/// `<scenario>@…@still`: reduce motion on, so the Pro benefit animations stop
+/// on their design frame (`stillAt`).
+final _still = _scenarioArg.skip(1).contains('still');
+
+/// `pro-benefit` (or `pro-benefit2`…`6`): a Pro benefit; the phone's benefit
+/// page, or the fold's Pro page with that benefit selected.
+ProBenefit get _previewBenefit {
+  final n = int.tryParse(scenario.replaceFirst('pro-benefit', '')) ?? 1;
+  return ProBenefit.values[(n - 1).clamp(0, ProBenefit.values.length - 1)];
+}
 
 /// `tmp/scenario.txt` in the app container (written by the
 /// screenshot script), else `--dart-define=SCENARIO=…`.
@@ -201,6 +213,7 @@ Future<void> main() async {
     'more' => AppRoutes.more,
     'settings' => AppRoutes.remoteSettings,
     'pro' => AppRoutes.pro,
+    _ when scenario.startsWith('pro-benefit') => '/pro-benefit',
     'pair' => AppRoutes.pair,
     'scan' => AppRoutes.scan,
     'onboarding' => AppRoutes.onboarding,
@@ -217,6 +230,10 @@ Future<void> main() async {
       GoRoute(path: AppRoutes.scan, builder: (_, _) => const PairPage(modal: true)),
       GoRoute(path: AppRoutes.onboarding, builder: (_, _) => const OnboardingPage()),
       GoRoute(path: AppRoutes.pro, builder: (_, _) => const ProPage()),
+      GoRoute(
+        path: '/pro-benefit',
+        builder: (_, _) => _foldCanvas ? ProPage(initialBenefit: _previewBenefit) : ProBenefitPage(benefit: _previewBenefit),
+      ),
       GoRoute(path: AppRoutes.remoteSettings, builder: (_, _) => const RemoteSettingsPage()),
       GoRoute(path: AppRoutes.supportedSites, builder: (_, _) => const SupportedSitesPage()),
       StatefulShellRoute.indexedStack(
@@ -289,14 +306,20 @@ Future<void> main() async {
                     child: SizedBox.fromSize(
                       size: _foldSize,
                       child: MediaQuery(
-                        data: MediaQuery.of(context).copyWith(size: _foldSize, padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero, viewInsets: EdgeInsets.zero),
+                        data: MediaQuery.of(context).copyWith(
+                          size: _foldSize,
+                          padding: EdgeInsets.zero,
+                          viewPadding: EdgeInsets.zero,
+                          viewInsets: EdgeInsets.zero,
+                          disableAnimations: _still,
+                        ),
                         child: RepaintBoundary(key: _foldShotKey, child: child),
                       ),
                     ),
                   ),
                 ),
               )
-          : null,
+          : (_still ? (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true), child: child!) : null),
     ),
     ),
   ));

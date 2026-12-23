@@ -546,26 +546,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Datenschutzerklärung",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Ein Tipp auf die Start- und Endtaste am Handy setzt A und B, und der Teil dazwischen wiederholt sich auf dem Laptop, mehr als dreimal",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Ein Tipp auf 2× und dann auf 0,5× am Handy macht das Video auf dem Laptop schneller und dann langsamer",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Auf dem Handy überspringt „Werbung überspringen“ die Werbung auf dem Laptop, dann springt das Video mit einem Tipp auf ein Kapitel dorthin",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Bei pausiertem Video bewegt der Drehregler auf dem Handy den Ball auf dem Laptop Bild für Bild",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Mit eingeschalteter Wiederholung auf dem Handy beginnt das Video auf dem Laptop nach jedem Ende von vorn, mehr als dreimal",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Mit Voice Boost auf dem Handy wird die Stimme auf dem Laptop lauter und die Hintergrundmusik leiser, und es bleibt an",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Hol das Beste aus deiner Fernbedienung heraus",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Zeigt, wie es funktioniert",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Unbegrenzter A-B-Loop",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Markiere Anfang und Ende, und dieser Teil wiederholt sich, so oft du willst. Kostenlos sind es höchstens 3 Wiederholungen.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Alle Wiedergabegeschwindigkeiten verfügbar",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Jede Geschwindigkeit von 0,5× bis 3×. Kostenlos gibt es 1× und 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Angepasste Fernbedienungen für unterstützte Websites",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Tasten für jede Website: Werbung überspringen und Kapitel auf YouTube, Intro überspringen und Folgen auf Netflix und mehr.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Einzelbild-Drehregler",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Pausiere und dreh den Regler, um Bild für Bild weiterzugehen. Mit Schwung geht es schneller.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Unbegrenzte Wiederholung ganzer Videos",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Spiel das ganze Video immer wieder ab. Kostenlos sind es höchstens 3 Wiederholungen.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Unbegrenzter Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Stimmen heben sich von Musik und Hintergrundgeräuschen ab. Kostenlos jeweils 10 Sekunden, mit Pro bleibt es an.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

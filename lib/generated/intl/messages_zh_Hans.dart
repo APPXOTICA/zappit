@@ -381,16 +381,53 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隐私政策"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "在手机上点起点和终点按钮标记 A 和 B，两者之间的部分在笔记本上重复播放，超过三次",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "在手机上先点 2× 再点 0.5×，笔记本上的视频先变快再变慢",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "在手机上点跳过广告，笔记本上的广告就被跳过；再点一个章节，视频就跳到那里",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "视频暂停时转动手机上的拨盘，笔记本上的球一次移动一帧",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "在手机上打开循环后，笔记本上的视频每次结束都会从头播放，超过三次",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "在手机上打开 Voice Boost，笔记本上的人声变大、背景音乐变小，并一直保持开启",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage("释放遥控器的全部能力"),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage("显示说明"),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage("无限使用区间循环"),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "标记起点和终点，这一段就能想循环多久就循环多久。免费版最多循环 3 次。",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage("全部播放速度任选"),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "从 0.5× 到 3× 的所有速度。免费版可用 1× 和 1.25×。",
+    ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "解锁特定网站专属遥控器",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "为每个网站定制的按钮：YouTube 的跳过广告和章节、Netflix 的跳过片头和剧集等。",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage("逐帧拨盘"),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "暂停后转动拨盘，一次前进一帧。快速拨动可以移动得更快。",
+    ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage("无限使用整片循环"),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "整个视频反复播放。免费版最多循环 3 次。",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "无限使用 Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "让人声从音乐和背景噪音中凸显出来。免费版每次 10 秒，Pro 可以一直开着。",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

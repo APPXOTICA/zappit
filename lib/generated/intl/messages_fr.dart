@@ -553,26 +553,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Politique de confidentialité",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Appuyer sur les boutons de début et de fin du téléphone place A et B, et le passage entre les deux se répète sur l’ordinateur, plus de trois fois",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Appuyer sur 2× puis sur 0,5× sur le téléphone accélère puis ralentit la vidéo sur l’ordinateur",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "Sur le téléphone, Passer la pub passe la pub sur l’ordinateur, puis un appui sur un chapitre y fait aller la vidéo",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Vidéo en pause, tourner la molette du téléphone déplace la balle sur l’ordinateur image par image",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Avec la boucle activée sur le téléphone, la vidéo sur l’ordinateur recommence à chaque fin, plus de trois fois",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Activer Voice Boost sur le téléphone rend la voix plus forte et la musique de fond plus douce sur l’ordinateur, et il reste activé",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Exploitez toute la puissance de votre télécommande",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Montre comment ça marche",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Boucle A-B illimitée",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Marquez un début et une fin : ce passage se répète autant que vous voulez. La version gratuite est limitée à 3 boucles.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Toutes les vitesses de lecture au choix",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Toutes les vitesses, de 0,5× à 3×. La version gratuite propose 1× et 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Débloquez les télécommandes dédiées aux sites compatibles",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Des boutons adaptés à chaque site : Passer la pub et chapitres sur YouTube, Passer l’intro et épisodes sur Netflix, et plus encore.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Molette image par image",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Mettez en pause, puis tournez la molette pour avancer image par image. Lancez-la pour aller plus vite.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Lecture en boucle illimitée",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Lisez la vidéo entière encore et encore. La version gratuite est limitée à 3 boucles.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost illimité",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Les voix ressortent de la musique et des bruits de fond. Gratuit : 10 secondes à la fois ; avec Pro, il reste activé.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

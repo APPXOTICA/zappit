@@ -517,26 +517,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Tapping the start and end buttons on the phone marks A and B, and the part between them repeats on the laptop, more than three times",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Tapping 2× and then 0.5× on the phone speeds the laptop video up and then slows it down",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "On the phone, Skip Ad skips the ad on the laptop, then a tap on a chapter jumps the video to it",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "With the video paused, turning the dial on the phone moves the ball on the laptop one frame at a time",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "With Loop on in the phone, the video on the laptop starts over every time it ends, more than three times",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Turning on Voice Boost on the phone makes the voice on the laptop louder and the background music quieter, and it stays on",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Unleash the full power of your remote",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Shows how it works",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "Unlimited A-B Loop",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Mark a start and an end, and that part repeats as long as you like. Free is limited to 3 loops.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "All playback speeds",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Every speed from 0.5× to 3×. Free includes 1× and 1.25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Unlock dedicated controllers",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Buttons made for each site: Skip Ad and chapters on YouTube, Skip Intro and episodes on Netflix, and more.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Frame-by-frame dial",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Pause, then turn the dial to step one frame at a time. Flick it to move faster.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Unlimited Full Video Loop",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Play the whole video again and again. Free is limited to 3 loops.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Unlimited Voice Boost",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Voices stand out from music and background noise. Free: 10 seconds at a time; Pro keeps it on.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

@@ -433,18 +433,55 @@ class MessageLookup extends MessageLookupByLibrary {
     "pricePerMonth": m21,
     "pricePerYear": m22,
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("プライバシーポリシー"),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "スマホで開始・終了ボタンをタップすると A と B が付き、その間の区間がノートパソコンで 3 回を超えて繰り返されます",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "スマホで 2×、0.5× の順にタップすると、ノートパソコンの動画が速くなってから遅くなります",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "スマホで広告をスキップを押すとノートパソコンの広告が飛ばされ、チャプターをタップすると動画がその位置に移動します",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "動画を一時停止したままスマホのダイヤルを回すと、ノートパソコンのボールが 1 コマずつ動きます",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "スマホでリピートをオンにすると、ノートパソコンの動画が終わるたびに最初から再生され、3 回を超えて続きます",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "スマホで Voice Boost をオンにすると、ノートパソコンの声が大きく、背景の音楽が小さくなり、オンのまま続きます",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "リモコンの力を最大限に引き出しましょう",
     ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage("説明を表示します"),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage("区間リピート使い放題"),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "開始と終了を決めると、その区間を好きなだけ繰り返します。無料版は 3 回までです。",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage("すべての再生速度を選べる"),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "0.5× から 3× まで、すべての速度が使えます。無料版は 1× と 1.25× です。",
+    ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "サイトごとの専用リモコンが使える",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "サイトごとの専用ボタンが使えます。YouTube では広告をスキップとチャプター、Netflix ではイントロをスキップとエピソードなど。",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage("コマ送りダイヤル"),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "一時停止してダイヤルを回すと、1 コマずつ進みます。勢いよく回すと速く動きます。",
+    ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage("全体リピート使い放題"),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "動画全体を何度でも繰り返し再生します。無料版は 3 回までです。",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost 使い放題",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "音楽や周りの雑音の中でも声がはっきり聞こえます。無料版は 1 回 10 秒まで、Pro はずっとオンにできます。",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

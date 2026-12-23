@@ -555,26 +555,65 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Política de privacidad",
     ),
+    "proAnimAbLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Al tocar los botones de inicio y fin en el móvil se marcan A y B, y la parte entre ambos se repite en el portátil, más de tres veces",
+    ),
+    "proAnimAllSpeedsLabel": MessageLookupByLibrary.simpleMessage(
+      "Al tocar 2× y luego 0,5× en el móvil, el vídeo del portátil se acelera y luego se ralentiza",
+    ),
+    "proAnimDedicatedControllersLabel": MessageLookupByLibrary.simpleMessage(
+      "En el móvil, Saltar anuncio salta el anuncio en el portátil y, al tocar un capítulo, el vídeo va hasta él",
+    ),
+    "proAnimFrameDialLabel": MessageLookupByLibrary.simpleMessage(
+      "Con el vídeo en pausa, girar el dial del móvil mueve la pelota del portátil fotograma a fotograma",
+    ),
+    "proAnimFullLoopLabel": MessageLookupByLibrary.simpleMessage(
+      "Con la repetición activada en el móvil, el vídeo del portátil vuelve a empezar cada vez que termina, más de tres veces",
+    ),
+    "proAnimVoiceBoostLabel": MessageLookupByLibrary.simpleMessage(
+      "Al activar Voice Boost en el móvil, la voz del portátil suena más fuerte y la música de fondo más baja, y se queda activado",
+    ),
     "proBannerSubtitle": MessageLookupByLibrary.simpleMessage(
       "Saca todo el partido a tu mando",
+    ),
+    "proBenefitHint": MessageLookupByLibrary.simpleMessage(
+      "Muestra cómo funciona",
     ),
     "proFeatureAbLoop": MessageLookupByLibrary.simpleMessage(
       "A-B Loop sin límite",
     ),
+    "proFeatureAbLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Marca un inicio y un final, y esa parte se repite todo lo que quieras. La versión gratuita se limita a 3 repeticiones.",
+    ),
     "proFeatureAllSpeeds": MessageLookupByLibrary.simpleMessage(
       "Elige cualquier velocidad de reproducción",
+    ),
+    "proFeatureAllSpeedsBody": MessageLookupByLibrary.simpleMessage(
+      "Todas las velocidades, de 0,5× a 3×. La versión gratuita incluye 1× y 1,25×.",
     ),
     "proFeatureDedicatedControllers": MessageLookupByLibrary.simpleMessage(
       "Mandos específicos para los sitios compatibles",
     ),
+    "proFeatureDedicatedControllersBody": MessageLookupByLibrary.simpleMessage(
+      "Botones pensados para cada sitio: Saltar anuncio y capítulos en YouTube, Saltar intro y episodios en Netflix, y más.",
+    ),
     "proFeatureFrameDial": MessageLookupByLibrary.simpleMessage(
       "Dial fotograma a fotograma",
+    ),
+    "proFeatureFrameDialBody": MessageLookupByLibrary.simpleMessage(
+      "Pausa y gira el dial para avanzar fotograma a fotograma. Gíralo con fuerza para ir más rápido.",
     ),
     "proFeatureFullLoop": MessageLookupByLibrary.simpleMessage(
       "Repetición del vídeo completo sin límite",
     ),
+    "proFeatureFullLoopBody": MessageLookupByLibrary.simpleMessage(
+      "Reproduce el vídeo completo una y otra vez. La versión gratuita se limita a 3 repeticiones.",
+    ),
     "proFeatureVoiceBoost": MessageLookupByLibrary.simpleMessage(
       "Voice Boost sin límite",
+    ),
+    "proFeatureVoiceBoostBody": MessageLookupByLibrary.simpleMessage(
+      "Las voces destacan sobre la música y el ruido de fondo. Gratis: 10 segundos cada vez; con Pro se queda activado.",
     ),
     "proPreviewActiveBanner": m23,
     "proPreviewEndedMessage": MessageLookupByLibrary.simpleMessage(

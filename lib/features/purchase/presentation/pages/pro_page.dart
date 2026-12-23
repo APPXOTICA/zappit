@@ -12,6 +12,7 @@ import 'package:zappit/core/constants/config.dart';
 import 'package:zappit/core/constants/strings.dart';
 import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/utils/app_notice.dart';
+import 'package:zappit/features/purchase/presentation/widgets/pro_benefit_detail.dart';
 import 'package:zappit/features/purchase/pro_controller.dart';
 import 'package:zappit/features/purchase/pro_preview.dart';
 import 'package:zappit/features/purchase/pro_pricing.dart';
@@ -29,17 +30,10 @@ import 'package:zappit/core/barrel_files/localization.dart';
 const _showDebugPro = true;
 
 class ProPage extends ConsumerStatefulWidget {
-  const ProPage({super.key});
+  const ProPage({super.key, this.initialBenefit});
 
-  /// "Dedicated controllers" will open a page that shows them (later).
-  static List<String> features(S s) => [
-        s.proFeatureDedicatedControllers,
-        s.proFeatureAllSpeeds,
-        s.proFeatureFrameDial,
-        s.proFeatureVoiceBoost,
-        s.proFeatureFullLoop,
-        s.proFeatureAbLoop,
-      ];
+  /// The benefit shown at first in the fold's right pane (previews).
+  final ProBenefit? initialBenefit;
 
   @override
   ConsumerState<ProPage> createState() => _ProPageState();
@@ -51,6 +45,10 @@ class _ProPageState extends ConsumerState<ProPage> {
   bool _yearlySelected = true;
   bool _trialEligible = false;
   bool _loading = true;
+
+  /// Fold: the benefit in the right pane (none at first). Only on screen,
+  /// not saved; folded, the page is the list alone.
+  late ProBenefit? _benefit = widget.initialBenefit;
 
   @override
   void initState() {
@@ -154,6 +152,48 @@ class _ProPageState extends ConsumerState<ProPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Fold layout: the page in the left pane (the list's own side space
+    // included); the right pane shows the selected benefit, empty at first.
+    final panes = context.isFold ? FoldLayout.panes(context) : null;
+
+    return Scaffold(
+      backgroundColor: ZpAppIcon.background,
+      body: SafeArea(
+        left: panes == null,
+        right: panes == null,
+        child: Stack(
+          children: [
+            Positioned.fill(child: _page(context, panes)),
+            // Fold: the selected benefit, in the middle of the right pane.
+            if (panes != null)
+              Positioned(
+                left: panes.rightStart,
+                width: panes.rightEnd - panes.rightStart,
+                top: 0,
+                bottom: 0,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: _benefit == null
+                      ? const SizedBox.shrink()
+                      : LayoutBuilder(
+                          key: ValueKey(_benefit),
+                          builder: (context, box) => SingleChildScrollView(
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(minHeight: box.maxHeight),
+                              child: Center(child: ProBenefitDetail(benefit: _benefit!, gap: 20)),
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The paywall itself (fold: in the left pane).
+  Widget _page(BuildContext context, ({double leftStart, double leftEnd, double rightStart, double rightEnd})? panes) {
     final t = context.tokens;
     final isPro = ref.watch(proControllerProvider);
     final preview = ref.watch(proPreviewProvider);
@@ -165,16 +205,7 @@ class _ProPageState extends ConsumerState<ProPage> {
     final trialApplies = trial != null && _selected == _yearly;
     final intro = _trialIntro;
 
-    // Fold layout: everything in the left pane (the list's own side space
-    // included); the right pane stays empty.
-    final panes = context.isFold ? FoldLayout.panes(context) : null;
-
-    return Scaffold(
-      backgroundColor: ZpAppIcon.background,
-      body: SafeArea(
-        left: panes == null,
-        right: panes == null,
-        child: Align(
+    return Align(
           alignment: panes == null ? Alignment.topCenter : Alignment.topLeft,
           child: Container(
             margin: EdgeInsets.only(left: panes == null ? 0 : math.max(0, panes.leftStart - AppTokens.space4)),
@@ -220,8 +251,14 @@ class _ProPageState extends ConsumerState<ProPage> {
                       const SizedBox(height: AppTokens.space8),
                       ZpGroup(
                         children: [
-                          for (final f in ProPage.features(s))
-                            ZpListRow(title: f, minHeight: 50, leading: Icon(Icons.check_rounded, color: t.inkMuted)),
+                          for (final b in ProBenefit.values)
+                            _BenefitRow(
+                              benefit: b,
+                              selected: panes != null && _benefit == b,
+                              onTap: panes != null
+                                  ? () => setState(() => _benefit = b)
+                                  : () => Navigator.of(context).push(CupertinoPageRoute<void>(builder: (_) => ProBenefitPage(benefit: b))),
+                            ),
                         ],
                       ),
                       if (!isPro) ...[
@@ -359,7 +396,44 @@ class _ProPageState extends ConsumerState<ProPage> {
               ],
             ),
           ),
-        ),
+        );
+  }
+}
+
+/// A benefit on the Pro page: a check, its name and `>`. Opens its
+/// animation and description (phone: a page; fold: the right pane, the row
+/// outlined like More's selected row).
+class _BenefitRow extends StatelessWidget {
+  const _BenefitRow({required this.benefit, required this.selected, required this.onTap});
+
+  final ProBenefit benefit;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final s = S.of(context);
+    final row = Semantics(
+      hint: s.proBenefitHint,
+      child: ZpListRow(
+        title: benefit.title(s),
+        minHeight: 50,
+        leading: Icon(Icons.check_rounded, color: t.inkMuted),
+        showChevron: true,
+        chevronSize: 20,
+        selected: selected,
+        onTap: onTap,
+      ),
+    );
+    if (!selected) return row;
+    return DecoratedBox(
+      decoration: BoxDecoration(color: t.surface300, borderRadius: BorderRadius.circular(AppTokens.radiusMd)),
+      position: DecorationPosition.background,
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.radiusMd), border: Border.all(color: t.accent)),
+        child: row,
       ),
     );
   }
