@@ -650,6 +650,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Satın alımları geri yükle",
     ),
     "right": MessageLookupByLibrary.simpleMessage("Sağ"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit bu sayfaya erişemiyor. Safari’den çıkıp yeniden açın.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Kaydet"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Kategori ara"),

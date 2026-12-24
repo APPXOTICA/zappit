@@ -1127,6 +1127,16 @@ class S {
     );
   }
 
+  /// `Zappit can't reach this page. Quit and reopen Safari.`
+  String get safariReopen {
+    return Intl.message(
+      'Zappit can\'t reach this page. Quit and reopen Safari.',
+      name: 'safariReopen',
+      desc: 'Banner on the remote when Safari\'s page can\'t be reached even after a reload.',
+      args: [],
+    );
+  }
+
   /// `The Zappit extension was updated. Reload this page to keep using all controls.`
   String get extensionUpdatedReload {
     return Intl.message(

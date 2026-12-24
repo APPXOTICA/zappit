@@ -655,6 +655,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Khôi phục giao dịch mua",
     ),
     "right": MessageLookupByLibrary.simpleMessage("Phải"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit không thể kết nối với trang này. Hãy thoát hẳn Safari rồi mở lại.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Lưu"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Tìm thể loại"),

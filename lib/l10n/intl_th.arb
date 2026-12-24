@@ -108,6 +108,7 @@
   "repeatingPlaylist": "กำลังเล่นซ้ำเพลย์ลิสต์นี้",
   "repeatOffNotice": "ปิดการเล่นซ้ำแล้ว",
   "seasonNumber": "ซีซัน {number}",
+  "safariReopen": "Zappit เข้าถึงหน้านี้ไม่ได้ ออกจาก Safari แล้วเปิดใหม่อีกครั้ง",
   "extensionUpdatedReload": "ส่วนขยาย Zappit อัปเดตแล้ว โหลดหน้าเว็บในเบราว์เซอร์ซ้ำเพื่อใช้การควบคุมทั้งหมดต่อ",
   "reload": "โหลดซ้ำ",
   "categories": "หมวดหมู่",

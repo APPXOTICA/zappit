@@ -554,6 +554,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreFailed": MessageLookupByLibrary.simpleMessage("복원에 실패했어요"),
     "restorePurchases": MessageLookupByLibrary.simpleMessage("구매 복원"),
     "right": MessageLookupByLibrary.simpleMessage("오른쪽"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit이 이 페이지에 연결할 수 없어요. Safari를 완전히 종료한 뒤 다시 열어 주세요.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("저장"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("카테고리 검색"),

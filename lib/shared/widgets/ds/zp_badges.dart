@@ -97,8 +97,9 @@ class ZpSiteBadge extends StatelessWidget {
         ? host
         : null;
     final name = domain ?? site.label(S.of(context));
-    // No favicon (or it fails to load): the "W" circle of "Web", as before.
-    final monogram = ZpMonogram(text: site.label(S.of(context)), size: 28);
+    // No favicon (or it fails to load): the first letter of the domain, as in
+    // the tab list; "W" only when the name shown is "Web".
+    final monogram = ZpMonogram(text: name, size: 28);
     final favicon = favIconUrl;
     return SizedBox(
       height: 36,

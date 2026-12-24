@@ -261,6 +261,7 @@ final class SiteState {
     this.fullscreen = false,
     this.playlist = const PlaylistState(),
     this.needsReload = false,
+    this.unreachable = false,
   });
 
   final String instanceId;
@@ -317,6 +318,10 @@ final class SiteState {
   /// only after it is reloaded (`reload_tab`).
   final bool needsReload;
 
+  /// With [needsReload]: reloading didn't help, Safari has to be quit and
+  /// reopened.
+  final bool unreachable;
+
   static const empty = SiteState();
 
   factory SiteState.fromJson(Object? raw) {
@@ -353,6 +358,7 @@ final class SiteState {
       fullscreen: asBool(json['fullscreen']),
       playlist: PlaylistState.fromJson(json['playlist']),
       needsReload: asBool(json['needsReload']),
+      unreachable: asBool(json['unreachable']),
     );
   }
 }

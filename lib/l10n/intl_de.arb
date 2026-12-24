@@ -108,6 +108,7 @@
   "repeatingPlaylist": "Playlist wird wiederholt",
   "repeatOffNotice": "Wiederholen aus",
   "seasonNumber": "Staffel {number}",
+  "safariReopen": "Zappit kann diese Seite nicht erreichen. Beende Safari und öffne es erneut.",
   "extensionUpdatedReload": "Die Zappit-Erweiterung wurde aktualisiert. Lade die Seite im Browser neu, um weiter alle Funktionen zu nutzen.",
   "reload": "Neu laden",
   "categories": "Kategorien",

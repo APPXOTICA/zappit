@@ -662,6 +662,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vásárlások visszaállítása",
     ),
     "right": MessageLookupByLibrary.simpleMessage("Jobbra"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "A Zappit nem éri el ezt a lapot. Lépj ki a Safariból, majd nyisd meg újra.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Mentés"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage(

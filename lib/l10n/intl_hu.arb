@@ -108,6 +108,7 @@
   "repeatingPlaylist": "A lejátszási lista ismétlődik",
   "repeatOffNotice": "Ismétlés kikapcsolva",
   "seasonNumber": "{number}. évad",
+  "safariReopen": "A Zappit nem éri el ezt a lapot. Lépj ki a Safariból, majd nyisd meg újra.",
   "extensionUpdatedReload": "A Zappit bővítmény frissült. Töltsd újra a lapot a böngészőben, hogy továbbra is minden vezérlőt használhass.",
   "reload": "Újratöltés",
   "categories": "Kategóriák",

@@ -110,6 +110,8 @@ void main() {
       expect(state.canGoBack, isTrue);
       expect(state.fullscreen, isTrue);
       expect(state.needsReload, isFalse);
+      expect(state.unreachable, isFalse);
+      expect(SiteState.fromJson({'needsReload': true, 'unreachable': true}).unreachable, isTrue);
       expect(state.endScreenMode, EndScreenMode.upNext);
       expect(state.endScreenCountdown, 8);
       expect(state.endScreenCard?.channel, 'Night Owl Radio');

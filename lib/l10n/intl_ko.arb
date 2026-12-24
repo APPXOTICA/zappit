@@ -108,6 +108,7 @@
   "repeatingPlaylist": "이 재생목록을 반복 재생해요",
   "repeatOffNotice": "반복 꺼짐",
   "seasonNumber": "시즌 {number}",
+  "safariReopen": "Zappit이 이 페이지에 연결할 수 없어요. Safari를 완전히 종료한 뒤 다시 열어 주세요.",
   "extensionUpdatedReload": "Zappit 확장 프로그램이 업데이트되었어요. 모든 기능을 계속 쓰려면 브라우저를 새로고침하세요.",
   "reload": "새로고침",
   "categories": "카테고리",

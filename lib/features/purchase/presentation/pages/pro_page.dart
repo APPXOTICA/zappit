@@ -46,9 +46,9 @@ class _ProPageState extends ConsumerState<ProPage> {
   bool _trialEligible = false;
   bool _loading = true;
 
-  /// Fold: the benefit in the right pane (none at first). Only on screen,
-  /// not saved; folded, the page is the list alone.
-  late ProBenefit? _benefit = widget.initialBenefit;
+  /// Fold: the benefit in the right pane (the first one at first). Only on
+  /// screen, not saved; folded, the page is the list alone.
+  late ProBenefit _benefit = widget.initialBenefit ?? ProBenefit.values.first;
 
   @override
   void initState() {
@@ -153,8 +153,9 @@ class _ProPageState extends ConsumerState<ProPage> {
   @override
   Widget build(BuildContext context) {
     // Fold layout: the page in the left pane (the list's own side space
-    // included); the right pane shows the selected benefit, empty at first.
+    // included); the right pane shows the selected benefit.
     final panes = context.isFold ? FoldLayout.panes(context) : null;
+    final benefit = _benefit;
 
     return Scaffold(
       backgroundColor: ZpAppIcon.background,
@@ -173,17 +174,15 @@ class _ProPageState extends ConsumerState<ProPage> {
                 bottom: 0,
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 200),
-                  child: _benefit == null
-                      ? const SizedBox.shrink()
-                      : LayoutBuilder(
-                          key: ValueKey(_benefit),
-                          builder: (context, box) => SingleChildScrollView(
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(minHeight: box.maxHeight),
-                              child: Center(child: ProBenefitDetail(benefit: _benefit!, gap: 20)),
-                            ),
-                          ),
-                        ),
+                  child: LayoutBuilder(
+                    key: ValueKey(benefit),
+                    builder: (context, box) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: Center(child: ProBenefitDetail(benefit: benefit, gap: 20)),
+                      ),
+                    ),
+                  ),
                 ),
               ),
           ],

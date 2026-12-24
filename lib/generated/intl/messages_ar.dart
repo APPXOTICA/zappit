@@ -648,6 +648,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "استعادة المشتريات",
     ),
     "right": MessageLookupByLibrary.simpleMessage("يمين"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "يتعذّر على Zappit الوصول إلى هذه الصفحة. أغلق Safari تمامًا ثم افتحه من جديد.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("البحث في الفئات"),

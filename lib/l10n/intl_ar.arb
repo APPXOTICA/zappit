@@ -108,6 +108,7 @@
   "repeatingPlaylist": "يتم تكرار قائمة التشغيل",
   "repeatOffNotice": "تم إيقاف التكرار",
   "seasonNumber": "الموسم {number}",
+  "safariReopen": "يتعذّر على Zappit الوصول إلى هذه الصفحة. أغلق Safari تمامًا ثم افتحه من جديد.",
   "extensionUpdatedReload": "تم تحديث إضافة Zappit. أعد تحميل الصفحة في متصفحك لمواصلة استخدام كل عناصر التحكم.",
   "reload": "إعادة تحميل",
   "categories": "الفئات",

@@ -677,6 +677,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Restabilește achizițiile",
     ),
     "right": MessageLookupByLibrary.simpleMessage("Dreapta"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit nu poate accesa această pagină. Închide complet Safari și deschide-l din nou.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Salvează"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Caută categorii"),

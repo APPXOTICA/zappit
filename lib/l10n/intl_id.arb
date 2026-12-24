@@ -108,6 +108,7 @@
   "repeatingPlaylist": "Mengulang playlist ini",
   "repeatOffNotice": "Ulangi nonaktif",
   "seasonNumber": "Musim {number}",
+  "safariReopen": "Zappit tidak dapat menjangkau halaman ini. Tutup Safari sepenuhnya, lalu buka lagi.",
   "extensionUpdatedReload": "Ekstensi Zappit telah diperbarui. Muat ulang halaman di browser Anda agar semua kontrol tetap bisa digunakan.",
   "reload": "Muat ulang",
   "categories": "Kategori",

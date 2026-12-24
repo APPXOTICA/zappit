@@ -108,6 +108,7 @@
   "repeatingPlaylist": "Đang lặp lại danh sách này",
   "repeatOffNotice": "Đã tắt lặp lại",
   "seasonNumber": "Phần {number}",
+  "safariReopen": "Zappit không thể kết nối với trang này. Hãy thoát hẳn Safari rồi mở lại.",
   "extensionUpdatedReload": "Tiện ích Zappit đã được cập nhật. Hãy tải lại trang trong trình duyệt trên máy tính để tiếp tục dùng mọi nút điều khiển.",
   "reload": "Tải lại",
   "categories": "Thể loại",

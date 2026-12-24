@@ -657,6 +657,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restorePurchases": MessageLookupByLibrary.simpleMessage("Obnovit nákupy"),
     "right": MessageLookupByLibrary.simpleMessage("Doprava"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit se k této stránce nemůže připojit. Ukončete Safari a znovu ho otevřete.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Uložit"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage(

@@ -543,6 +543,10 @@
       }
     }
   },
+  "safariReopen": "Zappit can't reach this page. Quit and reopen Safari.",
+  "@safariReopen": {
+    "description": "Banner on the remote when Safari's page can't be reached even after a reload."
+  },
   "extensionUpdatedReload": "The Zappit extension was updated. Reload this page to keep using all controls.",
   "@extensionUpdatedReload": {
     "description": "Banner on the remote when the browser tab needs a reload."

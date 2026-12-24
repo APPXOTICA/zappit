@@ -108,6 +108,7 @@
   "repeatingPlaylist": "Playlist se opakuje",
   "repeatOffNotice": "Opakování vypnuto",
   "seasonNumber": "Série {number}",
+  "safariReopen": "Zappit se k této stránce nemůže připojit. Ukončete Safari a znovu ho otevřete.",
   "extensionUpdatedReload": "Rozšíření Zappit bylo aktualizováno. Načtěte znovu stránku v prohlížeči, abyste mohli dál používat všechny funkce ovladače.",
   "reload": "Načíst znovu",
   "categories": "Kategorie",

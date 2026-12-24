@@ -655,6 +655,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Восстановить покупки",
     ),
     "right": MessageLookupByLibrary.simpleMessage("Вправо"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit не может подключиться к этой странице. Завершите Safari и откройте его снова.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Поиск категорий"),

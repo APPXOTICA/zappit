@@ -108,6 +108,7 @@
   "repeatingPlaylist": "यह प्लेलिस्ट दोहराई जा रही है",
   "repeatOffNotice": "दोहराना बंद",
   "seasonNumber": "सीज़न {number}",
+  "safariReopen": "Zappit इस पेज तक नहीं पहुँच पा रहा है। Safari को पूरी तरह बंद करके फिर से खोलें।",
   "extensionUpdatedReload": "Zappit एक्सटेंशन अपडेट हो गया है। सभी कंट्रोल इस्तेमाल करते रहने के लिए, कंप्यूटर के ब्राउज़र में पेज रीलोड करें।",
   "reload": "रीलोड करें",
   "categories": "कैटगरी",

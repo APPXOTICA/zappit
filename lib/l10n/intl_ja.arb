@@ -108,6 +108,7 @@
   "repeatingPlaylist": "この再生リストをリピート再生します",
   "repeatOffNotice": "リピートをオフにしました",
   "seasonNumber": "シーズン {number}",
+  "safariReopen": "Zappit がこのページに接続できません。Safari を終了して、もう一度開いてください。",
   "extensionUpdatedReload": "Zappit 拡張機能が更新されました。すべての操作を引き続き使うには、パソコンのブラウザでページを再読み込みしてください。",
   "reload": "再読み込み",
   "categories": "カテゴリ",

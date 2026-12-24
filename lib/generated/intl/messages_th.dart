@@ -632,6 +632,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreFailed": MessageLookupByLibrary.simpleMessage("กู้คืนไม่สำเร็จ"),
     "restorePurchases": MessageLookupByLibrary.simpleMessage("กู้คืนการซื้อ"),
     "right": MessageLookupByLibrary.simpleMessage("ขวา"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit เข้าถึงหน้านี้ไม่ได้ ออกจาก Safari แล้วเปิดใหม่อีกครั้ง",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("บันทึก"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("ค้นหาหมวดหมู่"),

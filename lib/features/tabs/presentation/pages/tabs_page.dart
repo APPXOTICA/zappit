@@ -1,11 +1,9 @@
 import 'dart:async';
 
-import 'package:go_router/go_router.dart';
 import 'package:zappit/core/barrel_files/riverpod_core.dart';
 import 'package:zappit/core/barrel_files/ui_core.dart';
 import 'package:zappit/core/firebase/browser_tabs_repository.dart';
 import 'package:zappit/core/realtime/command_bus.dart';
-import 'package:zappit/core/routes/app_routes.dart';
 import 'package:zappit/core/utils/haptic_utils.dart';
 import 'package:zappit/features/connection/connection_controller.dart';
 import 'package:zappit/features/connection/presentation/browser_unreachable_card.dart';
@@ -33,9 +31,24 @@ class TabsPage extends ConsumerStatefulWidget {
 class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver {
   String? _watching;
 
+  /// Kept in a field: `ref` can't be used in [dispose].
+  late final CommandBus _bus;
+
+  /// False while another tab or a full-screen page covers this one. The tab
+  /// shell keeps the page alive with its tickers off, and its route location
+  /// stays `/tabs`, so the location doesn't tell.
+  bool _visible = false;
+
+  /// The last list of browser [_lastInstanceId]. The browser deletes its list
+  /// when this page is left, so coming back shows this one until the new list
+  /// arrives, instead of a spinner.
+  BrowserTabsSnapshot? _last;
+  String? _lastInstanceId;
+
   @override
   void initState() {
     super.initState();
+    _bus = ref.read(commandBusProvider);
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -48,29 +61,33 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _visible) {
-      _watch(ref.read(targetInstanceIdProvider));
+    if (state == AppLifecycleState.resumed) {
+      _sync();
     } else if (state == AppLifecycleState.paused) {
       _unwatch();
     }
   }
 
-  bool get _visible {
-    if (!mounted) return false;
-    final location = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
-    return location == AppRoutes.tabs;
+  /// Asks the browser for its tabs while they are on screen, else stops it.
+  void _sync() {
+    final status = ref.read(connectionStatusProvider);
+    if (_visible && status.canSendCommands) {
+      _watch(status.selected?.instanceId);
+    } else {
+      _unwatch();
+    }
   }
 
   void _watch(String? instanceId) {
     if (instanceId == null || _watching == instanceId) return;
     _watching = instanceId;
-    unawaited(ref.read(commandBusProvider).send(const RemoteCommand.watchTabs(), handleErrors: false));
+    unawaited(_bus.send(const RemoteCommand.watchTabs(), handleErrors: false));
   }
 
   void _unwatch() {
     if (_watching == null) return;
     _watching = null;
-    unawaited(ref.read(commandBusProvider).send(const RemoteCommand.unwatchTabs(), handleErrors: false));
+    unawaited(_bus.send(const RemoteCommand.unwatchTabs(), handleErrors: false));
   }
 
   Future<void> _activate(BrowserTab tab) async {
@@ -83,18 +100,26 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
     final t = context.tokens;
     final status = ref.watch(connectionStatusProvider);
     final instanceId = status.selected?.instanceId;
-    final location = GoRouterState.of(context).uri.path;
-    final visible = location == AppRoutes.tabs;
 
-    // StatefulShellRoute keeps this page alive; watch only while visible.
+    _visible = TickerMode.valuesOf(context).enabled;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (visible && status.canSendCommands) {
-        _watch(instanceId);
-      } else {
-        _unwatch();
-      }
+      if (mounted) _sync();
     });
+
+    // Another phone left its Tabs page: the browser stopped and deleted the
+    // list for all phones. Ask again.
+    if (instanceId != null) {
+      if (_lastInstanceId != instanceId) {
+        _lastInstanceId = instanceId;
+        _last = null;
+      }
+      _last = ref.watch(browserTabsProvider(instanceId)).value ?? _last;
+      ref.listen(browserTabsProvider(instanceId), (previous, next) {
+        if (previous?.value == null || !next.hasValue || next.value != null) return;
+        _watching = null;
+        _sync();
+      });
+    }
 
     final connected = instanceId != null && status.canSendCommands;
 
@@ -127,7 +152,7 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
                       padding: EdgeInsets.only(bottom: AppTokens.space4),
                       child: ConnectionStatusLine(),
                     )),
-                    if (connected) Expanded(child: _TabList(instanceId: instanceId, onTap: _activate, fold: true)),
+                    if (connected) Expanded(child: _TabList(snapshot: _last, onTap: _activate, fold: true)),
                   ],
                 ),
               ),
@@ -159,7 +184,7 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
                   ),
                 ],
                 Expanded(
-                  child: instanceId == null || !status.canSendCommands ? const BrowserUnreachableCard() : _TabList(instanceId: instanceId, onTap: _activate),
+                  child: instanceId == null || !status.canSendCommands ? const BrowserUnreachableCard() : _TabList(snapshot: _last, onTap: _activate),
                 ),
               ],
             ),
@@ -171,9 +196,10 @@ class _TabsPageState extends ConsumerState<TabsPage> with WidgetsBindingObserver
 }
 
 class _TabList extends ConsumerWidget {
-  const _TabList({required this.instanceId, required this.onTap, this.fold = false});
+  const _TabList({required this.snapshot, required this.onTap, this.fold = false});
 
-  final String instanceId;
+  /// Null until the first list arrives.
+  final BrowserTabsSnapshot? snapshot;
 
   /// In the fold layout's right pane: the pane gives the side space.
   final bool fold;
@@ -182,13 +208,12 @@ class _TabList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    final async = ref.watch(browserTabsProvider(instanceId));
     final targetTabId = ref.watch(targetProvider.select((t) => t?.tabId));
-    final snapshot = async.value;
+    final snapshot = this.snapshot;
 
     if (snapshot == null || snapshot.tabs.isEmpty) {
       return Center(
-        child: async.isLoading || snapshot == null
+        child: snapshot == null
             ? CircularProgressIndicator(strokeWidth: 2, color: t.inkMuted)
             : Text(S.of(context).noOpenTabs, style: AppText.body.copyWith(color: t.inkMuted)),
       );

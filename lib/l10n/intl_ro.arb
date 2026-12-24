@@ -108,6 +108,7 @@
   "repeatingPlaylist": "Playlistul se repetă",
   "repeatOffNotice": "Repetare dezactivată",
   "seasonNumber": "Sezonul {number}",
+  "safariReopen": "Zappit nu poate accesa această pagină. Închide complet Safari și deschide-l din nou.",
   "extensionUpdatedReload": "Extensia Zappit a fost actualizată. Reîncarcă pagina în browser ca să poți folosi în continuare toate comenzile.",
   "reload": "Reîncarcă",
   "categories": "Categorii",

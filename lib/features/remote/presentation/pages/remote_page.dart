@@ -179,7 +179,8 @@ class _TopFadeState extends State<_TopFade> {
 
 /// The tab was open before the extension was updated (`needsReload`) and the
 /// extension's own reload didn't fix it: some controls only work after a
-/// reload. Stays until the tab is reloaded.
+/// reload. Stays until the tab is reloaded. Safari can stay out of reach after
+/// the reload (`unreachable`): then it says to reopen Safari, with no button.
 class _ReloadBanner extends ConsumerWidget {
   const _ReloadBanner({this.fold = false});
 
@@ -190,6 +191,7 @@ class _ReloadBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(remoteModeProvider);
     final needsReload = ref.watch(siteStateControllerProvider.select((s) => s.needsReload));
+    final unreachable = ref.watch(siteStateControllerProvider.select((s) => s.unreachable));
     final shown = mode == RemoteMode.home || mode == RemoteMode.playing || mode == RemoteMode.nothing;
     if (!needsReload || !shown) return const SizedBox.shrink();
     final t = context.tokens;
@@ -201,21 +203,28 @@ class _ReloadBanner extends ConsumerWidget {
     return Padding(
       padding: EdgeInsets.fromLTRB(side, AppTokens.space3, side, 0),
       child: ZpCluster(
-        padding: const EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space2, AppTokens.space2, AppTokens.space2),
+        padding: unreachable
+            ? const EdgeInsets.symmetric(horizontal: AppTokens.space4, vertical: AppTokens.space3)
+            : const EdgeInsets.fromLTRB(AppTokens.space4, AppTokens.space2, AppTokens.space2, AppTokens.space2),
         child: Row(
           children: [
             Expanded(
-              child: Text(S.of(context).extensionUpdatedReload, style: AppText.body.copyWith(color: t.ink)),
+              child: Text(
+                unreachable ? S.of(context).safariReopen : S.of(context).extensionUpdatedReload,
+                style: AppText.body.copyWith(color: t.ink),
+              ),
             ),
-            const SizedBox(width: AppTokens.space3),
-            ZpButton(
-              label: S.of(context).reload,
-              icon: const Icon(Icons.refresh_rounded),
-              style: ZpButtonStyle.accent,
-              height: AppTokens.targetMin,
-              expand: false,
-              onPressed: ref.read(remoteControllerProvider).reloadTab,
-            ),
+            if (!unreachable) ...[
+              const SizedBox(width: AppTokens.space3),
+              ZpButton(
+                label: S.of(context).reload,
+                icon: const Icon(Icons.refresh_rounded),
+                style: ZpButtonStyle.accent,
+                height: AppTokens.targetMin,
+                expand: false,
+                onPressed: ref.read(remoteControllerProvider).reloadTab,
+              ),
+            ],
           ],
         ),
       ),

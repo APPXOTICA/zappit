@@ -644,6 +644,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pulihkan pembelian",
     ),
     "right": MessageLookupByLibrary.simpleMessage("Kanan"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit tidak dapat menjangkau halaman ini. Tutup Safari sepenuhnya, lalu buka lagi.",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("Simpan"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("Cari kategori"),

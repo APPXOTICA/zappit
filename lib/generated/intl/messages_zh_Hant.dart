@@ -478,6 +478,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreFailed": MessageLookupByLibrary.simpleMessage("回復失敗"),
     "restorePurchases": MessageLookupByLibrary.simpleMessage("回復購買"),
     "right": MessageLookupByLibrary.simpleMessage("右"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit 無法連線至此頁面。請結束 Safari，然後重新打開。",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("儲存"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("搜尋類別"),

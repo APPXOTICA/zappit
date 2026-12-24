@@ -93,7 +93,7 @@ class _Favicon extends StatelessWidget {
           height: _faviconSize,
           fit: BoxFit.contain,
           filterQuality: FilterQuality.medium,
-          // Fails to load: the same "Web" mark as a tab without a favicon.
+          // Fails to load: the same letter as a tab without a favicon.
           errorBuilder: (_, _, _) => fallback,
         ),
       ),

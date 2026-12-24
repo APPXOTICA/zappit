@@ -108,6 +108,7 @@
   "repeatingPlaylist": "正在循环播放此播放列表",
   "repeatOffNotice": "循环播放已关闭",
   "seasonNumber": "第 {number} 季",
+  "safariReopen": "Zappit 无法连接到此页面。请退出 Safari，然后重新打开。",
   "extensionUpdatedReload": "Zappit 扩展程序已更新。请在电脑上重新加载浏览器页面，以继续使用所有控制功能。",
   "reload": "重新加载",
   "categories": "类别",

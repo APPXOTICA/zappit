@@ -108,6 +108,7 @@
   "repeatingPlaylist": "Bu oynatma listesi tekrarlanıyor",
   "repeatOffNotice": "Tekrar kapalı",
   "seasonNumber": "{number}. Sezon",
+  "safariReopen": "Zappit bu sayfaya erişemiyor. Safari’den çıkıp yeniden açın.",
   "extensionUpdatedReload": "Zappit uzantısı güncellendi. Tüm kontrolleri kullanmaya devam etmek için tarayıcıdaki sayfayı yenileyin.",
   "reload": "Yenile",
   "categories": "Kategoriler",

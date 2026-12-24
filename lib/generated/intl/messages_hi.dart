@@ -650,6 +650,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "ख़रीदारी वापस लाएँ",
     ),
     "right": MessageLookupByLibrary.simpleMessage("दाएँ"),
+    "safariReopen": MessageLookupByLibrary.simpleMessage(
+      "Zappit इस पेज तक नहीं पहुँच पा रहा है। Safari को पूरी तरह बंद करके फिर से खोलें।",
+    ),
     "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
     "savePercent": m31,
     "searchCategories": MessageLookupByLibrary.simpleMessage("कैटगरी खोजें"),
